@@ -1,0 +1,49 @@
+name: ${COMPOSE_PROJECT_NAME:-hadecl-test}
+services:
+  holyarrs:
+    image: holyarrs/holyarrs:${HOLYARRS_TAG:-latest}
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-100}
+      - TZ=Etc/UTC
+      - HOLYARRS_OWNER_NAME=admin
+      - HOLYARRS_OWNER_PASSWORD_FILE=/run/secrets/holyarrs_owner
+      - HOLYARRS_API_KEY_FILE=/run/secrets/holyarrs_api_key
+      - HOLYARRS_API_KEY_SCOPES=all
+    volumes:
+      - ${DATA_DIR:-./data}/config:/config
+      - ${DATA_DIR:-./data}/media:/data
+      - ./secrets/holyarrs_owner:/run/secrets/holyarrs_owner:ro
+      - ./secrets/holyarrs_api_key:/run/secrets/holyarrs_api_key:ro
+    ports:
+      - 127.0.0.1:${HA_PORT:-6262}:6262
+  fakeindexer:
+    image: python:3.13-alpine
+    command: python -u /app/fakeindexer.py
+    environment:
+      - BIND_ADDR=0.0.0.0
+    volumes:
+      - ./fakeindexer.py:/app/fakeindexer.py:ro
+  declarative:
+    image: ${DECLARATIVE_IMAGE:-holyarrs-declarative:dev}
+    profiles: [sidecar]
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - HOLYARRS_URL=http://holyarrs:6262
+      - HOLYARRS_API_KEY_FILE=/run/secrets/holyarrs_api_key
+      - HOLYARRS_DECLARATIVE_CONFIG=/etc/holyarrs-declarative/config.yaml
+      - SAB_API_KEY=${SAB_API_KEY:-sabkey1234567890}
+      - NZB_API_KEY=${NZB_API_KEY:-nzbkey0987654321}
+    volumes:
+      - ./sidecar.yaml:/etc/holyarrs-declarative/config.yaml:ro
+      - ./secrets/holyarrs_api_key:/run/secrets/holyarrs_api_key:ro
+      - ./secrets/tz_key:/run/secrets/tz_key:ro
+      - ./secrets/qbit_password:/run/secrets/qbit_password:ro
+    depends_on:
+      - holyarrs
+    ports:
+      - 127.0.0.1:${DECL_PORT:-8098}:8080

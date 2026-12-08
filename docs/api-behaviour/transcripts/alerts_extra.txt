@@ -1,0 +1,140 @@
+## email
+[201] POST /alerts {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls","smtp_pass":"p","kind":"email"} => {"id":1,"name":"em","kind":"email","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"smtp_host":"smtp.example","smtp_port":587,"smtp_security":"starttls","smtp_from":"a@b.example","smtp_user":"u","smtp_pass":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","staff_to":"x@y.example","allow_local_network":false}
+[201] email create minimal => {"id":2,"name":"em2","kind":"email","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"smtp_host":"smtp.example","smtp_port":587,"smtp_security":"starttls","smtp_from":"a@b.example","allow_local_network":false}
+[400] POST /alerts {"name":"em3","kind":"email","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_security":"bogus"} => {"error":"security must be starttls, tls or none"}
+[400] POST /alerts {"name":"em4","kind":"email","smtp_host":"smtp.example","smtp_port":70000,"smtp_from":"a@b.example"} => {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+[400] POST /alerts {"name":"em5","kind":"email","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"not-an-address"} => {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+email view: {"id":1,"name":"em","kind":"email","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"smtp_host":"smtp.example","smtp_port":587,"smtp_security":"starttls","smtp_from":"a@b.example","smtp_user":"u","smtp_pass":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","staff_to":"x@y.example","allow_local_network":false}
+-- PUT base only  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls"} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+-- smtp_user omitted from otherwise-full PUT  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","staff_to":"x@y.example","smtp_security":"starttls"} -> 400
+   error: {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+-- staff_to omitted from otherwise-full PUT  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","smtp_security":"starttls"} -> 200
+   view diff before->after: NONE
+-- smtp_security omitted from otherwise-full PUT  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example"} -> 200
+   view diff before->after: NONE
+-- smtp_user = ''  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"","staff_to":"x@y.example","smtp_security":"starttls"} -> 400
+   error: {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+-- staff_to = ''  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"","smtp_security":"starttls"} -> 200
+   view diff before->after: {"staff_to":["x@y.example","<absent>"]}
+-- smtp_security = ''  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":""} -> 200
+   view diff before->after: NONE
+-- smtp_security = 'none'  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"none"} -> 400
+   error: {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+-- smtp_port = 25  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":25,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls"} -> 400
+   error: {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+-- smtp_user null  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":null,"staff_to":"x@y.example","smtp_security":"starttls"} -> 400
+   error: {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+-- smtp_host trailing/uppercase  PUT {"name":"em","smtp_host":"  SMTP.Example  ","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls"} -> 400
+   error: {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+-- smtp_from invalid  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"bad","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+view: {"id":1,"name":"em","kind":"email","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"smtp_host":"smtp.example","smtp_port":587,"smtp_security":"starttls","smtp_from":"a@b.example","smtp_user":"u","smtp_pass":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","staff_to":"x@y.example","allow_local_network":false}
+## email secret smtp_pass
+-- smtp_pass omitted  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls"} -> 200
+   view diff before->after: NONE
+   smtp_pass in view: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+-- smtp_pass masked  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls","smtp_pass":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+   smtp_pass in view: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+-- smtp_pass empty  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls","smtp_pass":""} -> 200
+   view diff before->after: NONE
+   smtp_pass in view: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+-- smtp_pass null  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls","smtp_pass":null} -> 200
+   view diff before->after: NONE
+   smtp_pass in view: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+-- smtp_pass new pp  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls","smtp_pass":"pp"} -> 200
+   view diff before->after: NONE
+   smtp_pass in view: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+-- smtp_pass clear_smtp_pass  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls","clear_smtp_pass":true} -> 200
+   view diff before->after: NONE
+   smtp_pass in view: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+-- smtp_pass clear_secret  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls","clear_secret":true} -> 200
+   view diff before->after: NONE
+   smtp_pass in view: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+-- smtp_pass new pp2  PUT {"name":"em","smtp_host":"smtp.example","smtp_port":587,"smtp_from":"a@b.example","smtp_user":"u","staff_to":"x@y.example","smtp_security":"starttls","smtp_pass":"pp2"} -> 200
+   view diff before->after: NONE
+   smtp_pass in view: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+[400] smtp_host change no pass => {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+[400] smtp_host change masked pass => {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+[200] smtp_host change with pass => {"id":1,"name":"em","kind":"email","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message...<532 bytes>
+[400] smtp_port change no pass => {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+[400] smtp_security change no pass => {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+[400] smtp_user change no pass => {"error":"type the mail password again when the mail server, port, sign-in name or security changes"}
+## telegram
+[201] POST /alerts {"name":"tg","kind":"telegram","bot_token":"123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw","chat_id":"-100123"} => {"id":3,"name":"tg","kind":"telegram","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"bot_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","chat_id":"-100123","allow_local_network":false}
+-- PUT base  PUT {"name":"tg","chat_id":"-100123"} -> 200
+   view diff before->after: NONE
+-- bot_token omitted/masked/empty/null  PUT {"name":"tg","chat_id":"-100123","bot_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- bot_token empty  PUT {"name":"tg","chat_id":"-100123","bot_token":""} -> 200
+   view diff before->after: NONE
+-- thread_id  PUT {"name":"tg","chat_id":"-100123","thread_id":"7"} -> 200
+   view diff before->after: {"thread_id":["<absent>","7"]}
+-- thread_id omitted (reset?)  PUT {"name":"tg","chat_id":"-100123"} -> 200
+   view diff before->after: {"thread_id":["7","<absent>"]}
+-- thread_id null  PUT {"name":"tg","chat_id":"-100123","thread_id":null} -> 200
+   view diff before->after: {"thread_id":["7","<absent>"]}
+-- chat_id @channel  PUT {"name":"tg","chat_id":"@chan"} -> 200
+   view diff before->after: {"chat_id":["-100123","@chan"]}
+[400] chat_id omitted => {"error":"the chat ID is a number (negative for a group or channel) or a channel name like @mychannel"}
+[400] chat_id invalid => {"error":"the chat ID is a number (negative for a group or channel) or a channel name like @mychannel"}
+view: {"id":3,"name":"tg","kind":"telegram","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"bot_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","chat_id":"@chan","allow_local_network":false}
+## gotify
+[201] POST /alerts {"name":"go","kind":"gotify","server_url":"https://g.example/","app_token":"Abcdefghij123456"} => {"id":4,"name":"go","kind":"gotify","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"server_url":"https://g.example","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+-- PUT base  PUT {"name":"go","server_url":"https://g.example"} -> 200
+   view diff before->after: NONE
+-- app_token masked  PUT {"name":"go","server_url":"https://g.example","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- clear_app_token  PUT {"name":"go","server_url":"https://g.example","clear_app_token":true} -> 400
+   error: {"error":"paste the Gotify app token (in Gotify: Apps, then the app's token)"}
+-- server_url omitted  PUT {"name":"go","server_url":"https://g.example"} -> 200
+   view diff before->after: NONE
+[400] server host change no token => {"error":"type the token again when the server address points to another server"}
+[400] server host change masked => {"error":"type the token again when the server address points to another server"}
+## pushover
+[201] POST /alerts {"name":"po","kind":"pushover","user_key":"uQiRzpo4DXghDmr9QzzfQu27cmVRsG","app_token":"azGDORePK8gMaC0QOYAMyEEuzJnyUi"} => {"id":5,"name":"po","kind":"pushover","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"user_key":"uQiRzpo4DXghDmr9QzzfQu27cmVRsG","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+-- PUT base  PUT {"name":"po","user_key":"uQiRzpo4DXghDmr9QzzfQu27cmVRsG"} -> 200
+   view diff before->after: NONE
+-- app_token masked  PUT {"name":"po","user_key":"uQiRzpo4DXghDmr9QzzfQu27cmVRsG","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- clear_app_token  PUT {"name":"po","user_key":"uQiRzpo4DXghDmr9QzzfQu27cmVRsG","clear_app_token":true} -> 400
+   error: {"error":"paste the Pushover app token (on pushover.net: your app's API Token)"}
+[400] user_key omitted => {"error":"paste your Pushover user key (on pushover.net, at the top of your dashboard)"}
+## ntfy with proper token
+[201] POST /alerts {"name":"nt","kind":"ntfy","topic":"mytopic","app_token":"tk_abcdefghijklmnopqrstuvwxyz012"} => {"id":6,"name":"nt","kind":"ntfy","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"server_url":"https://ntfy.sh","topic":"mytopic","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+-- app_token omitted  PUT {"name":"nt","topic":"mytopic"} -> 200
+   view diff before->after: NONE
+-- app_token empty  PUT {"name":"nt","topic":"mytopic","app_token":""} -> 200
+   view diff before->after: NONE
+-- app_token masked  PUT {"name":"nt","topic":"mytopic","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- clear_app_token  PUT {"name":"nt","topic":"mytopic","clear_app_token":true} -> 200
+   view diff before->after: {"app_token":["\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","<absent>"]}
+-- app_token again  PUT {"name":"nt","topic":"mytopic","app_token":"tk_abcdefghijklmnopqrstuvwxyz012"} -> 200
+   view diff before->after: {"app_token":["<absent>","\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"]}
+-- server_url set with token stored  PUT {"name":"nt","topic":"mytopic","server_url":"https://ntfy.example"} -> 400
+   error: {"error":"type the token again when the server address points to another server"}
+-- server_url set with token (new token)  PUT {"name":"nt","topic":"mytopic","server_url":"https://ntfy2.example","app_token":"tk_abcdefghijklmnopqrstuvwxyz012"} -> 200
+   view diff before->after: {"server_url":["https://ntfy.sh","https://ntfy2.example"]}
+-- server_url normalise  PUT {"name":"nt","topic":"mytopic","server_url":"  HTTPS://Ntfy2.Example/Path/  ","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: {"server_url":["https://ntfy2.example","HTTPS://Ntfy2.Example/Path"]}
+-- server_url with query  PUT {"name":"nt","topic":"mytopic","server_url":"https://ntfy2.example/p?x=1"} -> 400
+   error: {"error":"paste the server address (http:// or https:// with a host, no ? or #); a server on the local network needs May reach the local network"}
+-- server_url empty (default)  PUT {"name":"nt","topic":"mytopic","server_url":""} -> 400
+   error: {"error":"type the token again when the server address points to another server"}
+## discord enabled/moments reset on omitted, detailed
+[201] POST /alerts {"name":"dd","kind":"discord","url":"https://discord.com/api/webhooks/1/abc","enabled":false,"moments":["grab"],"allow_local_network":true} => {"id":7,"name":"dd","kind":"discord","enabled":false,"moments":["grab"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":true}
+-- PUT {name} only on (enabled=false, moments=[grab], local=true)  PUT {"name":"dd"} -> 200
+   view diff before->after: {"enabled":[false,true]}
+after: {"id":7,"name":"dd","kind":"discord","enabled":true,"moments":["grab"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":true}
+-- put enabled false  PUT {"name":"dd","enabled":false} -> 200
+   view diff before->after: {"enabled":[true,false]}
+-- PUT {name, enabled:false} keeps moments?  PUT {"name":"dd","enabled":false} -> 200
+   view diff before->after: NONE
+-- enabled string  PUT {"name":"dd","enabled":"no"} -> 400
+   error: {"error":"send name, kind (discord, email, webhook, telegram, ntfy, gotify or pushover), moments, and for Discord url; for email smtp_host, smtp_port, smtp_security, smtp_from, smtp_user, smtp_pass, staff_to; for a webhook url, secret and webhook_auth (sign, bearer or none); for Telegram bot_token, chat_id and thread_id (optional topic number); for ntfy server_url (default https://ntfy.sh), topic and app_token (optional access token; clear_app_token drops a stored one); for Gotify server_url and app_token; for Pushover user_key and app_token; allow_local_network lets it reach the local network"}
+discord url view and no-url create check
+[200] PUT /alerts/7 {"name":"dd","url":"https://discord.com/api/webhooks/2/zzz"} => {"id":7,"name":"dd","kind":"discord","enabled":true,"moments":["grab"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":true}
+is url ever visible? view: {"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"}

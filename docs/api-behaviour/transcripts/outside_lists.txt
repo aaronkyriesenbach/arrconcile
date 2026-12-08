@@ -1,0 +1,147 @@
+library folder 1 pick rule 8
+## create errors
+[400] POST /outside-lists {} => {"error":"a list needs a name of at most 80 characters"}
+[400] POST /outside-lists {"name":"l"} => {"error":"kind must be tmdb_list, trakt_list or mdblist_list"}
+[400] POST /outside-lists {"name":"l","kind":"tmdb_list"} => {"error":"for TMDB give the list number or its link; for Trakt give user/list, user/watchlist, a chart (trending, popular, anticipated, boxoffice, watched-weekly) or the link; for MDBList give user/list or the link"}
+[400] POST /outside-lists {"name":"l","kind":"bogus","ref":"1"} => {"error":"kind must be tmdb_list, trakt_list or mdblist_list"}
+[400] POST /outside-lists {"kind":"tmdb_list","ref":"1"} => {"error":"a list needs a name of at most 80 characters"}
+[409] POST /outside-lists {"name":"l","kind":"tmdb_list","ref":"1","library_folder_id":999} => {"error":"no movie Library folder"}
+[400] POST /outside-lists {"name":"l","kind":"tmdb_list","ref":"1","pick_rules_id":999} => {"error":"no Pick rules with that id"}
+[400] POST /outside-lists {"name":"l","kind":"tmdb_list","ref":"1","release_gate":"bogus"} => {"error":"release_gate must be announced, in_cinemas or released"}
+[400] POST /outside-lists {"name":"l","kind":"tmdb_list","ref":"1","sync_every_hours":-1} => {"error":"sync_every_hours must be between 6 and 168"}
+## create minimal (enabled false to avoid network)
+[201] POST /outside-lists {"name":"l1","kind":"tmdb_list","ref":"8133","enabled":false} => {"id":1,"name":"l1","kind":"tmdb_list","title_kind":"movie","ref":"8133","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}
+[201] POST /outside-lists {"name":"l2","kind":"tmdb_list","ref":"8134"} => {"id":2,"name":"l2","kind":"tmdb_list","title_kind":"movie","ref":"8134","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":true,"sync_every_hours":12,"last_result":"","last_error":"","job_id":108}
+[400] POST /outside-lists {"name":"  L3  ","kind":"trakt_list","ref":"  user/slug  ","enabled":false,"library_folder_id":1,"pick_rules_id":8,"release_gate":"digital","search_on_add":true,"keep_up_to_date":true,"sync_every_hours":6} => {"error":"release_gate must be announced, in_cinemas or released"}
+[409] dup name different case => {"error":"another Outside list has that name"}
+[201] dup kind+ref => {"id":3,"name":"l-dupref","kind":"tmdb_list","title_kind":"movie","ref":"8133","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}
+[201] POST /outside-lists {"name":"mdb","kind":"mdblist_list","ref":"user/list","enabled":false} => {"id":4,"name":"mdb","kind":"mdblist_list","title_kind":"movie","ref":"user/list","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}
+list: {"outside_lists":[{"id":3,"name":"l-dupref","kind":"tmdb_list","title_kind":"movie","ref":"8133","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""},{"id":1,"name":"l1","kind":"tmdb_list","title_kind":"movie","ref":"8133","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""},{"id":2,"name":"l2","kind":"tmdb_list","title_kind":"movie","ref":"8134","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":true,"sync_every_hours":12,"last_result":"","last_error":""},{"id":4,"name":"mdb","kind":"mdblist_list","title_kind":"movie","ref":"user/list","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}]}
+[200] identical PUT of view => {"id":1,"name":"l1","kind":"tmdb_list","title_kind":"movie","ref":"8133","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}
+   diff identical PUT: NONE
+[400] PUT {} => {"error":"a list needs a name of at most 80 characters"}
+[400] PUT {name} => {"error":"kind must be tmdb_list, trakt_list or mdblist_list"}
+[400] PUT {name,kind} => {"error":"for TMDB give the list number or its link; for Trakt give user/list, user/watchlist, a chart (trending, popular, anticipated, boxoffice, watched-weekly) or the link; for MDBList give user/list or the link"}
+[404] PUT /outside-lists/999 {"name":"z","kind":"tmdb_list","ref":"1"} => {"error":"not found"}
+-- rename  PUT {"name":"l1b","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: {"enabled":[false,true],"name":["l1","l1b"]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- rename back  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: {"name":["l1b","l1"]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+[409] rename dup => {"error":"another Outside list has that name"}
+-- kind change  PUT {"name":"l1","kind":"trakt_list","ref":"8133"} -> 400
+   error: {"error":"for TMDB give the list number or its link; for Trakt give user/list, user/watchlist, a chart (trending, popular, anticipated, boxoffice, watched-weekly) or the link; for MDBList give user/list or the link"}
+-- kind back  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- ref change  PUT {"name":"l1","kind":"tmdb_list","ref":"9999"} -> 200
+   view diff before->after: {"ref":["8133","9999"]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- ref back  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: {"ref":["9999","8133"]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- id  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","id":99} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+view: {"id":1,"name":"l1","kind":"tmdb_list","title_kind":"movie","ref":"8133","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":true,"sync_every_hours":12,"last_result":"","last_error":""}
+-- enabled omitted (was true)  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- enabled null  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","enabled":null} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- enabled = false  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","enabled":false} -> 200
+   view diff before->after: {"enabled":[true,false]}
+-- keep_up_to_date omitted (was true)  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- keep_up_to_date null  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","keep_up_to_date":null} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- keep_up_to_date = false  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","keep_up_to_date":false} -> 200
+   view diff before->after: {"keep_up_to_date":[true,false]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- search_on_add omitted (was true)  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: {"search_on_add":[true,false]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- search_on_add null  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","search_on_add":null} -> 200
+   view diff before->after: {"search_on_add":[true,false]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- search_on_add = false  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","search_on_add":false} -> 200
+   view diff before->after: {"search_on_add":[true,false]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- sync_every_hours omitted (was 6)  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: {"sync_every_hours":[6,12]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- sync_every_hours null  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","sync_every_hours":null} -> 200
+   view diff before->after: {"sync_every_hours":[6,12]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- sync_every_hours = 0  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","sync_every_hours":0} -> 200
+   view diff before->after: {"sync_every_hours":[6,12]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+   SETUP FAILED 400 {"error":"release_gate must be announced, in_cinemas or released"}
+-- release_gate omitted (was "digital")  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+   SETUP FAILED 400 {"error":"release_gate must be announced, in_cinemas or released"}
+-- release_gate null  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","release_gate":null} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+   SETUP FAILED 400 {"error":"release_gate must be announced, in_cinemas or released"}
+-- release_gate = ""  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","release_gate":""} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- library_folder_id omitted (was 1)  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- library_folder_id null  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","library_folder_id":null} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- library_folder_id = 0  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","library_folder_id":0} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- pick_rules_id omitted (was 8)  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: {"pick_rules_id":[8,null]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- pick_rules_id null  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","pick_rules_id":null} -> 200
+   view diff before->after: {"pick_rules_id":[8,null]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- pick_rules_id = 0  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","pick_rules_id":0} -> 200
+   view diff before->after: {"pick_rules_id":[8,null]}
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- release_gate values  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","release_gate":"theatrical"} -> 400
+   error: {"error":"release_gate must be announced, in_cinemas or released"}
+-- release_gate Digital case  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","release_gate":"Digital"} -> 400
+   error: {"error":"release_gate must be announced, in_cinemas or released"}
+-- sync_every_hours huge  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","sync_every_hours":100000} -> 400
+   error: {"error":"sync_every_hours must be between 6 and 168"}
+-- library_folder_id nonexistent  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","library_folder_id":999} -> 409
+   error: {"error":"no movie Library folder"}
+-- pick_rules_id nonexistent  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","pick_rules_id":999} -> 400
+   error: {"error":"no Pick rules with that id"}
+-- pick_rules_id -1  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","pick_rules_id":-1} -> 400
+   error: {"error":"no Pick rules with that id"}
+-- ref whitespace  PUT {"name":"l1","kind":"tmdb_list","ref":"  8133  "} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+-- ref restore  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+## PUT all set then PUT base only
+-- set refs  PUT {"name":"l1","kind":"tmdb_list","ref":"8133","library_folder_id":1,"pick_rules_id":8,"release_gate":"digital","search_on_add":true,"keep_up_to_date":true,"sync_every_hours":6,"enabled":false} -> 400
+   error: {"error":"release_gate must be announced, in_cinemas or released"}
+-- PUT base only  PUT {"name":"l1","kind":"tmdb_list","ref":"8133"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[109,"<absent>"]}
+## references: delete pick rule / library folder in use by outside list
+[204] DELETE /pick-rules/8 => null
+[409] DELETE /library-folders/1 => {"error":"an outside list adds to this Library folder; point it at another folder first"}
+list now: [{"id":3,"name":"l-dupref","kind":"tmdb_list","title_kind":"movie","ref":"8133","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}]
+## sync endpoint and delete
+[202] POST /outside-lists/1/sync => {"job_id":109}
+[204] DELETE /outside-lists/4 => null
+[404] again => {"error":"not found"}
+[201] POST /outside-lists {"name":"reuse","kind":"tmdb_list","ref":"5","enabled":false} => {"id":4,"name":"reuse","kind":"tmdb_list...<280 bytes>
+deleted 4 new 4
+order: [(3, 'l-dupref'), (1, 'l1'), (2, 'l2'), (4, 'reuse')]

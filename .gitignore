@@ -1,0 +1,7 @@
+/test/data*/
+/test/secrets/
+/bin/
+/dist/
+*.test
+*.out
+/test/.k8s-api-key

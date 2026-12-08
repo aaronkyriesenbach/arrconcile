@@ -1,0 +1,128 @@
+[200] PUT /settings/watch-history {"enabled":true} => {"enabled":true}
+## create errors / defaults
+[400] POST /library/cleanup-rules {"name":"r","kind":"movie","conditions":{}} => {"error":"a rule needs at least one condition"}
+[400] POST /library/cleanup-rules {"name":"r","kind":"movie","conditions":null} => {"error":"a rule needs at least one condition"}
+[400] POST /library/cleanup-rules {"kind":"movie","conditions":{"last_watched_days":30}} => {"error":"a rule needs a name of up to 100 characters"}
+[400] POST /library/cleanup-rules {"name":"r","kind":"movie","conditions":{"last_watched_days":-1}} => {"error":"days are 0 to 3650"}
+[201] POST /library/cleanup-rules {"name":"r","kind":"movie","conditions":{"last_watched_days":0}} => {"id":1,"name":"r","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":0},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}
+[500] POST /library/cleanup-rules {"name":"r","kind":"movie","conditions":{"last_watched_days":30},"library_folder_id":999} => {"error":"something went wrong; see the log"}
+[201] movie rule on show folder => {"id":2,"name":"r","kind":"movie","library_folder_id":2,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}
+[201] state on at create => {"id":3,"name":"r","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}
+[201] POST /library/cleanup-rules {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"library_folder_id":1,"grace_days":3,"never_add":true,"plex_label":true} => {"id":4,"name":"r1","kind":"movie","library_folder_id":1,"conditions":{"last_watched_days":30},"grace_days":3,"never_add":true,"plex_label":true,"state":"preview","previewed_at":null}
+[201] dup name uppercase => {"id":5,"name":"R1","kind":"movie","library_folder_id":null,"conditions":{"added_unwatched_days":10},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}
+[201] POST /library/cleanup-rules {"name":"  r2  ","kind":"show","conditions":{"added_unwatched_days":10,"finished_by":{"days":5,"people":[]},"asked_by":[1]}} => {"id":6,"name":"  r2  ","kind":"show","library_folder_id":null,"conditions":{"finished_by":{"people":[],"days":5},"added_unwatched_days":10,"asked_by":[1]},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}
+conditions keys test list: {"people":[],"rules":[{"id":1,"name":"r","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":0},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null},{"id":2,"name":"r","kind":"movie","library_folder_id":2,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null},{"id":3,"name":"r","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null},{"id":4,"name":"r1","kind":"movie","library_folder_id":1,"conditions":{"last_watched_days":30},"grace_days":3,"never_add":true,"plex_label":true,"state":"preview","previewed_at":null},{"id":5,"name":"R1","kind":"movie","library_folder_id":null,"conditions":{"added_unwatched_days":10},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null},{"id":6,"name":"  r2  ","kind":"show","library_folder_id":null,"conditions":{"finished_by":{"people":[],"days":5},"added_unwatched_days":10,"asked_by":[1]},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}],"watch_history":true}
+[200] identical PUT of view => {"id":4,"name":"r1","kind":"movie","library_folder_id":1,"conditions":{"last_watched_days":30},"grace_days":3,"never_add":true,"plex_label":true,"state":"preview","previewed_at":null}
+   diff identical PUT: NONE
+[400] PUT /library/cleanup-rules/4 {} => {"error":"a rule needs a name of up to 100 characters"}
+[400] PUT {name} => {"error":"a rule is for movies or shows"}
+[400] PUT {name,kind} => {"error":"a rule is in preview, on or off"}
+[404] PUT /library/cleanup-rules/999 {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} => {"error":"not found"}
+-- rename  PUT {"name":"r1b","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"name":["r1","r1b"]}
+-- rename back  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"name":["r1b","r1"]}
+[200] rename dup => {"id":4,"name":"r2","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}
+-- kind change  PUT {"name":"r1","kind":"show","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"kind":["movie","show"]}
+-- kind restore  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"kind":["show","movie"]}
+-- id  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","id":55} -> 200
+   view diff before->after: NONE
+## scalars
+-- library_folder_id omitted (was 1)  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"library_folder_id":[1,null]}
+-- library_folder_id null  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","library_folder_id":null} -> 200
+   view diff before->after: {"library_folder_id":[1,null]}
+-- library_folder_id = 0  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","library_folder_id":0} -> 500
+   error: {"error":"something went wrong; see the log"}
+-- grace_days omitted (was 3)  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"grace_days":[3,0]}
+-- grace_days null  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","grace_days":null} -> 200
+   view diff before->after: {"grace_days":[3,0]}
+-- grace_days = 0  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","grace_days":0} -> 200
+   view diff before->after: {"grace_days":[3,0]}
+-- never_add omitted (was true)  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"never_add":[true,false]}
+-- never_add null  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","never_add":null} -> 200
+   view diff before->after: {"never_add":[true,false]}
+-- never_add = false  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","never_add":false} -> 200
+   view diff before->after: {"never_add":[true,false]}
+-- plex_label omitted (was true)  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"plex_label":[true,false]}
+-- plex_label null  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","plex_label":null} -> 200
+   view diff before->after: {"plex_label":[true,false]}
+-- plex_label = false  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","plex_label":false} -> 200
+   view diff before->after: {"plex_label":[true,false]}
+-- grace_days -1  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","grace_days":-1} -> 400
+   error: {"error":"the wait is 0 to 365 days"}
+-- grace_days 100000  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","grace_days":100000} -> 400
+   error: {"error":"the wait is 0 to 365 days"}
+-- library_folder_id show folder  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview","library_folder_id":2} -> 200
+   view diff before->after: {"library_folder_id":[null,2]}
+## conditions nested
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions partial  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":31},"state":"preview"} -> 200
+   view diff before->after: {"conditions.last_watched_days":[30,31]}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions {}  PUT {"name":"r1","kind":"movie","conditions":{},"state":"preview"} -> 400
+   error: {"error":"a rule needs at least one condition"}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions null  PUT {"name":"r1","kind":"movie","conditions":null,"state":"preview"} -> 400
+   error: {"error":"a rule needs at least one condition"}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions omitted  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"conditions.last_watched_days":[31,30]}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions only added_unwatched_days  PUT {"name":"r1","kind":"movie","conditions":{"added_unwatched_days":20},"state":"preview"} -> 200
+   view diff before->after: {"conditions.added_unwatched_days":["<absent>",20],"conditions.last_watched_days":[30,"<absent>"]}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions all-zero  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":0,"added_unwatched_days":0},"state":"preview"} -> 200
+   view diff before->after: {"conditions.added_unwatched_days":[20,0],"conditions.last_watched_days":["<absent>",0]}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions finished_by partial {days}  PUT {"name":"r1","kind":"movie","conditions":{"finished_by":{"days":7}},"state":"preview"} -> 200
+   view diff before->after: {"conditions.added_unwatched_days":[0,"<absent>"],"conditions.finished_by.days":["<absent>",7],"conditions.finished_by.people":["<absent>",null],"conditions.last_watched_days":[0,"<absent>"]}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions finished_by {}  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30,"finished_by":{}},"state":"preview"} -> 200
+   view diff before->after: {"conditions.finished_by.days":[7,0],"conditions.last_watched_days":["<absent>",30]}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions finished_by null  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30,"finished_by":null},"state":"preview"} -> 200
+   view diff before->after: {"conditions.finished_by.days":[0,"<absent>"],"conditions.finished_by.people":[null,"<absent>"]}
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions asked_by []  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30,"asked_by":[]},"state":"preview"} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"the rule could not be read"}
+-- conditions asked_by null  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30,"asked_by":null},"state":"preview"} -> 200
+   view diff before->after: NONE
+-- conditions asked_by unknown user  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30,"asked_by":[999]},"state":"preview"} -> 200
+   view diff before->after: {"conditions.asked_by":["<absent>",[999]]}
+-- conditions unknown key  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30,"bogus":1},"state":"preview"} -> 200
+   view diff before->after: NONE
+-- conditions restore  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: NONE
+## state: preview/on/off
+-- state off  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"off"} -> 200
+   view diff before->after: {"state":["preview","off"]}
+-- state on without a preview  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"on"} -> 409
+   error: {"error":"preview the rule first: a rule turns on only within a day of its last preview"}
+[200] GET /library/cleanup-rules/4/preview => {"matches":[],"skipped":[],"bytes":0,"folder_titles":0,"too_wide":false,"watch_history":true}
+after preview: {"id":4,"name":"r1","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"off","previewed_at":"2026-12-08T01:14:02.053609222Z"}
+-- state on after preview  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"on"} -> 200
+   view diff before->after: {"state":["off","on"]}
+-- PUT identical while on (keeps state?)  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: {"state":["on","preview"]}
+-- change conditions while on  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":31},"state":"preview"} -> 200
+   view diff before->after: {"conditions.last_watched_days":[30,31]}
+-- state preview  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"preview"} -> 200
+   view diff before->after: NONE
+-- state bogus  PUT {"name":"r1","kind":"movie","conditions":{"last_watched_days":30},"state":"bogus"} -> 400
+   error: {"error":"a rule is in preview, on or off"}
+[200] restore => {"id":4,"name":"r1","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":30},"g...<188 bytes>
+## delete / id reuse / referencing library folder
+[204] DELETE library folder referenced by cleanup rule => null
+rule after folder delete: {"id":4,"name":"r1","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}
+[204] DELETE /library/cleanup-rules/6 => null
+[404] again => {"error":"not found"}
+[201] POST /library/cleanup-rules {"name":"reuse","kind":"movie","conditions":{"last_watched_days":30}} => {"id":6,"name":"reuse","kind":"movie","library_folder_id":nu...<191 bytes>
+deleted 6 new 6
+[200] PUT /settings/watch-history {"enabled":false} => {"enabled":false}

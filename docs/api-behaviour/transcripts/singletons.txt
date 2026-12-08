@@ -1,0 +1,239 @@
+
+## naming
+view keys not in spec Input: ['music_colon', 'music_illegal', 'music_rename_on_import', 'show_colon', 'show_illegal', 'show_rename_on_import', 'title_language'] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"example":"Dune - Part Two (2024) 1080p BluRay.mkv","example_episodes":{"anime":"Blade Song/Season 5/Blade Song - S05E12 - 112 - Rain 1080p WEB.mkv",...<5024 bytes>
+PUT {}: 200 ok
+  file_pattern (str): {"perturb":"sent \"{title} ({year}) {quality}a\" stored \"{title} ({year}) {quality}a\"","omitted":"kept","null":"kept","restore":"ok"}
+  folder_pattern (str): {"perturb":"sent \"{title} ({year})a\" stored \"{title} ({year})a\"","omitted":"kept","null":"kept","restore":"ok"}
+  colon (str): {"perturb":"sent \"dash\" stored \"dash\"","omitted":"kept","null":"kept","restore":"ok"}
+  illegal (str): {"perturb":"sent \"remove\" stored \"remove\"","omitted":"kept","null":"kept","restore":"ok"}
+  rename_on_import (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  group_by_genre (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  group_by_letter (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  show_group_by_letter (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  show_rename_on_import (bool, NOT in Input schema): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  show_colon (str, NOT in Input schema): {"perturb":"rejected \"smart x\": {\"error\":\"show_colon must be smart, dash, space_dash, space_dash_space or remove\"}"}
+  show_illegal (str, NOT in Input schema): {"perturb":"rejected \"replace x\": {\"error\":\"show_illegal must be replace or remove\"}"}
+  music_rename_on_import (bool, NOT in Input schema): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  music_colon (str, NOT in Input schema): {"perturb":"rejected \"smart x\": {\"error\":\"music_colon must be smart, dash, space_dash, space_dash_space or remove\"}"}
+  music_illegal (str, NOT in Input schema): {"perturb":"rejected \"replace x\": {\"error\":\"music_illegal must be replace or remove\"}"}
+  show_folder_pattern (str): {"perturb":"sent \"{title} ({year})a\" stored \"{title} ({year})a\"","omitted":"kept","null":"kept","restore":"ok"}
+  season_folders (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  season_folder_pattern (str): {"perturb":"sent \"Season {season}a\" stored \"Season {season}a\"","omitted":"kept","null":"kept","restore":"ok"}
+  specials_folder (str): {"perturb":"sent \"Specialsa\" stored \"Specialsa\"","omitted":"kept","null":"kept","restore":"ok"}
+  episode_pattern (str): {"perturb":"sent \"{title} - {episode} - {episode_title} {quality}a\" stored \"{title} - {episode} - {episode_title} {quality}a\"","omitted":"kept","null":"kept","restore":"ok"}
+  daily_pattern (str): {"perturb":"sent \"{title} - {air_date} - {episode_title} {quality}a\" stored \"{title} - {air_date} - {episode_title} {quality}a\"","omitted":"kept","null":"kept","restore":"ok"}
+  anime_pattern (str): {"perturb":"sent \"{title} - {episode} - {absolute} - {episode_title} {quality...<63 bytes> stored \"{title} - {episode} - {absolute} - {episode_title} {quality...<63 bytes>","omitted":"kept","null":"kept","restore":"ok"}
+  multi_episode_style (str): {"perturb":"sent \"short_range\" stored \"short_range\"","omitted":"kept","null":"kept","restore":"ok"}
+  air_date_style (str): {"perturb":"sent \"dot\" stored \"dot\"","omitted":"kept","null":"kept","restore":"ok"}
+  absolute_digits (int): {"perturb":"sent 4 stored 4","omitted":"kept","null":"kept","restore":"ok"}
+  adopt_scan_limit (int): {"perturb":"sent 5001 stored 5001","omitted":"kept","null":"kept","restore":"ok"}
+  music_adopt_scan_limit (int): {"perturb":"sent 51 stored 51","omitted":"kept","null":"kept","restore":"ok"}
+  artist_folder_pattern (str): {"perturb":"sent \"{artist}a\" stored \"{artist}a\"","omitted":"kept","null":"kept","restore":"ok"}
+  album_folder_pattern (str): {"perturb":"sent \"{album} ({year})a\" stored \"{album} ({year})a\"","omitted":"kept","null":"kept","restore":"ok"}
+  track_pattern (str): {"perturb":"sent \"{track} - {track_title}a\" stored \"{track} - {track_title}a\"","omitted":"kept","null":"kept","restore":"ok"}
+  multi_disc_track_pattern (str): {"perturb":"sent \"{disc}-{track} - {track_title}a\" stored \"{disc}-{track} - {track_title}a\"","omitted":"kept","null":"kept","restore":"ok"}
+  disc_folders (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  disc_folder_pattern (str): {"perturb":"sent \"Disc {disc}a\" stored \"Disc {disc}a\"","omitted":"kept","null":"kept","restore":"ok"}
+  music_read_tags (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  title_language (str, NOT in Input schema): {"perturb":"rejected \" x\": {\"error\":\"unknown title language \\\" x\\\"\"}"}
+final view equals original view: True
+
+## search
+view keys not in spec Input: [] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"feed_check_minutes":20,"missing_search_count":20,"missing_search_better":false,"try_next_downloader":true,"missing_search_shows":true,"season_pack_u...<572 bytes>
+PUT {}: 200 ok
+  feed_check_minutes (int): {"perturb":"sent 21 stored 21","omitted":"kept","null":"kept","restore":"ok"}
+  missing_search_count (int): {"perturb":"sent 21 stored 21","omitted":"kept","null":"kept","restore":"ok"}
+  missing_search_better (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  try_next_downloader (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  missing_search_shows (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  season_pack_upgrade (str): {"perturb":"sent \"any\" stored \"any\"","omitted":"kept","null":"kept","restore":"ok"}
+  season_pack_prefer (str): {"perturb":"sent \"always\" stored \"always\"","omitted":"kept","null":"kept","restore":"ok"}
+  multi_season_packs (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  missing_search_music (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  music_discography_packs (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  album_track_tolerance (int): {"perturb":"sent 1 stored 1","omitted":"kept","null":"kept","restore":"ok"}
+  album_extra_files (int): {"perturb":"sent 1 stored 1","omitted":"kept","null":"kept","restore":"ok"}
+  artist_search_cap (int): {"perturb":"sent 201 stored 201","omitted":"kept","null":"kept","restore":"ok"}
+  refuse_early_releases (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  early_release_grace_hours (int): {"perturb":"sent 25 stored 25","omitted":"kept","null":"kept","restore":"ok"}
+  refuse_tiny_releases (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  import_min_video_mb (int): {"perturb":"sent 1 stored 1","omitted":"kept","null":"kept","restore":"ok"}
+  import_min_track_kb (int): {"perturb":"sent 1 stored 1","omitted":"kept","null":"kept","restore":"ok"}
+  import_size_floors (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  hold_unknown_releases (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  episode_default_minutes (int): {"perturb":"sent 21 stored 21","omitted":"kept","null":"kept","restore":"ok"}
+final view equals original view: True
+
+## shows
+view keys not in spec Input: [] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"season_choice":"all","new_seasons":"all","episode_order":"aired","details_source":"tmdb","keep_specials":false,"episode_wait_minutes":0}
+PUT {}: 200 ok
+  season_choice (str): {"perturb":"sent \"future\" stored \"future\"","omitted":"kept","null":"kept","restore":"ok"}
+  new_seasons (str): {"perturb":"sent \"none\" stored \"none\"","omitted":"kept","null":"kept","restore":"ok"}
+  episode_order (str): {"perturb":"sent \"daily\" stored \"daily\"","omitted":"kept","null":"kept","restore":"ok"}
+  details_source (str): {"perturb":"sent \"tvmaze\" stored \"tvmaze\"","omitted":"kept","null":"kept","restore":"ok"}
+  keep_specials (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  episode_wait_minutes (int): {"perturb":"sent 1 stored 1","omitted":"kept","null":"kept","restore":"ok"}
+final view equals original view: True
+
+## music
+view keys not in spec Input: [] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"album_choice":"all","new_albums":"all","album_types":["album","ep"],"secondary_types":["studio"],"release_statuses":["official"],"pressing_rule":"co...<234 bytes>
+PUT {}: 200 ok
+  album_choice (str): {"perturb":"sent \"future\" stored \"future\"","omitted":"kept","null":"kept","restore":"ok"}
+  new_albums (str): {"perturb":"sent \"new\" stored \"new\"","omitted":"kept","null":"kept","restore":"ok"}
+  pressing_rule (str): {"perturb":"sent \"most_tracks\" stored \"most_tracks\"","omitted":"kept","null":"kept","restore":"ok"}
+  cache_hours (int): {"perturb":"sent 25 stored 25","omitted":"kept","null":"kept","restore":"ok"}
+  musicbrainz_allow_local_network (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  album_types (list): {"setup_http":200,"setup_stored":["ep","album"],"variant []":{"http":400,"error":"{\"error\":\"album_types must list at least one of album, ep, single, broadcast, other\"}"},"variant partial [first]":{"http":200,"result":["album"],"same_as_setup":false},"variant null":{"http":400,"error":"{\"error\":\"album_types must list at least one of album, ep, single, broadcast, other\"}"},"omitted":{"http":200,"kept_setup":true},"restore_equal":true}
+  secondary_types (list): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":["studio"],"variant []":{"http":400,"error":"{\"error\":\"secondary_types must list at least one of studio, compilation, soundtrack, spokenword, interview, audiobook, audio drama, live, remix, dj-mix, mixtape/street, demo, field recording\"}"},"variant partial [first]":{"http":200,"result":["studio"],"same_as_setup":true},"variant null":{"http":400,"error":"{\"error\":\"secondary_types must list at least one of studio, compilation, soundtrack, spokenword, interview, audiobook, audio drama, live, remix, dj-mix, mixtape/street, demo, field recording\"}"},"omitted":{"http":200,"kept_setup":true},"restore_equal":true}
+  release_statuses (list): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":["official"],"variant []":{"http":400,"error":"{\"error\":\"release_statuses must list at least one of official, promotion, bootleg, pseudo-release\"}"},"variant partial [first]":{"http":200,"result":["official"],"same_as_setup":true},"variant null":{"http":400,"error":"{\"error\":\"release_statuses must list at least one of official, promotion, bootleg, pseudo-release\"}"},"omitted":{"http":200,"kept_setup":true},"restore_equal":true}
+final view equals original view: True
+
+## release-gate
+view keys not in spec Input: [] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 400 {"error":"release_gate must be announced, in_cinemas or released"}
+PUT {}: 400 {"error":"release_gate must be announced, in_cinemas or released"}
+  release_gate (str): {"perturb":"rejected \"released x\": {\"error\":\"release_gate must be announced, in_cinemas or released\"}"}
+  gate_delay_days (int): {"perturb":"sent 1 stored 1","omitted":"reset to default 0 (one start value already equal to it)","null":"reset to default 0 (one start value already equal to it)","restore":"ok"}
+  bulk_search_respects_gate (bool): {"perturb":"sent false stored false","omitted":"reset to default false (one start value already equal to it)","null":"reset to default false (one start value already equal to it)","restore":"ok"}
+final view equals original view: True
+
+## files
+view keys not in spec Input: [] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"holding_days":7,"min_free_mb":100,"skip_free_space_check":false,"unkeep_deleted_movies":false,"unkeep_deleted_episodes":false,"id_files":"off"}
+PUT {}: 200 ok
+  holding_days (int): {"perturb":"sent 8 stored 8","omitted":"kept","null":"kept","restore":"ok"}
+  min_free_mb (int): {"perturb":"sent 101 stored 101","omitted":"kept","null":"kept","restore":"ok"}
+  skip_free_space_check (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  unkeep_deleted_movies (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  unkeep_deleted_episodes (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  id_files (str): {"perturb":"sent \"plex\" stored \"plex\"","omitted":"kept","null":"kept","restore":"ok"}
+final view equals original view: True
+
+## side-files
+view keys not in spec Input: [] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 400 {"error":"list 1 to 10 file types, such as srt or ass, each 1 to 8 letters or digits"}
+PUT {}: 400 {"error":"list 1 to 10 file types, such as srt or ass, each 1 to 8 letters or digits"}
+  on (bool): {"perturb":"sent true stored true","omitted_result":"n/a (single field)","null_result":"changed to false","restore":"ok"}
+  types (list): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":["srt"],"variant []":{"http":400,"error":"{\"error\":\"list 1 to 10 file types, such as srt or ass, each 1 to 8 letters or digits\"}"},"variant partial [first]":{"http":200,"result":["srt"],"same_as_setup":true},"variant null":{"http":400,"error":"{\"error\":\"list 1 to 10 file types, such as srt or ass, each 1 to 8 letters or digits\"}"},"omitted":{"http":400,"error":"{\"error\":\"list 1 to 10 file types, such as srt or ass, each 1 to 8 letters or digits\"}"},"restore_equal":true}
+final view equals original view: True
+
+## subtitles
+view keys not in spec Input: [] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"languages":[],"pass_mark_movie":70,"pass_mark_episode":90,"use_built_in":true,"ignore_picture_tracks":false,"hi_suffix":"hi","search_hours":6,"bette...<401 bytes>
+PUT {}: 200 ok
+  pass_mark_movie (int): {"perturb":"sent 71 stored 71","omitted":"kept","null":"kept","restore":"ok"}
+  pass_mark_episode (int): {"perturb":"sent 91 stored 91","omitted":"kept","null":"kept","restore":"ok"}
+  use_built_in (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  ignore_picture_tracks (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  hi_suffix (str): {"perturb":"sent \"cc\" stored \"cc\"","omitted":"kept","null":"kept","restore":"ok"}
+  search_hours (int): {"perturb":"sent 7 stored 7","omitted":"kept","null":"kept","restore":"ok"}
+  better (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  better_hours (int): {"perturb":"sent 13 stored 13","omitted":"kept","null":"kept","restore":"ok"}
+  better_days (int): {"perturb":"sent 8 stored 8","omitted":"kept","null":"kept","restore":"ok"}
+  batch (int): {"perturb":"sent 101 stored 101","omitted":"kept","null":"kept","restore":"ok"}
+  adaptive (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  sync_from_fps (int): {"perturb":"sent 26 stored 26","omitted":"kept","null":"kept","restore":"ok"}
+  sync_to_fps (float): {"perturb":"sent 24.976 stored 24.976","omitted":"kept","null":"kept","restore":"ok"}
+  sync_step_ms (int): {"perturb":"sent 501 stored 501","omitted":"kept","null":"kept","restore":"ok"}
+  languages (list): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":[],"variant []":{"http":200,"result":[],"same_as_setup":true},"variant null":{"http":200,"result":[],"same_as_setup":true},"omitted":{"http":200,"kept_setup":true},"restore_equal":true}
+  clean (dict): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":{"*":{"ads":true,"hi":false,"tags":false,"emoji":false,"ocr":false,"caps":false,"spacing":false,"overlap":false}},"variant partial {*}":{"http":200,"result":{"*":{"ads":true,"hi":false,"tags":false,"emoji":false,"ocr":false,"caps":false,"spacing":false,"overlap":false}},"same_as_setup":true,"diff_vs_setup":{}},"variant {}":{"http":200,"result":{},"same_as_setup":false,"diff_vs_setup":{"*.ads":[true,"<absent>"],"*.caps":[false,"<absent>"],"*.emoji":[false,"<absent>"],"*.hi":[false,"<absent>"],"*.ocr":[false,"<absent>"],"*.overlap":[false,"<absent>"],"*.spacing":[false,"<absent>"],"*.tags":[false,"<absent>"]}},"variant null":{"http":200,"result":{"*":{"ads":true,"hi":false,"tags":false,"emoji":false,"ocr":false,"caps":false,"spacing":false,"overlap":false}},"same_as_setup":true,"diff_vs_setup":{}},"omitted":{"http":200,"kept_setup":true},"restore_equal":true}
+final view equals original view: True
+
+## health
+view keys not in spec Input: ['update_check_default', 'update_check_every_days', 'update_check_local', 'update_prerelease'] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 400 {"error":"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, passw...<254 bytes>
+PUT {}: 400 {"error":"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, passw...<254 bytes>
+  every_minutes (int): {"perturb":"sent 6 stored 6","omitted":"from 6: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>; from 5: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>","null":"from 6: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>; from 5: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20...<835 bytes>
+  flap_guard (int): {"perturb":"sent 3 stored 3","omitted":"from 3: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>; from 2: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>","null":"from 3: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>; from 2: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20...<835 bytes>
+  low_space_mb (int): {"perturb":"sent 1025 stored 1025","omitted":"reset to 0","null":"reset to 0","restore":"ok"}
+  update_check_local (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  update_prerelease (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  update_check_every_days (int, NOT in Input schema): {"perturb":"rejected 10: {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>"}
+final view equals original view: True
+
+## alerts-settings
+view keys not in spec Input: [] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"pack_alerts":"one","each_limit":25}
+PUT {}: 200 ok
+  pack_alerts (str): {"perturb":"sent \"each\" stored \"each\"","omitted":"kept","null":"kept","restore":"ok"}
+  each_limit (int): {"perturb":"sent 26 stored 26","omitted":"kept","null":"kept","restore":"ok"}
+final view equals original view: True
+
+## downloaders-settings
+view keys not in spec Input: ['crawl_hours', 'crawl_kbps', 'dead_metadata_minutes', 'downloads_auto_add', 'downloads_sab_outside', 'downloads_sync'] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 400 {"error":"stalled_after_hours is 0.1 to 168"}
+PUT {}: 400 {"error":"stalled_after_hours is 0.1 to 168"}
+  stalled_after_hours (int): {"perturb":"sent 7 stored 7","omitted":"from 7: error {\"error\":\"stalled_after_hours is 0.1 to 168\"}; from 6: error {\"error\":\"stalled_after_hours is 0.1 to 168\"}","null":"from 7: error {\"error\":\"stalled_after_hours is 0.1 to 168\"}; from 6: error {\"error\":\"stalled_after_hours is 0.1 to 168\"}","restore":"ok"}
+  stalled_act_hours (int): {"perturb":"sent 25 stored 25","omitted":"from 25: error {\"error\":\"stalled_act_hours is at least stalled_after_hours and at most 720\"}; from 24: error {\"error\":\"stalled_act_hours is at least stalled_after_hours and at most 720\"}","null":"from 25: error {\"error\":\"stalled_act_hours is at least stalled_after_hours and at most 720\"}; from 24: error {\"error\":\"stalled_act_hours is at least stalled_after_hours and at most 720\"}","restore":"ok"}
+  remove_failed (bool): {"perturb":"sent false stored false","omitted":"reset to default false (one start value already equal to it)","null":"reset to default false (one start value already equal to it)","restore":"ok"}
+  fail_dangerous (bool): {"perturb":"sent false stored false","omitted":"reset to default false (one start value already equal to it)","null":"reset to default false (one start value already equal to it)","restore":"ok"}
+  replace_vanished (bool): {"perturb":"sent false stored false","omitted":"reset to default false (one start value already equal to it)","null":"reset to default false (one start value already equal to it)","restore":"ok"}
+  grab_spacing_seconds (int): {"perturb":"sent 3 stored 3","omitted":"reset to 0","null":"reset to 0","restore":"ok"}
+  try_next_downloader (bool): {"perturb":"sent false stored false","omitted":"reset to default false (one start value already equal to it)","null":"reset to default false (one start value already equal to it)","restore":"ok"}
+  remove_delete_files (bool): {"perturb":"sent false stored false","omitted":"reset to default false (one start value already equal to it)","null":"reset to default false (one start value already equal to it)","restore":"ok"}
+  remove_turn_down (bool): {"perturb":"sent true stored true","omitted":"reset to default false (one start value already equal to it)","null":"reset to default false (one start value already equal to it)","restore":"ok"}
+  remove_search_again (bool): {"perturb":"sent false stored false","omitted":"reset to default false (one start value already equal to it)","null":"reset to default false (one start value already equal to it)","restore":"ok"}
+  downloads_sync (str, NOT in Input schema): {"perturb":"accepted but unchanged (\"on x\")"}
+  downloads_sab_outside (bool, NOT in Input schema): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  downloads_auto_add (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  dead_metadata_minutes (int, NOT in Input schema): {"perturb":"sent 10 stored 10","omitted":"kept","null":"kept","restore":"ok"}
+  crawl_kbps (int, NOT in Input schema): {"perturb":"sent 1 stored 1","omitted":"kept","null":"kept","restore":"ok"}
+  crawl_hours (int, NOT in Input schema): {"perturb":"sent 1 stored 1","omitted":"kept","null":"kept","restore":"ok"}
+final view equals original view: True
+
+## ui
+view keys not in spec Input: ['artwork_cache_gb', 'count_install', 'history_other_days', 'history_routine_days', 'log_level', 'signin_library_art'] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"autoplay_trailers":true,"signin_library_art":false,"artwork_cache_gb":5,"history_routine_days":30,"history_other_days":0,"count_install":true,"log_l...<163 bytes>
+PUT {}: 200 ok
+  autoplay_trailers (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  signin_library_art (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  artwork_cache_gb (int, NOT in Input schema): {"perturb":"sent 10 stored 10","omitted":"kept","null":"kept","restore":"ok"}
+  history_routine_days (int, NOT in Input schema): {"perturb":"sent 31 stored 31","omitted":"kept","null":"kept","restore":"ok"}
+  history_other_days (int, NOT in Input schema): {"perturb":"sent 1 stored 1","omitted":"kept","null":"kept","restore":"ok"}
+  count_install (bool, NOT in Input schema): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  log_level (str, NOT in Input schema): {"perturb":"rejected \"info x\": {\"error\":\"log_level is error, warn, info or verbose\"}"}
+final view equals original view: True
+
+## default-tracks
+view keys not in spec Input: ['audio', 'enabled', 'subtitles'] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"enabled":false,"audio":[],"subtitles":[]}
+PUT {}: 200 ok
+  enabled (bool, NOT in Input schema): {"perturb":"rejected true: {\"error\":\"pick at least one language\"}"}
+  audio (list, NOT in Input schema): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":[],"variant []":{"http":200,"result":[],"same_as_setup":true},"variant null":{"http":200,"result":[],"same_as_setup":true},"omitted":{"http":200,"kept_setup":true},"restore_equal":true}
+  subtitles (list, NOT in Input schema): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":[],"variant []":{"http":200,"result":[],"same_as_setup":true},"variant null":{"http":200,"result":[],"same_as_setup":true},"omitted":{"http":200,"kept_setup":true},"restore_equal":true}
+final view equals original view: True
+
+## watch-history
+view keys not in spec Input: ['enabled'] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 400 {"error":"send {\"enabled\": true} or {\"enabled\": false}"}
+PUT {}: 400 {"error":"send {\"enabled\": true} or {\"enabled\": false}"}
+  enabled (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted_result":"n/a (single field)","null_result":"kept","restore":"ok"}
+final view equals original view: True
+
+## plex-labels
+view keys not in spec Input: ['askers', 'enabled', 'label'] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"enabled":false,"label":"holyarrs","askers":false}
+PUT {}: 200 ok
+  enabled (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  label (str, NOT in Input schema): {"perturb":"sent \"holyarrsa\" stored \"holyarrsa\"","omitted":"kept","null":"kept","restore":"ok"}
+  askers (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+final view equals original view: True

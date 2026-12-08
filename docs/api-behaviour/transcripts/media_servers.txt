@@ -1,0 +1,148 @@
+## create errors
+[400] POST /media-servers {} => {"error":"a media server needs a name of at most 80 characters"}
+[400] POST /media-servers {"name":"m"} => {"error":"kind must be plex, jellyfin, emby, subsonic, kodi or silo"}
+[400] POST /media-servers {"name":"m","kind":"jellyfin"} => {"error":"the address must be an http or https link with a host, like http://192.168.1.10:32400"}
+[400] POST /media-servers {"name":"m","kind":"bogus","url":"http://fakeindexer:9117"} => {"error":"kind must be plex, jellyfin, emby, subsonic, kodi or silo"}
+[400] no name => {"error":"a media server needs a name of at most 80 characters"}
+[400] POST /media-servers {"name":"m","kind":"jellyfin","url":"ftp://x"} => {"error":"the address must be an http or https link with a host, like http://192.168.1.10:32400"}
+## create minimal (enabled absent) vs enabled false
+[201] POST /media-servers {"name":"m0","kind":"jellyfin","url":"http://fakeindexer:9117","enabled":false,"token":"t0"} => {"id":1,"name":"m0","kind":"jellyfin","url":"http://fakeindexer:9117","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":false,"on_import":true,"on_rename":true,"on_delete":true,"path_from":"","path_to":"","allow_local_network":true,"web_url":"","plain_password":false}
+[201] POST /media-servers {"name":"m1","kind":"jellyfin","url":"http://fakeindexer:9118","token":"t0"} => {"id":2,"name":"m1","kind":"jellyfin","url":"http://fakeindexer:9118","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":true,"on_import":true,"on_rename":true,"on_delete":true,"path_from":"","path_to":"","allow_local_network":true,"web_url":"","plain_password":false}
+[201] POST /media-servers {"name":"  M2  ","kind":"emby","url":"  HTTP://FakeIndexer:9117/Path/  ","enabled":false,"token":"tk","path_from":"/data/movies/","path_to":"/mnt/movies/","web_url":" http://web.example/ "} => {"id":3,"name":"M2","kind":"emby","url":"HTTP://FakeIndexer:9117/Path","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":false,"on_import":true,"on_rename":true,"on_delete":true,"path_from":"/data/movies/","path_to":"/mnt/movies/","allow_local_network":true,"web_url":"http://web.example","plain_password":false}
+[409] dup name differing case => {"error":"another media server has that name"}
+[201] POST /media-servers {"name":"sub","kind":"subsonic","url":"http://fakeindexer:9117","enabled":false,"username":"bob","token":"pw"} => {"id":4,"name":"sub","kind":"subsonic","url":"http://fakeindexer:9117","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":false,"on_import":true,"on_rename":true,"on_delete":true,"path_from":"","path_to":"","allow_local_network":true,"web_url":"","plain_password":false}
+## identical PUT
+[200] PUT full view => {"id":1,"name":"m0","kind":"jellyfin","url":"http://fakeindexer:9117","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":false,"on_import":true,"on_rename":true,"on_delete":true,"path_from":"","path_to":"","allow_local_network":true,"web_url":"","plain_password":false}
+   diff identical PUT: NONE
+[400] PUT {} => {"error":"a media server needs a name of at most 80 characters"}
+[200] PUT {name} => {"id":1,"name":"m0","kind":"jellyfin","url":"http://fakeindexer:9117","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":false,"on_import":true,"on_rename":true,"on_delete":true,"path_from":"","path_to":"","allow_local_network":true,"web_url":"","plain_password":false}
+[404] PUT /media-servers/999 {"name":"zz"} => {"error":"no such media server"}
+[409] dup => {"error":"another media server has that name"}
+-- rename  PUT {"name":"m0b"} -> 200
+   view diff before->after: {"name":["m0","m0b"]}
+-- rename back  PUT {"name":"m0"} -> 200
+   view diff before->after: {"name":["m0b","m0"]}
+-- kind change  PUT {"name":"m0","kind":"emby"} -> 200
+   view diff before->after: NONE
+-- kind back  PUT {"name":"m0","kind":"jellyfin"} -> 200
+   view diff before->after: NONE
+-- id  PUT {"name":"m0","id":99} -> 200
+   view diff before->after: NONE
+## top-level scalar semantics
+defaults: {"id":1,"name":"m0","kind":"jellyfin","url":"http://fakeindexer:9117","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":false,"on_import":true,"on_rename":true,"on_delete":true,"path_from":"","path_to":"","allow_local_network":true,"web_url":"","plain_password":false}
+-- allow_local_network omitted (was false)  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+-- allow_local_network null  PUT {"name":"m0","allow_local_network":null} -> 200
+   view diff before->after: NONE
+-- allow_local_network = true  PUT {"name":"m0","allow_local_network":true} -> 200
+   view diff before->after: {"allow_local_network":[false,true]}
+-- enabled omitted (was true)  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+-- enabled null  PUT {"name":"m0","enabled":null} -> 200
+   view diff before->after: NONE
+-- enabled = false  PUT {"name":"m0","enabled":false} -> 200
+   view diff before->after: {"enabled":[true,false]}
+-- on_delete omitted (was true)  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+-- on_delete null  PUT {"name":"m0","on_delete":null} -> 200
+   view diff before->after: NONE
+-- on_delete = false  PUT {"name":"m0","on_delete":false} -> 200
+   view diff before->after: {"on_delete":[true,false]}
+-- on_import omitted (was false)  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+-- on_import null  PUT {"name":"m0","on_import":null} -> 200
+   view diff before->after: NONE
+-- on_import = true  PUT {"name":"m0","on_import":true} -> 200
+   view diff before->after: {"on_import":[false,true]}
+-- on_rename omitted (was false)  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+-- on_rename null  PUT {"name":"m0","on_rename":null} -> 200
+   view diff before->after: NONE
+-- on_rename = true  PUT {"name":"m0","on_rename":true} -> 200
+   view diff before->after: {"on_rename":[false,true]}
+   SETUP FAILED 400 {"error":"give both sides of the path map, or neither"}
+-- path_from omitted (was "/data/movies")  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"give both sides of the path map, or neither"}
+-- path_from null  PUT {"name":"m0","path_from":null} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"give both sides of the path map, or neither"}
+-- path_from = ""  PUT {"name":"m0","path_from":""} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"give both sides of the path map, or neither"}
+-- path_to omitted (was "/mnt/movies")  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"give both sides of the path map, or neither"}
+-- path_to null  PUT {"name":"m0","path_to":null} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"give both sides of the path map, or neither"}
+-- path_to = ""  PUT {"name":"m0","path_to":""} -> 200
+   view diff before->after: NONE
+-- plain_password omitted (was true)  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+-- plain_password null  PUT {"name":"m0","plain_password":null} -> 200
+   view diff before->after: NONE
+-- plain_password = false  PUT {"name":"m0","plain_password":false} -> 200
+   view diff before->after: NONE
+-- web_url omitted (was "http://web.example")  PUT {"name":"m0"} -> 200
+   view diff before->after: {"web_url":["http://web.example",""]}
+-- web_url null  PUT {"name":"m0","web_url":null} -> 200
+   view diff before->after: {"web_url":["http://web.example",""]}
+-- web_url = ""  PUT {"name":"m0","web_url":""} -> 200
+   view diff before->after: {"web_url":["http://web.example",""]}
+-- set everything  PUT {"name":"m0","allow_local_network":false,"enabled":true,"on_delete":true,"on_import":false,"on_rename":false,"path_from":"/data/movies","path_to":"/mnt/movies","plain_password":true,"web_url":"http://web.example"} -> 200
+   view diff before->after: {"allow_local_network":[true,false],"enabled":[false,true],"on_delete":[false,true],"on_import":[true,false],"on_rename":[true,false],"path_from":["","/data/movies"],"path_to":["","/mnt/movies"],"web_url":["","http://web.example"]}
+-- PUT {name} only after setting everything  PUT {"name":"m0"} -> 200
+   view diff before->after: {"path_from":["/data/movies",""],"path_to":["/mnt/movies",""],"web_url":["http://web.example",""]}
+-- path_from only  PUT {"name":"m0","path_from":"/x"} -> 400
+   error: {"error":"give both sides of the path map, or neither"}
+-- path_to only  PUT {"name":"m0","path_to":"/y"} -> 400
+   error: {"error":"give both sides of the path map, or neither"}
+-- normalise urls/paths  PUT {"name":"m0","path_from":"/data/tv/","path_to":" /mnt/tv/ ","web_url":" HTTP://Web.Example/Path/ ","url":"  HTTP://FakeIndexer:9117/X/  "} -> 200
+   view diff before->after: {"path_from":["","/data/tv/"],"path_to":["","/mnt/tv/"],"url":["http://fakeindexer:9117","HTTP://FakeIndexer:9117/X"],"web_url":["","HTTP://Web.Example/Path"]}
+-- url restore  PUT {"name":"m0","url":"http://fakeindexer:9117"} -> 200
+   view diff before->after: {"url":["HTTP://FakeIndexer:9117/X","http://fakeindexer:9117"]}
+## SECRETS token
+-- token set  PUT {"name":"m0","token":"t1"} -> 200
+   view diff before->after: NONE
+-- token omitted  PUT {"name":"m0"} -> 200
+   view diff before->after: NONE
+-- token masked  PUT {"name":"m0","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- token empty  PUT {"name":"m0","token":""} -> 200
+   view diff before->after: NONE
+-- token null  PUT {"name":"m0","token":null} -> 200
+   view diff before->after: NONE
+-- clear_token true  PUT {"name":"m0","clear_token":true} -> 200
+   view diff before->after: NONE
+-- clear_secret true  PUT {"name":"m0","clear_secret":true} -> 200
+   view diff before->after: NONE
+-- token t2 (reset)  PUT {"name":"m0","token":"t2"} -> 200
+   view diff before->after: NONE
+-- clear_secret true after token  PUT {"name":"m0","clear_secret":true} -> 200
+   view diff before->after: NONE
+-- token t3  PUT {"name":"m0","token":"t3"} -> 200
+   view diff before->after: NONE
+[400] host change no token => {"error":"type the token again when the server address changes"}
+[400] host change masked => {"error":"type the token again when the server address changes"}
+[200] host change with token => {"id":1,"name":"m0","kind":"jellyfin","url":"http://fakeindexer:9118","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":true,"on_import":false,"on_rename":false,"on_delete":true,"path_from":"","path_to":"","allow_local_network":false,"web_url":"","plain_password":false}
+[400] back no token => {"error":"type the token again when the server address changes"}
+[200] back with token => {"id":1,"name":"m0","kind":"jellyfin","url":"http://fakeindexer:9117","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":true,"on_import":false,"on_rename":false,"on_delete":true,"pa...<289 bytes>
+-- subsonic username write-only  PUT {"name":"m0","username":"bob"} -> 400
+   error: {"error":"type the user name and password the music server signs in with"}
+## state: enabled is boolean, PUT sets it
+-- enable via PUT  PUT {"name":"m0","enabled":true} -> 200
+   view diff before->after: NONE
+-- disable via PUT  PUT {"name":"m0","enabled":false} -> 200
+   view diff before->after: {"enabled":[true,false]}
+view: {"id":1,"name":"m0","kind":"jellyfin","url":"http://fakeindexer:9117","token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","enabled":false,"on_import":false,"on_rename":false,"on_delete":true,"path_from":"","path_to":"","allow_local_network":false,"web_url":"","plain_password":false}
+## test / libraries / owned endpoints on disabled server
+[502] POST /media-servers/1/test => {"error":"Blocked: local network. Turn on \"Reach the local network\" if it runs at home."}
+[502] GET /media-servers/1/libraries => {"error":"Blocked: local network. Turn on \"Reach the local network\" if it runs at home."}
+[404] GET /media-servers/1/owned => "404 page not found\n"
+## list order, delete, id reuse
+order: [(1, 'm0'), (2, 'm1'), (3, 'M2'), (4, 'sub')]
+[204] DELETE /media-servers/4 => null
+[404] DELETE again => {"error":"no such media server"}
+[201] POST /media-servers {"name":"reuse","kind":"jellyfin","url":"http://fakeindexer:9117","enabled":false,"token":"t0"} => {"id":4,"name":"reuse","kind":"jellyfin"...<290 bytes>
+deleted 4 new 4

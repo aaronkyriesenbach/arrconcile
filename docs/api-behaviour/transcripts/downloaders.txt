@@ -1,0 +1,196 @@
+## create errors
+[400] POST /downloaders {} => {"error":"give the Downloader a name of 1 to 80 characters"}
+[400] POST /downloaders {"name":"d"} => {"error":"choose a supported Downloader kind"}
+[400] POST /downloaders {"name":"d","kind":"bogus","url":"http://fakeindexer:8080"} => {"error":"choose a supported Downloader kind"}
+[400] POST /downloaders {"name":"d","kind":"qbittorrent"} => {"error":"the address must start with http:// or https:// and name a host, with no name or password in it"}
+[400] POST /downloaders {"name":"d","kind":"qbittorrent","url":"ftp://x"} => {"error":"the address must start with http:// or https:// and name a host, with no name or password in it"}
+[400] POST /downloaders {"name":"d","kind":"qbittorrent","url":"http://u:p@fakeindexer:8080"} => {"error":"the address must start with http:// or https:// and name a host, with no name or password in it"}
+[400] POST /downloaders {"name":"d","kind":"qbittorrent","url":"http://fakeindexer:8080","priority":0} => {"error":"priority must be 1 to 50 (1 is used first)"}
+[400] POST /downloaders {"name":"d","kind":"qbittorrent","url":"http://fakeindexer:8080","priority":100} => {"error":"priority must be 1 to 50 (1 is used first)"}
+## create minimal
+[201] POST /downloaders {"name":"d1","kind":"qbittorrent","url":"http://fakeindexer:8080"} => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"","secret":"","category":"holyarrs","category_movies":"","category_shows":"","category_music":"","priority":1,"path_map":[],"allow_local_network":false,"writable":true,"writable_locked":false,"clear_finished":true,"after_seeding":{"remove":false,"ratio":null,"minutes":null,"delete_files":false},"category_after_import":"","after_import_per_type":false,"category_after_import_movies":"","category_after_import_shows":"","category_after_import_music":"","category_after_replace":"","own_only":false,"tags":[],"health":{"state":"working","label":"Working","text":""},"active_downloads":0}
+[409] dup name different case => {"error":"another Downloader has that name"}
+## create normalisation
+[201] POST /downloaders {"name":"  d2  ","kind":"sabnzbd","url":"  HTTP://FakeIndexer:8080/sab/  ","tags":["Foo Bar","a"],"path_map":[{"ours":"/data/downloads/","theirs":"/dl/"}],"secret":"s","category":" Cat "} => {"id":2,"name":"d2","kind":"sabnzbd","protocol":"usenet","url":"HTTP://FakeIndexer:8080/sab","username":"","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","category":"Cat","category_movies":"","category_shows":"","category_music":"","priority":1,"path_map":[{"theirs":"/dl/","ours":"/data/downloads/"}],"allow_local_network":false,"writable":true,"writable_locked":false,"clear_finished":true,"after_seeding":{"remove":false,"ratio":null,"minutes":null,"delete_files":false},"category_after_import":"","after_import_per_type":false,"category_after_import_movies":"","category_after_import_shows":"","category_after_import_music":"","category_after_replace":"","own_only":false,"tags":["a","foo-bar"],"health":{"state":"working","label":"Working","text":""},"active_downloads":0}
+## create with nested partial/empty/null
+[400] POST /downloaders {"name":"d3","kind":"deluge","url":"http://fakeindexer:8112","after_seeding":{"remove":true},"path_map":[{"ours":"/data/downloads"}]} => {"error":"each path map needs both paths, each starting with /, a drive letter or \\\\server\\share"}
+[201] POST /downloaders {"name":"d4","kind":"deluge","url":"http://fakeindexer:8112","after_seeding":null,"path_map":null,"tags":null} => {"id":3,"name":"d4","kind":"deluge","protocol":"torrent","url":"http://fakeindexer:8112","username":"","secret":"","category":"holyarrs","category_movies":"","category_shows":"","category_music":"","priority":1,"path_map":[],"allow_local_network":false,"writable":true,"writable_locked":false,"clear_finished":true,"after_seeding":{"remove":false,"ratio":null,"minutes":null,"delete_files":false},"category_after_import":"","after_import_per_type":false,"category_after_import_movies":"","category_after_import_shows":"","category_after_import_music":"","category_after_replace":"","own_only":false,"tags":[],"health":{"state":"working","label":"Working","text":""},"active_downloads":0}
+[201] POST /downloaders {"name":"d5","kind":"deluge","url":"http://fakeindexer:8112","after_seeding":{},"path_map":[],"tags":[]} => {"id":4,"name":"d5","kind":"deluge","protocol":"torrent","url":"http://fakeindexer:8112","username":"","secret":"","category":"holyarrs","category_movies":"","category_shows":"","category_music":"","priority":1,"path_map":[],"allow_local_network":false,"writable":true,"writable_locked":false,"clear_finished":true,"after_seeding":{"remove":false,"ratio":null,"minutes":null,"delete_files":false},"category_after_import":"","after_import_per_type":false,"category_after_import_movies":"","category_after_import_shows":"","category_after_import_music":"","category_after_replace":"","own_only":false,"tags":[],"health":{"state":"working","label":"Working","text":""},"active_downloads":0}
+## identical PUT of full GET view
+[200] PUT full view => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"","secret":"","category":"holyarrs","category_movies":"","category_shows":"","category_music":"","priority":1,"path_map":[],"allow_local_network":false,"writable":true,"writable_locked":false,"c...<692 bytes>
+   diff view before/after identical PUT: {"checked_at":["<absent>","2026-12-08T01:01:19.323571249Z"],"health.cause":["<absent>","local_network"],"health.label":["Working","Resting"],"health.state":["working","resting"],"health.text":["","Blocked: local network. Turn on \"Reach the local network\" if it runs at home."]}
+## PUT {} / unknown id / kind required?
+[400] PUT /downloaders/1 {} => {"error":"give the Downloader a name of 1 to 80 characters"}
+[200] PUT {name} only => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"","secret":"","category":"holyarrs","category_movies":"","category_shows":"","category_music":"","priority":1,"path_map":[],"allow_local_network":false,"writable":true,"writable_locked":false,"clear_finished":true,"after_seeding":{"remove":false,"ratio":null,"minutes":null,"delete_files":false},"category_after_import":"","after_import_per_type":false,"category_after_import_movies":"","category_after_import_shows":"","category_after_import_music":"","category_after_replace":"","own_only":false,"tags":[],"health":{"state":"working","label":"Working","text":""},"checked_at":"2026-12-08T01:01:19.323571249Z","active_downloads":0}
+[404] PUT /downloaders/999 {"name":"zz"} => {"error":"no such Downloader"}
+-- rename  PUT {"name":"d1x"} -> 200
+   view diff before->after: {"name":["d1","d1x"]}
+-- rename back  PUT {"name":"d1"} -> 200
+   view diff before->after: {"name":["d1x","d1"]}
+[409] rename to dup => {"error":"another Downloader has that name"}
+## immutables: kind, id, protocol
+-- kind  PUT {"name":"d1","kind":"sabnzbd"} -> 400
+   error: {"error":"choose a supported Downloader kind"}
+-- kind back  PUT {"name":"d1","kind":"qbittorrent"} -> 200
+   view diff before->after: NONE
+-- protocol  PUT {"name":"d1","protocol":"usenet"} -> 200
+   view diff before->after: NONE
+-- id  PUT {"name":"d1","id":55} -> 200
+   view diff before->after: NONE
+## top-level fields omitted: set all non-default then PUT {name}
+-- PUT ND  PUT {"name":"d1","category":"cat","category_movies":"cm","category_shows":"cs","category_music":"cmu","priority":3,"path_map":[{"ours":"/data/downloads","theirs":"/dl"}],"allow_local_network":true,"writable":false,"clear_finished":false,"after_seeding":{"remove":true,"ratio":2.5,"minutes":30,"delete_files":true},"category_after_import":"ai","after_import_per_type":true,"category_after_import_movies":"aim","category_after_import_shows":"ais","category_after_import_music":"aimu","category_after_replac...<566 bytes> -> 200
+   view diff before->after: {"after_import_per_type":[false,true],"after_seeding.delete_files":[false,true],"after_seeding.minutes":[null,30],"after_seeding.ratio":[null,2.5],"after_seeding.remove":[false,true],"allow_local_network":[false,true],"category":["holyarrs","cat"],"category_after_import":["","ai"],"category_after_import_movies":["","aim"],"category_after_import_music":["","aimu"],"category_after_import_shows":["","ais"],"category_after_replace":["","ar"],"category_movies":["","cm"],"category_music":["","cmu"],"category_shows":["","cs"],"clear_finished":[true,false],"own_only":[false,true],"path_map":[[],"<absent>"],"path_map[0].ours":["<absent>","/data/downloads"],"path_map[0].theirs":["<absent>","/dl"],"priority":[1,3],"secret":["","\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"],"tags":[[],["a"]],"username":["","u"],"writable":[true,false]}
+   after ND: {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"u","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","category":"cat","category_movies":"cm","category_shows":"cs","category_music":"cmu","priority":3,"path_map":[{"theirs":"/dl","ours":"/data/downloads"}],"allow_local_network":true,"writable":false,"writable_locked":false,"clear_finished":false,"after_seeding":{"remove":true,"ratio":2.5,"minutes":30,"delete_files":true},"category_after_import":"ai","after_import_per_type":true,"category_after_import_movies":"aim","category_after_import_shows":"ais","category_after_import_music":"aimu","category_after_replace":"ar","own_only":true,"tags":["a"],"health":{"state":"working","label":"Working","text":""},"checked_at":"2026-12-08T01:01:19.323571249Z","active_downloads":0}
+-- PUT {name} only after ND  PUT {"name":"d1"} -> 200
+   view diff before->after: NONE
+-- PUT {name, kind, url} only after ND  PUT {"name":"d1","kind":"qbittorrent","url":"http://fakeindexer:8080"} -> 200
+   view diff before->after: NONE
+-- category null  PUT {"name":"d1","category":null} -> 200
+   view diff before->after: NONE
+-- category_movies null  PUT {"name":"d1","category_movies":null} -> 200
+   view diff before->after: NONE
+-- priority null  PUT {"name":"d1","priority":null} -> 200
+   view diff before->after: NONE
+-- allow_local_network null  PUT {"name":"d1","allow_local_network":null} -> 200
+   view diff before->after: NONE
+-- writable null  PUT {"name":"d1","writable":null} -> 200
+   view diff before->after: NONE
+-- clear_finished null  PUT {"name":"d1","clear_finished":null} -> 200
+   view diff before->after: NONE
+-- category_after_import null  PUT {"name":"d1","category_after_import":null} -> 200
+   view diff before->after: NONE
+-- after_import_per_type null  PUT {"name":"d1","after_import_per_type":null} -> 200
+   view diff before->after: NONE
+-- own_only null  PUT {"name":"d1","own_only":null} -> 200
+   view diff before->after: NONE
+-- username null  PUT {"name":"d1","username":null} -> 200
+   view diff before->after: NONE
+-- category = ''  PUT {"name":"d1","category":""} -> 400
+   error: {"error":"the category must be 1 to 64 characters with no slashes"}
+-- priority = 0  PUT {"name":"d1","priority":0} -> 400
+   error: {"error":"priority must be 1 to 50 (1 is used first)"}
+-- clear_finished = False  PUT {"name":"d1","clear_finished":false} -> 200
+   view diff before->after: NONE
+-- writable = True  PUT {"name":"d1","writable":true} -> 200
+   view diff before->after: {"writable":[false,true]}
+-- own_only = False  PUT {"name":"d1","own_only":false} -> 200
+   view diff before->after: {"own_only":[true,false]}
+-- username = ''  PUT {"name":"d1","username":""} -> 400
+   error: {"error":"switching qBittorrent between an API key and a user name needs the new key or password typed, so a password is never sent as a key"}
+-- category_movies = ''  PUT {"name":"d1","category_movies":""} -> 200
+   view diff before->after: {"category_movies":["cm",""]}
+-- category whitespace  PUT {"name":"d1","category":"  Spaced Cat  "} -> 200
+   view diff before->after: {"category":["cat","Spaced Cat"]}
+-- priority 99  PUT {"name":"d1","priority":99} -> 400
+   error: {"error":"priority must be 1 to 50 (1 is used first)"}
+-- priority 1000  PUT {"name":"d1","priority":1000} -> 400
+   error: {"error":"priority must be 1 to 50 (1 is used first)"}
+-- PUT ND again  PUT {"name":"d1","category":"cat","category_movies":"cm","category_shows":"cs","category_music":"cmu","priority":3,"path_map":[{"ours":"/data/downloads","theirs":"/dl"}],"allow_local_network":true,"writable":false,"clear_finished":false,"after_seeding":{"remove":true,"ratio":2.5,"minutes":30,"delete_files":true},"category_after_import":"ai","after_import_per_type":true,"category_after_import_movies":"aim","category_after_import_shows":"ais","category_after_import_music":"aimu","category_after_replac...<566 bytes> -> 200
+   view diff before->after: {"category":["Spaced Cat","cat"],"category_movies":["","cm"],"own_only":[false,true],"writable":[true,false]}
+## NESTED after_seeding
+-- after_seeding partial  PUT {"name":"d1","after_seeding":{"remove":false}} -> 200
+   view diff before->after: {"after_seeding.delete_files":[true,false],"after_seeding.minutes":[30,null],"after_seeding.ratio":[2.5,null],"after_seeding.remove":[true,false]}
+-- after_seeding {}  PUT {"name":"d1","after_seeding":{}} -> 200
+   view diff before->after: {"after_seeding.delete_files":[true,false],"after_seeding.minutes":[30,null],"after_seeding.ratio":[2.5,null],"after_seeding.remove":[true,false]}
+-- after_seeding null  PUT {"name":"d1","after_seeding":null} -> 200
+   view diff before->after: NONE
+-- after_seeding omitted  PUT {"name":"d1"} -> 200
+   view diff before->after: NONE
+-- after_seeding {ratio:null}  PUT {"name":"d1","after_seeding":{"remove":true,"ratio":null}} -> 200
+   view diff before->after: {"after_seeding.delete_files":[true,false],"after_seeding.minutes":[30,null],"after_seeding.ratio":[2.5,null]}
+-- after_seeding zero values  PUT {"name":"d1","after_seeding":{"remove":true,"ratio":0,"minutes":0,"delete_files":false}} -> 400
+   error: {"error":"a seeding goal works with qBittorrent and rTorrent: a ratio above 0 and up to 1000, or 1 minute to 1 year"}
+-- after_seeding ratio negative  PUT {"name":"d1","after_seeding":{"remove":true,"ratio":-1}} -> 400
+   error: {"error":"a seeding goal works with qBittorrent and rTorrent: a ratio above 0 and up to 1000, or 1 minute to 1 year"}
+-- after_seeding keys only {ratio:1.5}  PUT {"name":"d1","after_seeding":{"ratio":1.5}} -> 200
+   view diff before->after: {"after_seeding.delete_files":[true,false],"after_seeding.minutes":[30,null],"after_seeding.ratio":[2.5,1.5],"after_seeding.remove":[true,false]}
+## ARRAYS path_map / tags
+-- path_map []  PUT {"name":"d1","path_map":[]} -> 200
+   view diff before->after: {"path_map":["<absent>",[]],"path_map[0].ours":["/data/downloads","<absent>"],"path_map[0].theirs":["/dl","<absent>"],"path_map[1].ours":["/data/tv","<absent>"],"path_map[1].theirs":["/tv","<absent>"]}
+-- path_map null  PUT {"name":"d1","path_map":null} -> 200
+   view diff before->after: NONE
+-- path_map omitted  PUT {"name":"d1"} -> 200
+   view diff before->after: NONE
+-- path_map partial item {ours}  PUT {"name":"d1","path_map":[{"ours":"/data/downloads"}]} -> 400
+   error: {"error":"each path map needs both paths, each starting with /, a drive letter or \\\\server\\share"}
+-- path_map trailing slash/normalise  PUT {"name":"d1","path_map":[{"ours":"/data/downloads/","theirs":"/dl/"},{"ours":"  /data/tv  ","theirs":"tv"}]} -> 400
+   error: {"error":"each path map needs both paths, each starting with /, a drive letter or \\\\server\\share"}
+-- path_map reorder  PUT {"name":"d1","path_map":[{"ours":"/data/tv","theirs":"/tv"},{"ours":"/data/downloads","theirs":"/dl"}]} -> 200
+   view diff before->after: {"path_map[0].ours":["/data/downloads","/data/tv"],"path_map[0].theirs":["/dl","/tv"],"path_map[1].ours":["/data/tv","/data/downloads"],"path_map[1].theirs":["/tv","/dl"]}
+-- path_map empty strings  PUT {"name":"d1","path_map":[{"ours":"","theirs":""}]} -> 400
+   error: {"error":"each path map needs both paths, each starting with /, a drive letter or \\\\server\\share"}
+-- path_map extra key  PUT {"name":"d1","path_map":[{"ours":"/a","theirs":"/b","x":1}]} -> 200
+   view diff before->after: {"path_map":[[],"<absent>"],"path_map[0].ours":["<absent>","/a"],"path_map[0].theirs":["<absent>","/b"]}
+-- tags []  PUT {"name":"d1","tags":[]} -> 200
+   view diff before->after: {"tags":[["a","b"],[]]}
+-- tags null  PUT {"name":"d1","tags":null} -> 200
+   view diff before->after: NONE
+-- tags omitted  PUT {"name":"d1"} -> 200
+   view diff before->after: NONE
+-- tags normalise  PUT {"name":"d1","tags":["Zed Y","alpha","ALPHA"," beta "]} -> 200
+   view diff before->after: {"tags":[[],["alpha","beta","zed-y"]]}
+## SECRETS secret / username
+-- secret set  PUT {"name":"d1","secret":"pw1"} -> 200
+   view diff before->after: NONE
+-- secret omitted  PUT {"name":"d1"} -> 200
+   view diff before->after: NONE
+-- secret masked  PUT {"name":"d1","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- secret empty  PUT {"name":"d1","secret":""} -> 200
+   view diff before->after: NONE
+-- secret null  PUT {"name":"d1","secret":null} -> 200
+   view diff before->after: NONE
+-- clear_secret true  PUT {"name":"d1","clear_secret":true} -> 400
+   error: {"error":"a qBittorrent user name needs its password; leave both empty when qBittorrent lets HolyArrs in without signing in"}
+-- secret set + clear_secret false  PUT {"name":"d1","secret":"pw2","clear_secret":false} -> 200
+   view diff before->after: NONE
+-- secret + clear_secret true  PUT {"name":"d1","secret":"pw3","clear_secret":true} -> 200
+   view diff before->after: NONE
+-- secret set again  PUT {"name":"d1","secret":"pw4"} -> 200
+   view diff before->after: NONE
+[409] host change no secret => {"error":"the address changed to another host; type the key or password again so it is never sent to a new host by itself"}
+[409] host change masked => {"error":"the address changed to another host; type the key or password again so it is never sent to a new host by itself"}
+[200] host change with secret => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8081","username":"u","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","category":"cat","category_movi...<850 bytes>
+[409] back, trailing slash, no secret => {"error":"the address changed to another host; type the key or password again so it is never sent to a new host by itself"}
+[200] back with secret => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"u","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","category":"cat","category_movi...<850 bytes>
+[400] clear_secret same host => {"error":"a qBittorrent user name needs its password; leave both empty when qBittorrent lets HolyArrs in without signing in"}
+-- url path/uppercase/trailing slash normalise  PUT {"name":"d1","url":"  HTTP://FakeIndexer:8080/Sub/  "} -> 409
+   error: {"error":"the address changed to another host; type the key or password again so it is never sent to a new host by itself"}
+-- url restore  PUT {"name":"d1","url":"http://fakeindexer:8080","secret":"pw7"} -> 200
+   view diff before->after: NONE
+-- url with credentials  PUT {"name":"d1","url":"http://u:p@fakeindexer:8080"} -> 400
+   error: {"error":"the address must start with http:// or https:// and name a host, with no name or password in it"}
+## allow_local_network on created item without local test target
+health: {"state":"working","label":"Working","text":""}
+## pause / resume
+[200] POST /downloaders/1/pause => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"u","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","category":"cat","category_movies":"cm","category_shows":"cs","category_music":"cmu","priority":3,"path_map":[{"theirs":"/b","ours":"/a"}],"allow_local_network":true,"writable":false,"writable_locked":false,"clear_finished":false,"...<940 bytes>
+after pause view health: {"state":"paused","label":"Paused","text":"Paused by you: HolyArrs sends nothing new to it. Downloads already there are still followed."}
+[200] pause again => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"u","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","category":"cat","category_movi...<940 bytes>
+-- PUT while paused  PUT {"name":"d1","priority":4} -> 200
+   view diff before->after: {"priority":[3,4]}
+after PUT view health: {"state":"paused","label":"Paused","text":"Paused by you: HolyArrs sends nothing new to it. Downloads already there are still followed."}
+[200] POST /downloaders/1/resume => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"u","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","category":"cat","category_movies":"cm","category_shows":"cs","category_music":"cmu","priority":4,"path_map":[{"theirs":"/b","ours":"/a"}],"allow_local_network":true,"writable":false,"writable_locked":false,"clear_finished":false,"...<850 bytes>
+after resume view health: {"state":"working","label":"Working","text":""}
+[200] resume again => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","username":"u","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","category":"cat","category_movi...<850 bytes>
+-- PUT health state paused  PUT {"name":"d1","health":{"state":"paused"},"paused":true,"state":"paused"} -> 200
+   view diff before->after: NONE
+## identical PUT: checked_at / health stable?
+[200] PUT full view again => {"id":1,"name":"d1","kind":"qbittorrent","protocol":"torrent","url":"http://fakeindexer:8080","usern...<850 bytes>
+   diff downloader identical PUT: NONE
+## source.downloader_id reference
+[201] POST /sources {"name":"srcdl","format":"torznab","url":"http://fakeindexer:9117/api","downloader_id":1} => {"id":1,"name":"srcdl","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","...<686 bytes>
+created source downloader_id: 1
+[200] PUT /sources/1 {"name":"srcdl","downloader_id":0} => {"id":1,"name":"srcdl","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","...<686 bytes>
+[200] PUT /sources/1 {"name":"srcdl","downloader_id":1} => {"id":1,"name":"srcdl","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","...<686 bytes>
+[200] PUT /sources/1 {"name":"srcdl","downloader_id":9999} => {"id":1,"name":"srcdl","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{},"priority"...<689 bytes>
+[200] PUT /sources/1 {"name":"srcdl","downloader_id":null} => {"id":1,"name":"srcdl","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","...<689 bytes>
+[200] PUT /sources/1 {"name":"srcdl"} => {"id":1,"name":"srcdl","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","...<689 bytes>
+[200] PUT /sources/1 {"name":"srcdl","downloader_id":1} => {"id":1,"name":"srcdl","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","...<686 bytes>
+[201] POST /sources {"name":"usenet1","format":"newznab","protocol":"usenet","url":"http://fakeindexer:9117/api","downloader_id":1} => {"id":2,"name":"usenet1","protocol":"usenet","format":"newznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":null,"limits":{},"prior...<690 bytes>
+[204] DELETE downloader referenced by source => null
+source downloader_id after delete: [('srcdl', 1), ('usenet1', 1)]
+downloader ids: [(2, 'd2'), (3, 'd4'), (4, 'd5')]
+[201] POST /downloaders {"name":"after","kind":"qbittorrent","url":"http://fakeindexer:8080"} => {"id":5,"name":"after","kind":"qbittorrent","protocol":"torr...<695 bytes>
+new id after delete: 5
+list order: [(5, 'after', 1), (2, 'd2', 1), (3, 'd4', 1), (4, 'd5', 1)]
+[404] DELETE /downloaders/999 => {"error":"no such Downloader"}

@@ -1,0 +1,105 @@
+## create errors
+[400] POST /library-folders {} => {"error":"the path must be an absolute folder path, not a whole drive and not inside or around the config folder"}
+[400] POST /library-folders {"path":"/data/movies"} => {"error":"kind must be movie, show or music"}
+[400] POST /library-folders {"kind":"movie"} => {"error":"the path must be an absolute folder path, not a whole drive and not inside or around the config folder"}
+[400] POST /library-folders {"path":"/data/movies","kind":"bogus"} => {"error":"kind must be movie, show or music"}
+[400] POST /library-folders {"path":"movies","kind":"movie"} => {"error":"the path must be an absolute folder path, not a whole drive and not inside or around the config folder"}
+[400] POST /library-folders {"path":"/data/nonexistent","kind":"movie"} => {"error":"the folder does not exist"}
+[400] POST /library-folders {"path":"/config","kind":"movie"} => {"error":"the path must be an absolute folder path, not a whole drive and not inside or around the config folder"}
+[400] POST /library-folders {"path":"/data/movies","kind":"movie","default_pick_rules_id":999} => {"error":"no Pick rules with that id"}
+[400] POST /library-folders {"path":"/data/movies","kind":"movie","default_pick_rules_id":3} => {"error":"these Pick rules are for music; choose Pick rules for movies and shows"}
+## kind values accepted
+kind movie -> 201 {"id":1,"path":"/data/movies","kind":"movie","label":"movies","default_pick_rules_id":null,"free_space":441346269184,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.081459767Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"look_only":false,"flat":false}
+kind tv -> 400 {"error":"kind must be movie, show or music"}
+kind show -> 201 {"id":1,"path":"/data/movies","kind":"show","label":"movies","default_pick_rules_id":null,"free_space":441346269184,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.083733688Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"look_only":false,"flat":false}
+kind music -> 201 {"id":1,"path":"/data/movies","kind":"music","label":"movies","default_pick_rules_id":null,"free_space":441346269184,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.085562641Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"look_only":false,"flat":false}
+## create /data/movies
+[201] POST /library-folders {"path":"/data/movies","kind":"movie"} => {"id":1,"path":"/data/movies","kind":"movie","label":"movies","default_pick_rules_id":null,"free_space":441346269184,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.088197741Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"look_only":false,"flat":false}
+[409] duplicate path => {"error":"that folder, or one inside or around it, is already a Library folder"}
+[400] inside existing => {"error":"the folder does not exist"}
+[409] around existing => {"error":"that folder, or one inside or around it, is already a Library folder"}
+[409] trailing slash dup => {"error":"that folder, or one inside or around it, is already a Library folder"}
+[201] /data/tv/ trailing slash + label + rules => {"id":2,"path":"/data/tv","kind":"show","label":"  TV  ","default_pick_rules_id":2,"free_space":441346269184,"health":"no_hardlink","health_reason":"no hardlinks from /data/tv (files will be copied)","health_checked_at":"2026-12-08T01:04:25.091675217Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"look_only":false,"flat":false}
+[201] POST /library-folders {"path":"/data/music","kind":"music","default_pick_rules_id":3,"look_only":true,"flat":true,"copies_expected":2} => {"id":3,"path":"/data/music","kind":"music","label":"music","default_pick_rules_id":3,"free_space":441346269184,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.092362444Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"look_only":true,"flat":false}
+## identical PUT of the view
+[200] PUT full view => {"id":1,"path":"/data/movies","kind":"movie","label":"movies","default_pick_rules_id":null,"free_space":441346269184,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.088197741Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"loo...<327 bytes>
+   diff identical PUT: NONE
+[200] PUT {} => {"id":1,"path":"/data/movies","kind":"movie","label":"movies","default_pick_rules_id":null,"free_space":441346269184,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.088197741Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"loo...<327 bytes>
+   diff PUT {}: NONE
+[404] PUT /library-folders/999 {"label":"x"} => {"error":"not found"}
+## immutables / writable
+-- path  PUT {"path":"/data/tv"} -> 200
+   view diff before->after: NONE
+-- kind  PUT {"kind":"music"} -> 200
+   view diff before->after: NONE
+-- id  PUT {"id":99} -> 200
+   view diff before->after: NONE
+-- health fields  PUT {"health":"bogus","free_space":1,"health_reason":"x"} -> 200
+   view diff before->after: NONE
+-- label omitted (was "Films")  PUT {} -> 200
+   view diff before->after: NONE
+-- label null  PUT {"label":null} -> 200
+   view diff before->after: NONE
+-- label = ""  PUT {"label":""} -> 200
+   view diff before->after: NONE
+-- default_pick_rules_id omitted (was 2)  PUT {} -> 200
+   view diff before->after: NONE
+-- default_pick_rules_id null  PUT {"default_pick_rules_id":null} -> 200
+   view diff before->after: NONE
+-- default_pick_rules_id = 0  PUT {"default_pick_rules_id":0} -> 200
+   view diff before->after: {"default_pick_rules_id":[2,null]}
+-- look_only omitted (was true)  PUT {} -> 200
+   view diff before->after: NONE
+-- look_only null  PUT {"look_only":null} -> 200
+   view diff before->after: NONE
+-- look_only = false  PUT {"look_only":false} -> 200
+   view diff before->after: {"look_only":[true,false]}
+-- flat omitted (was true)  PUT {} -> 200
+   view diff before->after: NONE
+-- flat null  PUT {"flat":null} -> 200
+   view diff before->after: NONE
+-- flat = false  PUT {"flat":false} -> 200
+   view diff before->after: {"flat":[true,false]}
+   SETUP FAILED 400 {"error":"send {\"label\": \"...\", \"default_pick_rules_id\": <id>, \"copies_expected\": true, \"new_title_tags\": [\"anime\"], \"only_tagged_sources\": true, \"new_title_audio\": [\"it\"], \"look_only\": true, \"flat\": true}"}
+-- copies_expected omitted (was 2)  PUT {} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"send {\"label\": \"...\", \"default_pick_rules_id\": <id>, \"copies_expected\": true, \"new_title_tags\": [\"anime\"], \"only_tagged_sources\": true, \"new_title_audio\": [\"it\"], \"look_only\": true, \"flat\": true}"}
+-- copies_expected null  PUT {"copies_expected":null} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"send {\"label\": \"...\", \"default_pick_rules_id\": <id>, \"copies_expected\": true, \"new_title_tags\": [\"anime\"], \"only_tagged_sources\": true, \"new_title_audio\": [\"it\"], \"look_only\": true, \"flat\": true}"}
+-- copies_expected = 0  PUT {"copies_expected":0} -> 400
+   error: {"error":"send {\"label\": \"...\", \"default_pick_rules_id\": <id>, \"copies_expected\": true, \"new_title_tags\": [\"anime\"], \"only_tagged_sources\": true, \"new_title_audio\": [\"it\"], \"look_only\": true, \"flat\": true}"}
+-- label whitespace  PUT {"label":"  Padded  "} -> 200
+   view diff before->after: {"label":["Films","  Padded  "]}
+-- default_pick_rules_id nonexistent  PUT {"default_pick_rules_id":999} -> 400
+   error: {"error":"no Pick rules with that id"}
+-- default_pick_rules_id wrong kind (music rule on movie folder)  PUT {"default_pick_rules_id":3} -> 400
+   error: {"error":"these Pick rules are for music; choose Pick rules for movies and shows"}
+-- default_pick_rules_id -1  PUT {"default_pick_rules_id":-1} -> 400
+   error: {"error":"no Pick rules with that id"}
+-- default_pick_rules_id string  PUT {"default_pick_rules_id":"2"} -> 400
+   error: {"error":"send {\"label\": \"...\", \"default_pick_rules_id\": <id>, \"copies_expected\": true, \"new_title_tags\": [\"anime\"], \"only_tagged_sources\": true, \"new_title_audio\": [\"it\"], \"look_only\": true, \"flat\": true}"}
+-- copies_expected -1  PUT {"copies_expected":-1} -> 400
+   error: {"error":"send {\"label\": \"...\", \"default_pick_rules_id\": <id>, \"copies_expected\": true, \"new_title_tags\": [\"anime\"], \"only_tagged_sources\": true, \"new_title_audio\": [\"it\"], \"look_only\": true, \"flat\": true}"}
+   SETUP FAILED 400 {"error":"send {\"label\": \"...\", \"default_pick_rules_id\": <id>, \"copies_expected\": true, \"new_title_tags\": [\"anime\"], \"only_tagged_sources\": true, \"new_title_audio\": [\"it\"], \"look_only\": true, \"flat\": true}"}
+-- PUT all non-default then {}  PUT {} -> 200
+   view diff before->after: NONE
+view now: {"id":1,"path":"/data/movies","kind":"movie","label":"  Padded  ","default_pick_rules_id":null,"free_space":441346269184,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.088197741Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"look_only":false,"flat":false}
+## PUT /library-folders/{id}/path
+[200] same path with trailing slash => {"id":1,"path":"/data/movies","kind":"movie","label":"  Padded  ","default_pick_rules_id":null,"free_space":441346166784,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.145565975Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],...<331 bytes>
+[400] PUT /library-folders/1/path {"path":"/data/nonexistent"} => {"error":"the folder does not exist"}
+[409] onto other folder => {"error":"that folder, or one inside or around it, is already a Library folder"}
+## referencing: pick rule used by library folder
+[201] POST /pick-rules {"name":"lf-ref","kinds":["movie","show"],"body":{"steps":[{"quality":"cam","allowed":false},{"quality":"telesync","allowed":false},{"quality":"sd_tv","allowed":false},{"quality":"sd_dvd","allowed":false},{"quality":"720p_tv","allowed":true},{"quality":"720p_web","allowed":true},{"quality":"720p_bluray","allowed":true},{"quality":"1080p_tv","allowed":true},{"quality":"1080p_web","allowed":true},{"quality":"1080p_bluray","allowed":true},{"quality":"1080p_remux","allowed":false},{"quality":"2160p_web","allowed":false},{"quality":"2160p_bluray","allowed":false},{"quality":"2160p_remux","allowed":...<1264 bytes> => {"id":8,"name":"lf-ref","kinds":["movie","show"],"preset":false,"revision":1,"body":{"steps":[{"quality":"cam","allowed":false},{"quality":"telesync","allowed":false},{"quality":"sd_tv","allowed":fals...<1393 bytes>
+[200] PUT /library-folders/1 {"default_pick_rules_id":8} => {"id":1,"path":"/data/movies","kind":"movie","label":"  Padded  ","default_pick_rules_id":8,"free_space":441346166784,"health":"ok","health_reason":"","health_checked_at":"2026-12-08T01:04:25.145565975Z","copies_expected":false,"new_title_tags":[],"only_tagged_sources":false,"new_title_audio":[],"lo...<328 bytes>
+[409] DELETE pick rule referenced by library folder => {"error":"These Pick rules are used by 1 Library folder, so they cannot be removed, lose a kind in use, or switch between video and music.","in_use":{"versions":0,"library_folders":1,"outside_lists":0,"wishlist":0,"title_defaults":0}}
+folder default_pick_rules_id after: 8
+[200] GET /pick-rules/8 => {"id":8,"name":"lf-ref","kinds":["movie","show"],"preset":false,"revision":1,"body":{"steps":[{"quality":"cam","allowed":false},{"quality":"telesync","allowed":false},{"quality":"sd_tv","allowed":fals...<1393 bytes>
+[409] DELETE preset => {"error":"These are ready-made Pick rules: they keep their name and kinds and cannot be removed. Their rules may be changed, or make a copy."}
+[404] DELETE unknown => {"error":"no such Pick rules"}
+## folder list order, delete, id reuse
+order: [(1, '/data/movies', 'movie'), (2, '/data/tv', 'show'), (3, '/data/music', 'music')]
+[204] DELETE /library-folders/3 => null
+[404] DELETE again => {"error":"not found"}
+[201] POST /library-folders {"path":"/data/music","kind":"music"} => {"id":3,"path":"/data/music","kind":"music","label":"music",...<324 bytes>
+deleted 3 new id 3

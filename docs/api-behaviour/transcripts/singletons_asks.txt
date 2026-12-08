@@ -1,0 +1,21 @@
+
+## asks
+view keys not in spec Input: ['anime_library_folder_id', 'four_k_library_folder_id', 'four_k_pick_rules_id', 'owner_auto_approve', 'pick_many', 'plex_watchlist_add', 'plex_watchlists_everyone', 'qualities', 'show_anime_library_folder_id', 'show_four_k_library_folder_id', 'show_four_k_pick_rules_id', 'skip_on_services', 'streaming_region', 'streaming_services'] | spec Input keys not in view: []
+identical PUT of settings view: 200 diff: NONE | response==GET: True
+unknown field only: 200 {"movies_per_week":10,"shows_per_week":10,"music_per_week":10,"library_folder_id":0,"pick_rules_id":0,"search_on_approve":true,"show_library_folder_id...<1255 bytes>
+PUT {}: 200 ok
+  movies_per_week (int): {"perturb":"sent 11 stored 11","omitted":"kept","null":"kept","restore":"ok"}
+  shows_per_week (int): {"perturb":"sent 11 stored 11","omitted":"kept","null":"kept","restore":"ok"}
+  music_per_week (int): {"perturb":"sent 11 stored 11","omitted":"kept","null":"kept","restore":"ok"}
+  search_on_approve (bool): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  plex_watchlists (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  plex_watchlists_everyone (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  plex_watchlist_add (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  plex_friends (bool): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  owner_auto_approve (bool, NOT in Input schema): {"perturb":"sent false stored false","omitted":"kept","null":"kept","restore":"ok"}
+  pick_many (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  streaming_region (str, NOT in Input schema): {"perturb":"rejected \" x\": {\"error\":\"pick the country your streaming services are in\"}"}
+  skip_on_services (bool, NOT in Input schema): {"perturb":"sent true stored true","omitted":"kept","null":"kept","restore":"ok"}
+  qualities (dict, NOT in Input schema): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":{"movie":[{"id":"standard","name":"","label":"","hidden":false,"pick_rules_id":0,"library_folder_id":0,"extra":false,"ready":true,"folder_id":0,"own_copy":false},{"id":"4k","name":"","label":"","hidden":false,"pick_rules_id":2,"library_folder_id":0,"extra":true,"ready":true,"folder_id":0,"own_copy":false}],"show":[{"id":"standard","name":"","label":"","hidden":false,"pick_rules_id":0,"library_folder_id":0,"extra":false,"ready":true,"folder_id":0,"own_copy":false},{"id":"4k","name":"","label":"","hidden":false,"pick_rules_id":2,"library_folder_id":0,"extra":true,"ready":true,"folder_id":0,"own_copy":false}]},"variant partial {movie}":{"http":200,"result":{"movie":[{"id":"standard","name":"","label":"","hidden":false,"pick_rules_id":0,"library_folder_id":0,"extra":false,"ready":true,"folder_id":0,"own_copy":false},{"id":"4k","name":"","label":"","hidden":false,"pick_rules_id":2,"library_folder_id":0,"extra":true,"ready":true,"folder_id":0,"own_copy":false}],"show":[{"id":"standard","name":"","label":"","hidden":false,"pick_rules_id":0,"library_folder_id":0,"extra":false,"ready":true,"folder_id":0,"own_copy":false},{"id":"4k","name":"","label":"","hidden":false,"pick_rules_id":2,"library_folder_id":0,"extra":true,"ready":true,"folder_id":0,"own_copy":false}]},"same_as_setup":true,"diff_vs_setup":{}},"variant {}":{"http":200,"result":{"movie":[{"id":"standard","name":"","label":...<2865 bytes>
+  streaming_services (list, NOT in Input schema): {"note":"no perturbable leaf; variants run against the original value","setup_http":200,"setup_stored":[],"variant []":{"http":200,"result":[],"same_as_setup":true},"variant null":{"http":200,"result":[],"same_as_setup":true},"omitted":{"http":200,"kept_setup":true},"restore_equal":true}
+final view equals original view: True

@@ -1,0 +1,58 @@
+## subtitles/translator semantics
+[200] PUT /settings/subtitles/translator {"kind":"","url":"","model":"","clear_key":true} => {"kind":"","url":"","model":"","has_key":false,"built_in_auto":false}
+[200] create-ish: openai + key (local url) => {"kind":"openai","url":"http://fakeindexer:9117","model":"m","has_key":true,"built_in_auto":false}
+[200] PUT /settings/subtitles/translator {"kind":"lingarr","url":"http://fakeindexer:9117","key":"k1"} => {"kind":"lingarr","url":"http://fakeindexer:9117","model":"m","has_key":true,"built_in_auto":false}
+view: {"kind":"lingarr","url":"http://fakeindexer:9117","model":"m","has_key":true,"built_in_auto":false}
+-- PUT {} PUT {} -> 200 diff: NONE
+-- model omitted PUT {"kind":"openai"} -> 200 diff: {"kind":["lingarr","openai"]}
+-- url omitted PUT {"kind":"openai","model":"m"} -> 200 diff: NONE
+-- key masked PUT {"key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200 diff: NONE
+-- key empty PUT {"key":""} -> 200 diff: NONE
+-- key null PUT {"key":null} -> 200 diff: NONE
+-- clear_key PUT {"clear_key":true} -> 200 diff: {"has_key":[true,false]}
+-- key new PUT {"key":"k2"} -> 200 diff: {"has_key":[false,true]}
+-- built_in_auto true PUT {"built_in_auto":true} -> 200 diff: {"built_in_auto":[false,true]}
+-- built_in_auto omitted PUT {"model":"m"} -> 200 diff: NONE
+-- built_in_auto null PUT {"built_in_auto":null} -> 200 diff: NONE
+-- model empty PUT {"model":""} -> 400 {"error":"the translator needs a model name"} diff: NONE
+-- url empty PUT {"url":""} -> 400 {"error":"the translator needs its address"} diff: NONE
+-- kind empty PUT {"kind":""} -> 200 diff: {"kind":["openai",""]}
+-- url set PUT {"url":"http://fakeindexer:9117/path/"} -> 200 diff: {"url":["http://fakeindexer:9117","http://fakeindexer:9117/path/"]}
+-- kind openai PUT {"kind":"openai","model":"m"} -> 200 diff: {"kind":["","openai"]}
+[409] host change, key kept => {"error":"the translator address moved to another host: give the key again or clear it"}
+[200] host change, masked key => {"kind":"openai","url":"http://fakeindexer:9118","model":"m","has_key":true,"built_in_auto":true}
+[200] host change with key => {"kind":"openai","url":"http://fakeindexer:9118","model":"m","has_key":true,"built_in_auto":true}
+[200] host change with clear_key => {"kind":"openai","url":"http://fakeindexer:9117","model":"m","has_key":false,"built_in_auto":true}
+view: {"kind":"openai","url":"http://fakeindexer:9117","model":"m","has_key":false,"built_in_auto":true}
+[200] PUT /settings/subtitles/translator {"kind":"","url":"","model":"","clear_key":true,"built_in_auto":false} => {"kind":"","url":"","model":"","has_key":false,"built_in_auto":false}
+reset view: {"kind":"","url":"","model":"","has_key":false,"built_in_auto":false}
+## metadata
+keys of view: ['mode', 'locked', 'keys', 'tmdb_key_from_docker', 'sources', 'hosts', 'own_keys_note'] sources: ['tmdb:on', 'tvmaze:on', 'tvdb:needs_key', 'music:on', 'trailers:on', 'ratings:on', 'art:on', 'omdb:needs_key', 'charts:on', 'streaming:on', 'wiki:on', 'anime:on'] hosts: ["api.holyarrs.com","holyarrs-api.coderluii.dev","image.tmdb.org","www.youtube.com"]
+[200] PUT /settings/metadata {} => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false},"tmdb_key_from_docker":false,"sources":[{"id":"tmdb","name":"Movie and show details, search and Explore","state":"on","key":"tmdb_token"},{"id":"tvmaze"...<1423 bytes>
+[400] PUT full view back (identical) => {"error":"send {\"mode\": \"full\" | \"own\" | \"off\", \"keys\": {\"tmdb_token\": \"...\", \"tvdb_key\": \"...\", \"tvdb_pin\": \"...\", \"mdblist_key\": \"...\", \"fanart_key\": \"...\", \"omdb_key\": \"...\"}}; an empty key removes it, a left-out key stays"}
+after identical: {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false}}
+mode 'full' -> 200 {"mode":"full","locked":false}
+mode 'local' -> 400 {"error":"send {\"mode\": \"full\" | \"own\" | \"off\", \"keys\": {\"tmdb_token\": \"...\", \"tvdb_key\": \"...\", \"tvdb_pin\": \"...\", \"mdblist_key\": \"......<261 bytes>
+mode 'off' -> 200 {"mode":"off","locked":false}
+mode 'bogus' -> 400 {"error":"send {\"mode\": \"full\" | \"own\" | \"off\", \"keys\": {\"tmdb_token\": \"...\", \"tvdb_key\": \"...\", \"tvdb_pin\": \"...\", \"mdblist_key\": \"......<261 bytes>
+mode '' -> 400 {"error":"send {\"mode\": \"full\" | \"own\" | \"off\", \"keys\": {\"tmdb_token\": \"...\", \"tvdb_key\": \"...\", \"tvdb_pin\": \"...\", \"mdblist_key\": \"......<261 bytes>
+[200] PUT /settings/metadata {"mode":"full"} => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_...<1423 bytes>
+[200] keys.tmdb_token set => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_token":true,"tvdb_key":false,"tvdb_pin":false},"tmdb_key_from_docker":false,"sources":[{"id":"tmdb","name":"Movie and show details, search and Explore","state":"on","key":"tmdb_token"},{"id":"tvmaze",...<1443 bytes>
+keys view: {"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_token":true,"tvdb_key":false,"tvdb_pin":false}
+[200] mode only (keys kept?) => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_...<1443 bytes>
+keys view: {"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_token":true,"tvdb_key":false,"tvdb_pin":false}
+[200] keys.omdb_key set (tmdb_token kept?) => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":true,"tvdb_key":false,"tvdb_pin":false},"tmdb_key_from_docker":false,"sources":[{"id":"tmdb","name":"Movie and show details, search and Explore","state":"on","key":"tmdb_token"},{"id":"tvmaze","...<1453 bytes>
+keys view: {"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":true,"tvdb_key":false,"tvdb_pin":false}
+[200] keys.tmdb_token empty (removes) => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false},"tmdb_key_from_docker":false,"sources":[{"id":"tmdb","name":"Movie and show details, search and Explore","state":"on","key":"tmdb_token"},{"id":"tvmaze",...<1433 bytes>
+keys view: {"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false}
+[200] masked => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false},"tmdb_key_from_docker":false,"sources":[{"id":"tmdb","name":"Movie and show details, search and Explore","state":"on","key":"tmdb_token"},{"id":"tvmaze",...<1433 bytes>
+keys view: {"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false}
+[200] null => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false},"tmdb_key_from_docker":false,"sources":[{"id":"tmdb","name":"Movie and show details, search and Explore","state":"on","key":"tmdb_token"},{"id":"tvmaze",...<1433 bytes>
+keys view: {"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false}
+[200] keys {} => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false},"tmdb_key_from_docker":false,"sources":[{"id":"tmdb","name":"Movie and show details, search and Explore","state":"on","key":"tmdb_token"},{"id":"tvmaze",...<1433 bytes>
+keys view: {"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false}
+[200] keys null => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":true,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false},"tmdb_key_from_docker":false,"sources":[{"id":"tmdb","name":"Movie and show details, search and Explore","state":"on","key":"tmdb_token"},{"id":"tvmaze",...<1433 bytes>
+[400] unknown key name => {"error":"send {\"mode\": \"full\" | \"own\" | \"off\", \"keys\": {\"tmdb_token\": \"...\", \"tvdb_key\": \"...\", \"tvdb_pin\": \"...\", \"mdblist_key\": \"...\", \"fanart_key\": \"...\", \"omdb_key\": \"...\"}}; an empty key removes it, a left-out key stays"}
+[200] PUT /settings/metadata {"keys":{"omdb_key":""}} => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_...<1423 bytes>
+[200] PUT /settings/metadata {"keys":{"tmdb_token":""}} => {"mode":"full","locked":false,"keys":{"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_...<1423 bytes>
+final keys: {"fanart_key":false,"mdblist_key":false,"omdb_key":false,"tmdb_token":false,"tvdb_key":false,"tvdb_pin":false} mode: full

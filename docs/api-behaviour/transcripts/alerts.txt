@@ -1,0 +1,304 @@
+## create errors
+[400] POST /alerts {} => {"error":"an Alert needs a name of at most 80 characters"}
+[400] POST /alerts {"name":"a"} => {"error":"kind must be discord, email, webhook, telegram, ntfy, gotify or pushover"}
+[400] POST /alerts {"name":"a","kind":"discord"} => {"error":"paste the Discord link (it starts with https://discord.com/); a server on the local network needs May reach the local network"}
+[400] POST /alerts {"name":"a","kind":"bogus"} => {"error":"kind must be discord, email, webhook, telegram, ntfy, gotify or pushover"}
+[400] POST /alerts {"kind":"discord","url":"https://discord.com/api/webhooks/1/x"} => {"error":"an Alert needs a name of at most 80 characters"}
+[400] POST /alerts {"name":"a","kind":"discord","url":"https://example.com/hook"} => {"error":"paste the Discord link (it starts with https://discord.com/); a server on the local network needs May reach the local network"}
+[201] webhook local, allow_local_network off => {"id":1,"name":"a","kind":"webhook","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","webhook_auth":"sign","allow_local_network":false}
+[400] POST /alerts {"name":"a","kind":"email"} => {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+[400] POST /alerts {"name":"a","kind":"ntfy"} => {"error":"the ntfy topic is 1 to 64 letters, digits, - or _"}
+[400] POST /alerts {"name":"a","kind":"ntfy","topic":"bad topic!"} => {"error":"the ntfy topic is 1 to 64 letters, digits, - or _"}
+[400] POST /alerts {"name":"a","kind":"telegram"} => {"error":"paste the bot token from @BotFather in Telegram (it looks like 123456789:AAH\u2026)"}
+[400] POST /alerts {"name":"a","kind":"gotify","server_url":"https://g.example"} => {"error":"paste the Gotify app token (in Gotify: Apps, then the app's token)"}
+[400] POST /alerts {"name":"a","kind":"pushover"} => {"error":"paste the Pushover app token (on pushover.net: your app's API Token)"}
+## create discord, default moments?
+[201] POST /alerts {"name":"dis","kind":"discord","url":"https://discord.com/api/webhooks/1/abc"} => {"id":2,"name":"dis","kind":"discord","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+[201] POST /alerts {"name":"dis2","kind":"discord","url":"https://discord.com/api/webhooks/2/abc","moments":["grab","import"],"enabled":false} => {"id":3,"name":"dis2","kind":"discord","enabled":false,"moments":["grab","import"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+[201] POST /alerts {"name":"dis3","kind":"discord","url":"https://discord.com/api/webhooks/3/abc","moments":[]} => {"id":4,"name":"dis3","kind":"discord","enabled":true,"moments":[],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+[201] POST /alerts {"name":"dis4","kind":"discord","url":"https://discord.com/api/webhooks/4/abc","moments":null} => {"id":5,"name":"dis4","kind":"discord","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+[400] POST /alerts {"name":"dis5","kind":"discord","url":"https://discord.com/api/webhooks/5/abc","moments":["bogus"]} => {"error":"unknown moment"}
+[409] dup name uppercase => {"error":"another Alert has that name"}
+[400] POST /alerts {"name":"  dis6  ","kind":"discord","url":"  https://discord.com/api/webhooks/6/abc  ","moments":["import","grab","grab","GRAB"]} => {"error":"unknown moment"}
+## create other kinds
+[201] POST /alerts {"name":"wh","kind":"webhook","url":"http://fakeindexer:9117/hook","allow_local_network":true,"secret":"ws"} => {"id":6,"name":"wh","kind":"webhook","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","webhook_auth":"sign","allow_local_network":true}
+[201] POST /alerts {"name":"nt","kind":"ntfy","topic":"mytopic"} => {"id":7,"name":"nt","kind":"ntfy","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"server_url":"https://ntfy.sh","topic":"mytopic","allow_local_network":false}
+[201] POST /alerts {"name":"em","kind":"email","smtp_host":"smtp.example","smtp_port":587,"smtp_user":"u","smtp_pass":"p","smtp_from":"a@b.example","staff_to":"x@y.example"} => {"id":8,"name":"em","kind":"email","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"smtp_host":"smtp.example","smtp_port":587,"smtp_security":"starttls","smtp_from":"a@b.example","smtp_user":"u","smtp_pass":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","staff_to":"x@y.example","allow_local_network":false}
+[400] POST /alerts {"name":"tg","kind":"telegram","bot_token":"123:abc","chat_id":"-100"} => {"error":"paste the bot token from @BotFather in Telegram (it looks like 123456789:AAH\u2026)"}
+[400] POST /alerts {"name":"go","kind":"gotify","server_url":"https://g.example","app_token":"gt"} => {"error":"paste the Gotify app token (in Gotify: Apps, then the app's token)"}
+[400] POST /alerts {"name":"po","kind":"pushover","user_key":"uk","app_token":"pt"} => {"error":"paste the Pushover app token (on pushover.net: your app's API Token)"}
+## list wrapper
+keys: ['alerts', 'moments'] order: [(1, 'a'), (2, 'dis'), (3, 'dis2'), (4, 'dis3'), (5, 'dis4'), (8, 'em'), (7, 'nt'), (6, 'wh')]
+## identical PUT of the view (discord)
+[200] PUT full view => {"id":2,"name":"dis","kind":"discord","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+   diff identical PUT: NONE
+[400] PUT {} => {"error":"an Alert needs a name of at most 80 characters"}
+[200] PUT {name} => {"id":2,"name":"dis","kind":"discord","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","allow_local_network":false}
+[404] PUT /alerts/999 {"name":"zz"} => {"error":"no such Alert"}
+-- rename  PUT {"name":"dis-x"} -> 200
+   view diff before->after: {"name":["dis","dis-x"]}
+-- rename back  PUT {"name":"dis"} -> 200
+   view diff before->after: {"name":["dis-x","dis"]}
+[409] rename dup => {"error":"another Alert has that name"}
+-- kind  PUT {"name":"dis","kind":"webhook"} -> 200
+   view diff before->after: NONE
+-- id  PUT {"name":"dis","id":99} -> 200
+   view diff before->after: NONE
+## moments
+-- moments set  PUT {"name":"dis","moments":["grab","import"]} -> 200
+   view diff before->after: {"moments":[["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],["grab","import"]]}
+-- moments []  PUT {"name":"dis","moments":[]} -> 200
+   view diff before->after: {"moments":[["grab","import"],[]]}
+-- moments null  PUT {"name":"dis","moments":null} -> 200
+   view diff before->after: NONE
+-- moments omitted  PUT {"name":"dis"} -> 200
+   view diff before->after: NONE
+-- moments reorder  PUT {"name":"dis","moments":["import","grab"]} -> 200
+   view diff before->after: {"moments":[["grab","import"],["import","grab"]]}
+-- moments dup/case  PUT {"name":"dis","moments":["Grab","grab","import"]} -> 400
+   error: {"error":"unknown moment"}
+-- moments unknown  PUT {"name":"dis","moments":["bogus"]} -> 400
+   error: {"error":"unknown moment"}
+-- moments all  PUT {"name":"dis","moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","artwork","health","needs_decision","subtitle","plugin_message"]} -> 200
+   view diff before->after: {"moments":[["grab"],["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","artwork","health","needs_decision","subtitle","plugin_message"]]}
+## scalars: enabled / allow_local_network / url
+-- enabled omitted (was false)  PUT {"name":"dis"} -> 200
+   view diff before->after: {"enabled":[false,true]}
+-- enabled null  PUT {"name":"dis","enabled":null} -> 200
+   view diff before->after: {"enabled":[false,true]}
+-- enabled = true  PUT {"name":"dis","enabled":true} -> 200
+   view diff before->after: {"enabled":[false,true]}
+-- allow_local_network omitted (was true)  PUT {"name":"dis"} -> 200
+   view diff before->after: NONE
+-- allow_local_network null  PUT {"name":"dis","allow_local_network":null} -> 200
+   view diff before->after: NONE
+-- allow_local_network = false  PUT {"name":"dis","allow_local_network":false} -> 200
+   view diff before->after: {"allow_local_network":[true,false]}
+-- url omitted  PUT {"name":"dis"} -> 200
+   view diff before->after: NONE
+-- url masked  PUT {"name":"dis","url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- url empty  PUT {"name":"dis","url":""} -> 200
+   view diff before->after: NONE
+-- url null  PUT {"name":"dis","url":null} -> 200
+   view diff before->after: NONE
+-- url new  PUT {"name":"dis","url":"https://discord.com/api/webhooks/9/new"} -> 200
+   view diff before->after: NONE
+-- url bad host  PUT {"name":"dis","url":"https://example.com/x"} -> 400
+   error: {"error":"paste the Discord link (it starts with https://discord.com/); a server on the local network needs May reach the local network"}
+view url value: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+## webhook alert fields / secret / webhook_auth
+webhook view: {"id":6,"name":"wh","kind":"webhook","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","webhook_auth":"sign","allow_local_network":true}
+-- secret omitted  PUT {"name":"wh","allow_local_network":true} -> 200
+   view diff before->after: NONE
+-- secret masked  PUT {"name":"wh","allow_local_network":true,"secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- secret empty  PUT {"name":"wh","allow_local_network":true,"secret":""} -> 200
+   view diff before->after: NONE
+-- secret null  PUT {"name":"wh","allow_local_network":true,"secret":null} -> 200
+   view diff before->after: NONE
+-- secret new  PUT {"name":"wh","allow_local_network":true,"secret":"ws2"} -> 200
+   view diff before->after: NONE
+-- clear_secret  PUT {"name":"wh","allow_local_network":true,"clear_secret":true} -> 200
+   view diff before->after: NONE
+-- secret new again  PUT {"name":"wh","allow_local_network":true,"secret":"ws3"} -> 200
+   view diff before->after: NONE
+-- webhook_auth bearer  PUT {"name":"wh","allow_local_network":true,"webhook_auth":"bearer"} -> 200
+   view diff before->after: {"webhook_auth":["sign","bearer"]}
+-- webhook_auth omitted  PUT {"name":"wh","allow_local_network":true} -> 200
+   view diff before->after: NONE
+-- webhook_auth null  PUT {"name":"wh","allow_local_network":true,"webhook_auth":null} -> 200
+   view diff before->after: NONE
+-- webhook_auth empty  PUT {"name":"wh","allow_local_network":true,"webhook_auth":""} -> 200
+   view diff before->after: NONE
+-- webhook_auth bogus  PUT {"name":"wh","allow_local_network":true,"webhook_auth":"bogus"} -> 400
+   error: {"error":"webhook_auth must be sign, bearer or none"}
+-- webhook_auth none  PUT {"name":"wh","allow_local_network":true,"webhook_auth":"none"} -> 200
+   view diff before->after: {"webhook_auth":["bearer","none"]}
+[400] webhook host change no secret => {"error":"type the webhook secret again when the webhook link points to another server"}
+[400] webhook host change masked => {"error":"type the webhook secret again when the webhook link points to another server"}
+[200] webhook host change secret => {"id":6,"name":"wh","kind":"webhook","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_messa...<471 bytes>
+-- webhook url restore  PUT {"name":"wh","allow_local_network":true,"url":"http://fakeindexer:9117/hook","secret":"ws5"} -> 200
+   view diff before->after: NONE
+webhook view: {"id":6,"name":"wh","kind":"webhook","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"url":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","webhook_auth":"none","allow_local_network":true}
+-- url normalise  PUT {"name":"wh","allow_local_network":true,"url":"  HTTP://FakeIndexer:9117/Hook/  "} -> 200
+   view diff before->after: NONE
+-- url restore  PUT {"name":"wh","allow_local_network":true,"url":"http://fakeindexer:9117/hook"} -> 200
+   view diff before->after: NONE
+## ntfy
+ntfy view: {"id":7,"name":"nt","kind":"ntfy","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"server_url":"https://ntfy.sh","topic":"mytopic","allow_local_network":false}
+-- server_url set  PUT {"name":"nt","topic":"mytopic","server_url":"https://ntfy.example/sub/"} -> 200
+   view diff before->after: {"server_url":["https://ntfy.sh","https://ntfy.example/sub"]}
+-- server_url omitted  PUT {"name":"nt","topic":"mytopic"} -> 200
+   view diff before->after: {"server_url":["https://ntfy.example/sub","https://ntfy.sh"]}
+-- server_url null  PUT {"name":"nt","topic":"mytopic","server_url":null} -> 200
+   view diff before->after: NONE
+-- server_url empty  PUT {"name":"nt","topic":"mytopic","server_url":""} -> 200
+   view diff before->after: NONE
+-- app_token set  PUT {"name":"nt","topic":"mytopic","app_token":"at1"} -> 400
+   error: {"error":"the ntfy access token looks wrong (it starts with tk_); leave it empty if the topic needs none"}
+-- app_token omitted  PUT {"name":"nt","topic":"mytopic"} -> 200
+   view diff before->after: NONE
+-- app_token masked  PUT {"name":"nt","topic":"mytopic","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- app_token empty  PUT {"name":"nt","topic":"mytopic","app_token":""} -> 200
+   view diff before->after: NONE
+-- clear_app_token  PUT {"name":"nt","topic":"mytopic","clear_app_token":true} -> 200
+   view diff before->after: NONE
+-- app_token + clear_app_token  PUT {"name":"nt","topic":"mytopic","app_token":"at2","clear_app_token":true} -> 400
+   error: {"error":"the ntfy access token looks wrong (it starts with tk_); leave it empty if the topic needs none"}
+-- topic omitted  PUT {"name":"nt","topic":null} -> 400
+   error: {"error":"the ntfy topic is 1 to 64 letters, digits, - or _"}
+-- topic empty  PUT {"name":"nt","topic":""} -> 400
+   error: {"error":"the ntfy topic is 1 to 64 letters, digits, - or _"}
+-- topic restore  PUT {"name":"nt","topic":"mytopic"} -> 200
+   view diff before->after: NONE
+-- topic omitted entirely  PUT {"name":"nt","topic":null} -> 400
+   error: {"error":"the ntfy topic is 1 to 64 letters, digits, - or _"}
+## email
+email view: {"id":8,"name":"em","kind":"email","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"smtp_host":"smtp.example","smtp_port":587,"smtp_security":"starttls","smtp_from":"a@b.example","smtp_user":"u","smtp_pass":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","staff_to":"x@y.example","allow_local_network":false}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_host omitted (was "smtp2.example")  PUT {"name":"em"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_host null  PUT {"name":"em","smtp_host":null} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_host = ""  PUT {"name":"em","smtp_host":""} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_port omitted (was 25)  PUT {"name":"em"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_port null  PUT {"name":"em","smtp_port":null} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_port = 0  PUT {"name":"em","smtp_port":0} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_user omitted (was "u2")  PUT {"name":"em"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_user null  PUT {"name":"em","smtp_user":null} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_user = ""  PUT {"name":"em","smtp_user":""} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_from omitted (was "z@b.example")  PUT {"name":"em"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_from null  PUT {"name":"em","smtp_from":null} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_from = ""  PUT {"name":"em","smtp_from":""} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- staff_to omitted (was "q@y.example")  PUT {"name":"em"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- staff_to null  PUT {"name":"em","staff_to":null} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- staff_to = ""  PUT {"name":"em","staff_to":""} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_security omitted (was "tls")  PUT {"name":"em"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_security null  PUT {"name":"em","smtp_security":null} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+   SETUP FAILED 400 {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_security = ""  PUT {"name":"em","smtp_security":""} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_pass omitted  PUT {"name":"em"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_pass masked  PUT {"name":"em","smtp_pass":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_pass empty  PUT {"name":"em","smtp_pass":""} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_pass null  PUT {"name":"em","smtp_pass":null} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- clear_smtp_pass  PUT {"name":"em","clear_smtp_pass":true} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- clear_secret  PUT {"name":"em","clear_secret":true} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+-- smtp_pass new  PUT {"name":"em","smtp_pass":"pp"} -> 400
+   error: {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+[400] smtp_host change no pass => {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+[400] smtp_host change with pass => {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+[400] smtp_port change no pass => {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+[400] smtp_security change no pass => {"error":"an email Alert needs the mail server name, a port between 1 and 65535 and a From address"}
+email view: {"id":8,"name":"em","kind":"email","enabled":true,"moments":["ask_waiting","ask_approved","ask_turned_down","ask_ready","new_episodes","new_albums","report_made","report_fixed","grab","downloaded","download_failed","import","rename","add","delete","health","needs_decision","subtitle","plugin_message"],"smtp_host":"smtp.example","smtp_port":587,"smtp_security":"starttls","smtp_from":"a@b.example","smtp_user":"u","smtp_pass":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","staff_to":"x@y.example","allow_local_network":false}
+## telegram / gotify / pushover views and tokens
+telegram view: null
+-- PUT {name}  PUT {"name":"tg"} -> 404
+   error: {"error":"no such Alert"}
+-- bot_token masked  PUT {"name":"tg","bot_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 404
+   error: {"error":"no such Alert"}
+-- bot_token empty  PUT {"name":"tg","bot_token":""} -> 404
+   error: {"error":"no such Alert"}
+-- app_token masked  PUT {"name":"tg","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 404
+   error: {"error":"no such Alert"}
+-- app_token empty  PUT {"name":"tg","app_token":""} -> 404
+   error: {"error":"no such Alert"}
+-- chat_id empty  PUT {"name":"tg","chat_id":""} -> 404
+   error: {"error":"no such Alert"}
+-- clear_app_token  PUT {"name":"tg","clear_app_token":true} -> 404
+   error: {"error":"no such Alert"}
+-- thread_id  PUT {"name":"tg","thread_id":"7"} -> 404
+   error: {"error":"no such Alert"}
+-- user_key empty  PUT {"name":"tg","user_key":""} -> 404
+   error: {"error":"no such Alert"}
+-- server_url empty  PUT {"name":"tg","server_url":""} -> 404
+   error: {"error":"no such Alert"}
+gotify view: null
+-- PUT {name}  PUT {"name":"go"} -> 404
+   error: {"error":"no such Alert"}
+-- bot_token masked  PUT {"name":"go","bot_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 404
+   error: {"error":"no such Alert"}
+-- bot_token empty  PUT {"name":"go","bot_token":""} -> 404
+   error: {"error":"no such Alert"}
+-- app_token masked  PUT {"name":"go","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 404
+   error: {"error":"no such Alert"}
+-- app_token empty  PUT {"name":"go","app_token":""} -> 404
+   error: {"error":"no such Alert"}
+-- chat_id empty  PUT {"name":"go","chat_id":""} -> 404
+   error: {"error":"no such Alert"}
+-- clear_app_token  PUT {"name":"go","clear_app_token":true} -> 404
+   error: {"error":"no such Alert"}
+-- thread_id  PUT {"name":"go","thread_id":"7"} -> 404
+   error: {"error":"no such Alert"}
+-- user_key empty  PUT {"name":"go","user_key":""} -> 404
+   error: {"error":"no such Alert"}
+-- server_url empty  PUT {"name":"go","server_url":""} -> 404
+   error: {"error":"no such Alert"}
+pushover view: null
+-- PUT {name}  PUT {"name":"po"} -> 404
+   error: {"error":"no such Alert"}
+-- bot_token masked  PUT {"name":"po","bot_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 404
+   error: {"error":"no such Alert"}
+-- bot_token empty  PUT {"name":"po","bot_token":""} -> 404
+   error: {"error":"no such Alert"}
+-- app_token masked  PUT {"name":"po","app_token":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 404
+   error: {"error":"no such Alert"}
+-- app_token empty  PUT {"name":"po","app_token":""} -> 404
+   error: {"error":"no such Alert"}
+-- chat_id empty  PUT {"name":"po","chat_id":""} -> 404
+   error: {"error":"no such Alert"}
+-- clear_app_token  PUT {"name":"po","clear_app_token":true} -> 404
+   error: {"error":"no such Alert"}
+-- thread_id  PUT {"name":"po","thread_id":"7"} -> 404
+   error: {"error":"no such Alert"}
+-- user_key empty  PUT {"name":"po","user_key":""} -> 404
+   error: {"error":"no such Alert"}
+-- server_url empty  PUT {"name":"po","server_url":""} -> 404
+   error: {"error":"no such Alert"}
+## test endpoint
+[502] POST /alerts/6/test => {"error":"the Discord, Telegram, ntfy, Gotify, Pushover, mail or webhook server refused the test"}
+view last_error/last_sent_at: {"last_error":"the webhook server answered 501","last_sent_at":null}
+## delete / id reuse
+[204] DELETE /alerts/8 => null
+[404] DELETE again => {"error":"no such Alert"}
+[201] POST /alerts {"name":"reuse","kind":"discord","url":"https://discord.com/api/webhooks/7/abc"} => {"id":8,"name":"reuse","kind":"discord",...<393 bytes>
+deleted 8 new 8

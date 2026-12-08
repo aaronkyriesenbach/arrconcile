@@ -1,0 +1,189 @@
+## subtitle-sites kinds
+[('opensubtitles', True, 'https://api.opensubtitles.com/api/v1', ['api_key', 'username', 'password']), ('subdl', True, 'https://api.subdl.com/api/v1', ['api_key']), ('titlovi', False, 'https://titlovi.com', None), ('podnapisi', False, 'https://www.podnapisi.net', None), ('gestdown', False, 'https://api.gestdown.info', None), ('addic7ed', True, 'https://www.addic7ed.com', ['username', 'password']), ('yifysubtitles', False, 'https://yifysubtitles.ch', None), ('tvsubtitles', False, 'https://www.tvsubtitles.net', None), ('bsplayer', False, 'http://s1.api.bsplayer-subtitles.com', None), ('napiprojekt', False, 'https://napiprojekt.pl', None), ('napisy24', True, 'https://napisy24.pl', ['username', 'password']), ('assrt', True, 'https://api.assrt.net/v1', ['api_key']), ('plugin', False, None, None)]
+## create errors
+[400] POST /subtitle-sites {} => {"error":"unknown kind of subtitle site \"\""}
+[400] POST /subtitle-sites {"name":"s"} => {"error":"unknown kind of subtitle site \"\""}
+[400] POST /subtitle-sites {"name":"s","kind":"bogus"} => {"error":"unknown kind of subtitle site \"bogus\""}
+[409] POST /subtitle-sites {"name":"s","kind":"opensubtitles"} => {"error":"this subtitle site needs your account: fill in its account details first"}
+[201] POST /subtitle-sites {"kind":"podnapisi"} => {"ID":1,"CreatedAt":"2026-12-08T01:10:02.632932324Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.632932324Z","UpdatedBy":{"kind":"user","id":1},"name":"Podnapisi","kind":"podnapisi","url":"https://www.podnapisi.net","state":"disabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":false}
+## create podnapisi minimal; and with fields
+[201] POST /subtitle-sites {"name":"pod","kind":"podnapisi"} => {"ID":2,"CreatedAt":"2026-12-08T01:10:02.633311543Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.633311543Z","UpdatedBy":{"kind":"user","id":1},"name":"pod","kind":"podnapisi","url":"https://www.podnapisi.net","state":"disabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":false}
+[400] POST /subtitle-sites {"name":"pod2","kind":"podnapisi","enabled":true,"priority":5,"limits":{"gap_ms":10},"machine_made":true} => {"error":"limits: gap_ms 0-60000, per_window 1-10000, window_seconds 60-86400, downloads_per_day 0-100000"}
+[201] POST /subtitle-sites {"name":"pod3","kind":"gestdown","limits":null,"url":"  HTTP://Example.COM/Path/  "} => {"ID":3,"CreatedAt":"2026-12-08T01:10:02.633985321Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.633985321Z","UpdatedBy":{"kind":"user","id":1},"name":"pod3","kind":"gestdown","url":"HTTP://Example.COM/Path/","state":"enabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":false}
+[400] POST /subtitle-sites {"name":"pod4","kind":"tvsubtitles","limits":{}} => {"error":"limits: gap_ms 0-60000, per_window 1-10000, window_seconds 60-86400, downloads_per_day 0-100000"}
+[201] POST /subtitle-sites {"name":"key","kind":"subdl","api_key":"k1"} => {"ID":4,"CreatedAt":"2026-12-08T01:10:02.634628699Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.634628699Z","UpdatedBy":{"kind":"user","id":1},"name":"key","kind":"subdl","url":"https://api.subdl.com/api/v1","state":"enabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":true}
+[201] POST /subtitle-sites {"name":"key2","kind":"opensubtitles","api_key":"k1","username":"u","password":"p"} => {"ID":5,"CreatedAt":"2026-12-08T01:10:02.635021518Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.635021518Z","UpdatedBy":{"kind":"user","id":1},"name":"key2","kind":"opensubtitles","url":"https://api.opensubtitles.com/api/v1","state":"enabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":true}
+[201] dup name uppercase => {"ID":6,"CreatedAt":"2026-12-08T01:10:02.635413907Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.635413907Z","UpdatedBy":{"kind":"user","id":1},"name":"POD","kind":"podnapisi","url":"https://www.podnapisi.net","state":"disabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":false}
+[400] plugin kind / local url => {"error":"a plugin subtitle site's url is plugin:// and the plugin's id"}
+order: [(1, 'Podnapisi', 25), (2, 'pod', 25), (3, 'pod3', 25), (4, 'key', 25), (5, 'key2', 25), (6, 'POD', 25)]
+[200] identical PUT of view => {"ID":2,"CreatedAt":"2026-12-08T01:10:02.633311543Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.636831393Z","UpdatedBy":{"kind":"user","id":1},"name":"pod","kind":"podnapisi","url":"https://www.podnapisi.net","state":"disabled","pause_reason":null,"paused_until":null,"failur...<520 bytes>
+   diff identical PUT: {"UpdatedAt":["2026-12-08T01:10:02.633311543Z","2026-12-08T01:10:02.636831393Z"]}
+[400] PUT {} => {"error":"a subtitle site with that name exists"}
+[404] PUT /subtitle-sites/999 {"name":"z"} => {"error":"not found"}
+-- rename  PUT {"name":"pod-x"} -> 200
+   view diff before->after: {"UpdatedAt":["2026-12-08T01:10:02.636831393Z","2026-12-08T01:10:02.639541765Z"],"name":["pod","pod-x"]}
+-- rename back  PUT {"name":"pod"} -> 200
+   view diff before->after: {"UpdatedAt":["2026-12-08T01:10:02.639541765Z","2026-12-08T01:10:02.640607982Z"],"name":["pod-x","pod"]}
+-- kind  PUT {"name":"pod","kind":"gestdown"} -> 400
+   error: {"error":"the kind of a site cannot change; add a new one"}
+-- id  PUT {"name":"pod","id":99} -> 200
+   view diff before->after: {"UpdatedAt":["2026-12-08T01:10:02.640607982Z","2026-12-08T01:10:02.642344687Z"]}
+-- enabled omitted (was false)  PUT {"name":"pod"} -> 200
+   view diff before->after: NONE
+-- enabled null  PUT {"name":"pod","enabled":null} -> 200
+   view diff before->after: NONE
+-- enabled = true  PUT {"name":"pod","enabled":true} -> 200
+   view diff before->after: NONE
+-- allow_local_network omitted (was true)  PUT {"name":"pod"} -> 200
+   view diff before->after: {"allow_local_network":[true,false]}
+-- allow_local_network null  PUT {"name":"pod","allow_local_network":null} -> 200
+   view diff before->after: {"allow_local_network":[true,false]}
+-- allow_local_network = false  PUT {"name":"pod","allow_local_network":false} -> 200
+   view diff before->after: {"allow_local_network":[true,false]}
+-- priority omitted (was 5)  PUT {"name":"pod"} -> 200
+   view diff before->after: {"priority":[5,25]}
+-- priority null  PUT {"name":"pod","priority":null} -> 200
+   view diff before->after: {"priority":[5,25]}
+-- priority = 0  PUT {"name":"pod","priority":0} -> 200
+   view diff before->after: {"priority":[5,25]}
+-- machine_made omitted (was true)  PUT {"name":"pod"} -> 200
+   view diff before->after: NONE
+-- machine_made null  PUT {"name":"pod","machine_made":null} -> 200
+   view diff before->after: NONE
+-- machine_made = false  PUT {"name":"pod","machine_made":false} -> 200
+   view diff before->after: {"machine_made":[true,false]}
+-- url omitted (was "https://x.example/p")  PUT {"name":"pod"} -> 200
+   view diff before->after: {"url":["https://x.example/p","https://www.podnapisi.net"]}
+-- url null  PUT {"name":"pod","url":null} -> 200
+   view diff before->after: {"url":["https://x.example/p","https://www.podnapisi.net"]}
+-- url = ""  PUT {"name":"pod","url":""} -> 200
+   view diff before->after: {"url":["https://x.example/p","https://www.podnapisi.net"]}
+-- priority 51  PUT {"name":"pod","priority":51} -> 200
+   view diff before->after: {"priority":[25,51]}
+-- priority -1  PUT {"name":"pod","priority":-1} -> 400
+   error: {"error":"priority must be 1 to 100"}
+-- url normalise  PUT {"name":"pod","url":"  HTTP://Example.COM/Path/  "} -> 200
+   view diff before->after: {"url":["https://www.podnapisi.net","HTTP://Example.COM/Path/"]}
+-- url bad  PUT {"name":"pod","url":"ftp://x"} -> 400
+   error: {"error":"url must be an http or https address without a user name"}
+-- url restore  PUT {"name":"pod","url":""} -> 200
+   view diff before->after: {"url":["HTTP://Example.COM/Path/","https://www.podnapisi.net"]}
+view: {"ID":2,"CreatedAt":"2026-12-08T01:10:02.633311543Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.667527272Z","UpdatedBy":{"kind":"user","id":1},"name":"pod","kind":"podnapisi","url":"https://www.podnapisi.net","state":"enabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":false}
+## limits
+-- limits partial  PUT {"name":"pod","limits":{"gap_ms":200}} -> 400
+   error: {"error":"limits: gap_ms 0-60000, per_window 1-10000, window_seconds 60-86400, downloads_per_day 0-100000"}
+-- limits {}  PUT {"name":"pod","limits":{}} -> 400
+   error: {"error":"limits: gap_ms 0-60000, per_window 1-10000, window_seconds 60-86400, downloads_per_day 0-100000"}
+-- limits null  PUT {"name":"pod","limits":null} -> 200
+   view diff before->after: {"limits.downloads_per_day":[10,0],"limits.gap_ms":[100,1000],"limits.per_window":[5,60],"limits.window_seconds":[60,3600]}
+-- limits omitted  PUT {"name":"pod"} -> 200
+   view diff before->after: {"limits.downloads_per_day":[10,0],"limits.gap_ms":[100,1000],"limits.per_window":[5,60],"limits.window_seconds":[60,3600]}
+-- limits partial valid {per_window, window_seconds}  PUT {"name":"pod","limits":{"per_window":7,"window_seconds":120}} -> 200
+   view diff before->after: {"limits.downloads_per_day":[10,0],"limits.gap_ms":[100,0],"limits.per_window":[5,7],"limits.window_seconds":[60,120]}
+-- limits zeros  PUT {"name":"pod","limits":{"downloads_per_day":0,"gap_ms":0,"per_window":0,"window_seconds":0}} -> 400
+   error: {"error":"limits: gap_ms 0-60000, per_window 1-10000, window_seconds 60-86400, downloads_per_day 0-100000"}
+-- limits negative  PUT {"name":"pod","limits":{"gap_ms":-1}} -> 400
+   error: {"error":"limits: gap_ms 0-60000, per_window 1-10000, window_seconds 60-86400, downloads_per_day 0-100000"}
+## secrets api_key / username / password (subdl and opensubtitles)
+subdl view: {"ID":4,"CreatedAt":"2026-12-08T01:10:02.634628699Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.634628699Z","UpdatedBy":{"kind":"user","id":1},"name":"key","kind":"subdl","url":"https://api.subdl.com/api/v1","state":"enabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":true}
+-- api_key omitted  PUT {"name":"key"} -> 200
+   view diff before->after: NONE
+-- api_key masked  PUT {"name":"key","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+-- api_key empty  PUT {"name":"key","api_key":""} -> 200
+   view diff before->after: NONE
+-- api_key null  PUT {"name":"key","api_key":null} -> 200
+   view diff before->after: NONE
+-- api_key new  PUT {"name":"key","api_key":"k2"} -> 200
+   view diff before->after: NONE
+-- clear_key  PUT {"name":"key","clear_key":true} -> 200
+   view diff before->after: NONE
+-- clear_api_key  PUT {"name":"key","clear_api_key":true} -> 200
+   view diff before->after: NONE
+-- clear_secret  PUT {"name":"key","clear_secret":true} -> 200
+   view diff before->after: NONE
+opensubtitles view: {"ID":5,"CreatedAt":"2026-12-08T01:10:02.635021518Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.635021518Z","UpdatedBy":{"kind":"user","id":1},"name":"key2","kind":"opensubtitles","url":"https://api.opensubtitles.com/api/v1","state":"enabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":1000,"per_window":60,"window_seconds":3600,"downloads_per_day":0},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":true}
+-- omitted  PUT {"name":"key2"} -> 200
+   view diff before->after: NONE
+-- password masked  PUT {"name":"key2","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 409
+   error: {"error":"this subtitle site needs your account: fill in its account details first"}
+-- password empty  PUT {"name":"key2","password":""} -> 200
+   view diff before->after: NONE
+-- password null  PUT {"name":"key2","password":null} -> 200
+   view diff before->after: NONE
+-- username empty  PUT {"name":"key2","username":""} -> 200
+   view diff before->after: NONE
+-- username omitted after set  PUT {"name":"key2"} -> 200
+   view diff before->after: NONE
+-- password new  PUT {"name":"key2","password":"p2"} -> 409
+   error: {"error":"this subtitle site needs your account: fill in its account details first"}
+-- clear_password  PUT {"name":"key2","clear_password":true} -> 200
+   view diff before->after: NONE
+-- clear_secret  PUT {"name":"key2","clear_secret":true} -> 200
+   view diff before->after: NONE
+## PUT enabled true ends a pause; test endpoint
+[200] POST /subtitle-sites/2/test => {"ok":false,"message":"The site could not be reached (dial tcp: lookup www.podnapisi.net on 127.0.0.11:53: no such host).","found":0}
+view: {"ID":2,"CreatedAt":"2026-12-08T01:10:02.633311543Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:10:02.675881657Z","UpdatedBy":{"kind":"user","id":1},"name":"pod","kind":"podnapisi","url":"https://www.podnapisi.net","state":"enabled","pause_reason":null,"paused_until":null,"failures":0,"limits":{"gap_ms":100,"per_window":5,"window_seconds":60,"downloads_per_day":10},"downloads_today":0,"downloads_reset_at":null,"allow_local_network":false,"priority":25,"machine_made":false,"has_account":false}
+## delete / reuse
+[204] DELETE /subtitle-sites/6 => null
+[404] DELETE again => {"error":"not found"}
+[201] POST /subtitle-sites {"name":"reuse","kind":"podnapisi"} => {"ID":6,"CreatedAt":"2026-12-08T01:10:02...<522 bytes>
+deleted 6 new None
+## OWN-TRAITS
+[400] POST /own-traits {} => {"error":"The name must hold 1 to 60 characters.","field":"name"}
+[400] POST /own-traits {"name":"t"} => {"error":"Match the Release name, its release group or its size.","field":"match"}
+[400] POST /own-traits {"name":"t","match":"name"} => {"error":"List 1 to 50 terms.","field":"terms"}
+[400] POST /own-traits {"name":"t","match":"name","terms":[]} => {"error":"List 1 to 50 terms.","field":"terms"}
+[400] POST /own-traits {"name":"t","match":"bogus","terms":["x"]} => {"error":"Match the Release name, its release group or its size.","field":"match"}
+[400] POST /own-traits {"name":"t","match":"name","terms":["/(unclosed/"]} => {"error":"/(unclosed/ is not a pattern HolyArrs can read (missing closing )).","field":"terms"}
+[201] POST /own-traits {"name":"  T One  ","match":"name","terms":["Foo"," foo ","","/bar+/i","FOO"]} => {"id":1,"key":"own:1","name":"T One","match":"name","terms":["Foo","foo","/bar+/i","FOO"]}
+[409] dup name any case => {"error":"Another of your traits already has this name.","field":"name"}
+[400] POST /own-traits {"name":"t2","match":"size","terms":[">1GB"]} => {"error":"Give an over or an up to size in GB, and up to above over.","field":"terms"}
+[201] POST /own-traits {"name":"t3","match":"group","terms":["x"],"id":5,"extra":1} => {"id":2,"key":"own:2","name":"t3","match":"group","terms":["x"]}
+list: {"own_traits":[{"id":1,"key":"own:1","name":"T One","match":"name","terms":["Foo","foo","/bar+/i","FOO"]},{"id":2,"key":"own:2","name":"t3","match":"group","terms":["x"]}]}
+[200] identical PUT => {"id":1,"key":"own:1","name":"T One","match":"name","terms":["Foo","foo","/bar+/i","FOO"]}
+   diff identical PUT: NONE
+[400] PUT name only => {"error":"Match the Release name, its release group or its size.","field":"match"}
+[400] PUT name+match (no terms) => {"error":"List 1 to 50 terms.","field":"terms"}
+[400] PUT name+terms (no match) => {"error":"Match the Release name, its release group or its size.","field":"match"}
+-- terms []  PUT {"name":"t1","match":"name","terms":[]} -> 400
+   error: {"error":"List 1 to 50 terms.","field":"terms"}
+-- terms null  PUT {"name":"t1","match":"name","terms":null} -> 400
+   error: {"error":"List 1 to 50 terms.","field":"terms"}
+-- terms reorder/dup/case  PUT {"name":"t1","match":"name","terms":["B","a","A"," c "]} -> 200
+   view diff before->after: {"terms":[["a"],["B","a","A","c"]]}
+-- terms 51  PUT {"name":"t1","match":"name","terms":["t0","t1","t2","t3","t4","t5","t6","t7","t8","t9","t10","t11","t12","t13","t14","t15","t16","t17","t18","t19","t20","t21","t22","t23","t24","t25","t26","t27","t28","t29","t30","t31","t32","t33","t34","t35","t36","t37","t38","t39","t40","t41","t42","t43","t44","t45","t46","t47","t48","t49","t50"]} -> 400
+   error: {"error":"List 1 to 50 terms.","field":"terms"}
+-- match change  PUT {"name":"t1","match":"group","terms":["a"]} -> 200
+   view diff before->after: {"match":["name","group"]}
+-- match restore  PUT {"name":"t1","match":"name","terms":["a"]} -> 200
+   view diff before->after: {"match":["group","name"]}
+-- rename  PUT {"name":"t1b","match":"name","terms":["a"]} -> 200
+   view diff before->after: {"name":["t1","t1b"]}
+-- rename back  PUT {"name":"t1","match":"name","terms":["a"]} -> 200
+   view diff before->after: {"name":["t1b","t1"]}
+-- rename case dup  PUT {"name":"T2","match":"name","terms":["a"]} -> 200
+   view diff before->after: {"name":["t1","T2"]}
+pick-rule reference test:
+[201] POST /pick-rules {"name":"uses-own","kinds":["movie"],"body":{"steps":[{"quality":"cam","allowed":false},{"quality":"telesync","allowed":false},{"quality":"sd_tv","allowed":false},{"quality":"sd_dvd","allowed":false},{"quality":"720p_tv","allowed":true},{"quality":"720p_web","allowed":true},{"quality":"720p_bluray","allowed":true},{"quality":"1080p_tv","allowed":true},{"quality":"1080p_web","allowed":true},{"quality":"1080p_bluray","allowed":true},{"quality":"1080p_remux","allowed":false},{"quality":"2160p_web","allowed":false},{"quality":"2160p_bluray","allowed":false},{"quality":"2160p_remux","allowed":false...<1288 bytes> => {"id":9,"name":"uses-own","kinds":["movie"],"preset":false,"revision":1,"body":{"steps":[{"quality":"cam","allowed":false},{"quality":"telesync","allowed":false},{"quality":"sd_tv","allowed":false},{"quality":"sd_dvd","allowed":false},{"quality":"720p_tv","allowed":true},{"quality":"720p_web","allow...<1417 bytes>
+[400] POST /pick-rules {"name":"uses-own2","kinds":["movie"],"body":{"steps":[{"quality":"cam","allowed":false},{"quality":"telesync","allowed":false},{"quality":"sd_tv","allowed":false},{"quality":"sd_dvd","allowed":false},{"quality":"720p_tv","allowed":true},{"quality":"720p_web","allowed":true},{"quality":"720p_bluray","allowed":true},{"quality":"1080p_tv","allowed":true},{"quality":"1080p_web","allowed":true},{"quality":"1080p_bluray","allowed":true},{"quality":"1080p_remux","allowed":false},{"quality":"2160p_web","allowed":false},{"quality":"2160p_bluray","allowed":false},{"quality":"2160p_remux","allowed":fals...<1315 bytes> => {"error":"Unknown or repeated trait \"t1\".","field":"body.traits"}
+trait ids in preset catalogue? view of traits: [1,2]
+[200] DELETE /own-traits/2 => {"pick_rules_changed":0}
+[404] again => {"error":"no such trait"}
+## NEVER-ADD
+[400] POST /never-add {} => {"error":"tmdb_id and name are needed; kind is movie (the default) or show"}
+[400] POST /never-add {"name":"Film"} => {"error":"tmdb_id and name are needed; kind is movie (the default) or show"}
+[400] POST /never-add {"tmdb_id":"603"} => {"error":"tmdb_id and name are needed; kind is movie (the default) or show"}
+[201] POST /never-add {"tmdb_id":"603","name":"The Matrix","reason":"r"} => {"id":1,"kind":"movie","ids":{"tmdb":"603"},"name":"The Matrix","reason":"r","created_at":"2026-12-08T01:10:02.856162714Z"}
+[201] duplicate tmdb_id => {"id":0,"kind":"movie","ids":{"tmdb":"603"},"name":"The Matrix 2","reason":"r2","created_at":"0001-01-01T00:00:00Z"}
+[400] POST /never-add {"tmdb_id":604,"name":"numeric id"} => {"error":"send {\"tmdb_id\": \"<number>\", \"name\": \"...\", \"reason\": \"...\", \"kind\": \"movie\" or \"show\"}"}
+[201] POST /never-add {"tmdb_id":" 605 ","name":"  padded  ","reason":"  rr  "} => {"id":2,"kind":"movie","ids":{"tmdb":" 605 "},"name":"  padded  ","reason":"  rr  ","created_at":"2026-12-08T01:10:02.857130131Z"}
+[201] POST /never-add {"tmdb_id":"abc","name":"bad"} => {"id":3,"kind":"movie","ids":{"tmdb":"abc"},"name":"bad","reason":"","created_at":"2026-12-08T01:10:02.85755679Z"}
+[201] POST /never-add {"tmdb_id":"0","name":"zero"} => {"id":4,"kind":"movie","ids":{"tmdb":"0"},"name":"zero","reason":"","created_at":"2026-12-08T01:10:02.857952518Z"}
+list: {"never_add":[{"id":4,"kind":"movie","ids":{"tmdb":"0"},"name":"zero","reason":"","created_at":"2026-12-08T01:10:02.857952518Z"},{"id":3,"kind":"movie","ids":{"tmdb":"abc"},"name":"bad","reason":"","created_at":"2026-12-08T01:10:02.85755679Z"},{"id":2,"kind":"movie","ids":{"tmdb":" 605 "},"name":"  padded  ","reason":"  rr  ","created_at":"2026-12-08T01:10:02.857130131Z"},{"id":1,"kind":"movie","ids":{"tmdb":"603"},"name":"The Matrix","reason":"r","created_at":"2026-12-08T01:10:02.856162714Z"}]}
+[405] PUT /never-add/4 {"name":"x"} => "Method Not Allowed\n"
+[404] GET /never-add/4 => "404 page not found\n"
+[204] DELETE /never-add/4 => null
+[404] again => {"error":"not found"}
+[404] DELETE /never-add/0 => {"error":"not found"}
+list after: {"never_add":[{"id":3,"kind":"movie","ids":{"tmdb":"abc"},"name":"bad","reason":"","created_at":"2026-12-08T01:10:02.85755679Z"},{"id":2,"kind":"movie","ids":{"tmdb":" 605 "},"name":"  padded  ","reason":"  rr  ","created_at":"2026-12-08T01:10:02.857130131Z"},{"id":1,"kind":"movie","ids":{"tmdb":"603"},"name":"The Matrix","reason":"r","created_at":"2026-12-08T01:10:02.856162714Z"}]}

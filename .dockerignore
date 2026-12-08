@@ -1,0 +1,8 @@
+.git
+bin
+dist
+test/data*
+test/secrets
+spike
+docs
+*.md

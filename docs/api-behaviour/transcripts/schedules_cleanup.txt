@@ -1,0 +1,37 @@
+## schedules: PUT semantics
+GET keys: ['loops', 'safe_mode', 'schedules'] n schedules: 19 schedule keys: ['kind', 'label', 'about', 'every_s', 'min_s', 'max_s', 'step_s', 'enabled', 'last_run', 'next_run', 'state', 'last_job', 'last_job_ended', 'last_job_s', 'part']
+order: ['refresh_titles', 'check_library_folders', 'sync_outside_lists', 'feed_check', 'grab_held', 'search_missing', 'rescan_library', 'clean_holding'] ...
+[400] PUT /schedules/feed_check {} => {"error":"send every_s, enabled, or both"}
+[404] PUT /schedules/bogus {"every_s":900} => {"error":"no such schedule"}
+[200] identical every_s => {"kind":"feed_check","label":"Feed check","about":"Reads the newest Releases of every Source with a feed.","every_s":900,"min_s":600,"max_s":7200,"step_s":60,"enabled":true,"last_run":"2026-12-08T01:07:38.641010779Z","next_run":"2026-12-08T01:28:27.153059957Z","state":"waiting","last_job":"done","last_job_ended":"2026-12-08T01:07:44.296404937Z","last_job_s":0.000872796,"last_checked":"2026-12-08T00:52:38.341502595Z","last_skip":"nothing","part":"media","settings":"/settings/search"}
+   diff feed_check identical PUT: {"next_run":["2026-12-08T01:22:38.641010779Z","2026-12-08T01:28:27.153059957Z"]}
+[200] PUT /schedules/feed_check {"every_s":1200} => {"kind":"feed_check","label":"Feed check","about":"Reads the newest Releases of every Source with a feed.","every_s":1200,"min_s":600,"max_s":7200,"step_s":60,"enabled":true,"last_run":"2026-12-08T01:07:38.641010779Z","next_run":"2026-12-08T01:33:27.155738698Z","state":"waiting","last_job":"done","last_job_ended":"2026-12-08T01:07:44.296404937Z","last_job_s":0.000872796,"last_checked":"2026-12-08T00:52:38.341502595Z","last_skip":"nothing","part":"media","settings":"/settings/search"}
+   diff feed_check 900->1200: {"every_s":[900,1200],"next_run":["2026-12-08T01:28:27.153059957Z","2026-12-08T01:33:27.155738698Z"]}
+[400] not a multiple of step_s => {"error":"every_s must be 10 minutes to 2 hours in steps of 1 minute"}
+[400] below min => {"error":"every_s must be 10 minutes to 2 hours in steps of 1 minute"}
+[400] above max => {"error":"every_s must be 10 minutes to 2 hours in steps of 1 minute"}
+[400] PUT /schedules/feed_check {"every_s":"x"} => {"error":"send {\"every_s\": <seconds>} or {\"enabled\": false}"}
+[400] PUT /schedules/feed_check {"every_s":null} => {"error":"send every_s, enabled, or both"}
+[409] enabled false on feed_check => {"error":"only scheduled movie details refresh and the Library rescan can be turned off here"}
+[409] enabled true + every_s => {"error":"only scheduled movie details refresh and the Library rescan can be turned off here"}
+[200] PUT /schedules/refresh_titles {"enabled":false} => {"kind":"refresh_titles","label":"Refresh movie details","about":"Reads names, dates and artwork of every movie again from TMDB.","every_s":86400,"min_s":21600,"max_s":604800,"step_s":3600,"enabled":false,"last_run":"2026-12-08T00:52:38.341502595Z","next_run":"2026-12-09T00:52:38.341502595Z","state":"off","last_job":"done","last_job_ended":"2026-12-08T00:52:38.359095023Z","last_job_s":0.000269429,...<416 bytes>
+refresh_titles after disable: {"enabled":false,"state":"off","every_s":86400,"next_run":"2026-12-09T00:52:38.341502595Z"}
+[200] disable again => {"kind":"refresh_titles","label":"Refresh movie details","about":"Reads names, dates and artwork of every movie again from TMDB.","every_s":86400,"min_s":21600,"max_s":604800,"step_s":3600,"enabled":false,"last_run":"2026-12-08T00:52:38.341502595Z","next_run":"2026-12-09T00:52:38.341502595Z","state"...<416 bytes>
+[200] PUT /schedules/refresh_titles {"enabled":true} => {"kind":"refresh_titles","label":"Refresh movie details","about":"Reads names, dates and artwork of every movie again from TMDB.","every_s":86400,"min_s":21600,"max_s":604800,"step_s":3600,"enabled":true,"last_run":"2026-12-08T00:52:38.341502595Z","next_run":"2026-12-09T01:13:27.16471473Z","state":"...<418 bytes>
+refresh_titles after enable: {"enabled":true,"state":"waiting","every_s":86400,"next_run":"2026-12-09T01:13:27.16471473Z"}
+[200] PUT /schedules/refresh_titles {"every_s":86400} => {"kind":"refresh_titles","label":"Refresh movie details","about":"Reads names, dates and artwork of every movie again from TMDB.","every_s":86400,"min_s":21600,"max_s":604800,"step_s":3600,"enabled":true,"last_run":"2026-12-08T00:52:38.341502595Z","next_run":"2026-12-09T01:13:27.167309652Z","state":...<419 bytes>
+[200] identical PUT health_check => {"kind":"health_check","label":"Health checks","about":"Library folders, free space, Sources, Downloaders, backups and the update check.","every_s":300,"min_s":60,"max_s":86400,"step_s":60,"enabled":t...<519 bytes>
+[200] identical PUT grab_held => {"kind":"grab_held","label":"Try Held releases again","about":"Sends Held releases whose wait is over.","every_s":60,"min_s":60,"max_s":3600,"step_s":60,"enabled":true,"next_run":"2026-12-08T01:14:27....<315 bytes>
+[200] identical PUT check_bridges => {"kind":"check_bridges","label":"Check Jackett","about":"Keeps the Sources from a connected Jackett in step with its sites.","every_s":21600,"min_s":21600,"max_s":604800,"step_s":3600,"enabled":true,"...<376 bytes>
+[200] identical PUT sync_outside_lists => {"kind":"sync_outside_lists","label":"Read Outside lists","about":"Adds what TMDB and Trakt lists hold now.","every_s":900,"min_s":900,"max_s":86400,"step_s":300,"enabled":true,"next_run":"2026-12-08T...<417 bytes>
+schedule next_run changed by identical PUT: {'health_check': ('2026-12-08T01:17:38.646192958Z', '2026-12-08T01:18:27.168181539Z')}
+[202] POST /schedules/feed_check/run => {"already":false,"job_id":132}
+cross-ref: settings pages that also change schedules: {}
+one schedule full: {"kind":"feed_check","label":"Feed check","about":"Reads the newest Releases of every Source with a feed.","every_s":1200,"min_s":600,"max_s":7200,"step_s":60,"enabled":true,"last_run":"2026-12-08T01:07:38.641010779Z","next_run":"2026-12-08T01:33:27.155738698Z","state":"queued","last_job":"done","last_job_ended":"2026-12-08T01:07:44.296404937Z","last_job_s":0.000872796,"last_checked":"2026-12-08T00:52:38.341502595Z","last_skip":"nothing","part":"media","settings":"/settings/search"}
+## CLEANUP RULES
+[200] PUT /settings/watch-history {"enabled":true} => {"enabled":true}
+[201] POST /library/cleanup-rules {"name":"r1","kind":"movie","conditions":{"last_watched_days":30}} => {"id":1,"name":"r1","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}
+[400] flat form => {"error":"a rule needs at least one condition"}
+[400] flat added_unwatched_days => {"error":"a rule needs at least one condition"}
+[400] POST /library/cleanup-rules {"name":"r1","kind":"bogus","conditions":{"last_watched_days":30}} => {"error":"a rule is for movies or shows"}
+list: {"people":[],"rules":[{"id":1,"name":"r1","kind":"movie","library_folder_id":null,"conditions":{"last_watched_days":30},"grace_days":0,"never_add":false,"plex_label":false,"state":"preview","previewed_at":null}],"watch_history":true}

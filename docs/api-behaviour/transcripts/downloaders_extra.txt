@@ -1,0 +1,56 @@
+[201] POST /downloaders {"name":"sab","kind":"sabnzbd","url":"http://fakeindexer:9117","allow_local_network":true,"secret":"s0"} => {"id":1,"name":"sab","kind":"sabnzbd","protocol":"usenet","url":"http://fakeindexer:9117","username"...<735 bytes>
+## sabnzbd secret semantics, verified at the fake indexer
+[200] POST /downloaders/1/test => {"cause":"wrong_app","health":{"state":"resting","label":"Resting","text":"Another app answered. Check the port: it belongs to something else.","cause":"wrong_app"},"ms":0,"ok":false,"text":"Another app answered. Check the port: it belongs to something else."}
+-- secret omitted PUT {} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s0&mode=fullstatus&output=json&skip_dashboard=1","REQ /api?apikey=s0&mode=get_cats&output=json","REQ /api?apikey=s0&mode=version&output=json"]
+-- secret masked PUT {"secret":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s0&mode=fullstatus&output=json&skip_dashboard=1","REQ /api?apikey=s0&mode=get_cats&output=json","REQ /api?apikey=s0&mode=version&output=json"]
+-- secret empty PUT {"secret":""} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s0&mode=fullstatus&output=json&skip_dashboard=1","REQ /api?apikey=s0&mode=get_cats&output=json","REQ /api?apikey=s0&mode=version&output=json"]
+-- secret null PUT {"secret":null} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s0&mode=fullstatus&output=json&skip_dashboard=1","REQ /api?apikey=s0&mode=get_cats&output=json","REQ /api?apikey=s0&mode=version&output=json"]
+-- secret s1 PUT {"secret":"s1"} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s1&mode=fullstatus&output=json&skip_dashboard=1","REQ /api?apikey=s1&mode=get_cats&output=json","REQ /api?apikey=s1&mode=version&output=json"]
+-- clear_secret true PUT {"clear_secret":true} -> 400 {"error":"SABnzbd needs its API key (SABnzbd: Config > General)"} | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s1&mode=version&output=json"]
+-- secret s2 + clear_secret true PUT {"secret":"s2","clear_secret":true} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s2&mode=fullstatus&output=json&skip_dashboard=1","REQ /api?apikey=s2&mode=get_cats&output=json","REQ /api?apikey=s2&mode=version&output=json"]
+-- secret s3 + clear_secret false PUT {"secret":"s3","clear_secret":false} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s3&mode=fullstatus&output=json&skip_dashboard=1","REQ /api?apikey=s3&mode=get_cats&output=json","REQ /api?apikey=s3&mode=version&output=json"]
+-- url host change :9118 no secret PUT {"url":"http://fakeindexer:9118"} -> 409 {"error":"the address changed to another host; type the key or password again so it is never sent to a new host by itself"} | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s3&mode=version&output=json"]
+-- url path change same host PUT {"url":"http://fakeindexer:9117/x"} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /x/api?apikey=s3&mode=fullstatus&output=json&skip_dashboard=1","REQ /x/api?apikey=s3&mode=get_cats&output=json","REQ /x/api?apikey=s3&mode=version&output=json"]
+-- url back PUT {"url":"http://fakeindexer:9117"} -> 200 | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s3&mode=fullstatus&output=json&skip_dashboard=1","REQ /api?apikey=s3&mode=get_cats&output=json","REQ /api?apikey=s3&mode=version&output=json"]
+-- url scheme https PUT {"url":"https://fakeindexer:9117"} -> 409 {"error":"the address changed to another host; type the key or password again so it is never sent to a new host by itself"} | view secret="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | indexer saw ["REQ /api?apikey=s3&mode=version&output=json"]
+## source.downloader_id semantics (view values)
+[201] POST /sources {"name":"srcdl","format":"torznab","url":"http://fakeindexer:9117/api","downloader_id":1} => {"id":1,"name":"srcdl","protocol":"torrent","forma...<686 bytes>
+created with downloader_id 1 -> 1
+-- omitted PUT {} -> 200  | downloader_id now 1
+-- null PUT {"downloader_id":null} -> 200  | downloader_id now 1
+-- 0 PUT {"downloader_id":0} -> 200  | downloader_id now 0
+-- did PUT {"downloader_id":1} -> 200  | downloader_id now 1
+-- 9999 nonexistent PUT {"downloader_id":9999} -> 200  | downloader_id now 9999
+-- -1 PUT {"downloader_id":-1} -> 200  | downloader_id now 0
+-- string PUT {"downloader_id":"x"} -> 400 {"error":"send name, format (torznab, newznab, rss or site; a site Source also sends site: knaben, torrentscsv, subsplease, yts or iptorrents), url, a...<656 bytes> | downloader_id now 0
+-- did again PUT {"downloader_id":1} -> 200  | downloader_id now 1
+[201] POST /sources {"name":"usenet-src","format":"newznab","protocol":"usenet","url":"http://fakeindexer:9117/api"} => {"id":2,"name":"usenet-src","protocol":"usenet","f...<693 bytes>
+usenet source default downloader_id: 0
+## DELETE downloader referenced by source
+[204] DELETE /downloaders/1 => null
+source downloader_id after delete: 1
+[200] PUT /sources/1 {"name":"srcdl"} => {"id":1,"name":"srcdl","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","...<686 bytes>
+after identical-ish PUT: 1
+## delete lowest vs highest id reuse for downloaders
+[201] POST /downloaders {"name":"x1","kind":"sabnzbd","url":"http://fakeindexer:9117","secret":"k"} => {"id":1,"name":"x1","kind":"sabnzbd","pr...<735 bytes>
+[201] POST /downloaders {"name":"x2","kind":"sabnzbd","url":"http://fakeindexer:9117","secret":"k"} => {"id":2,"name":"x2","kind":"sabnzbd","pr...<735 bytes>
+[201] POST /downloaders {"name":"x3","kind":"sabnzbd","url":"http://fakeindexer:9117","secret":"k"} => {"id":2,"name":"x3","kind":"sabnzbd","pr...<735 bytes>
+ids 1 2 2
+## transmission username semantics
+[201] POST /downloaders {"name":"tr","kind":"transmission","url":"http://fakeindexer:9117","allow_local_network":true,"username":"u","secret":"p"} => {"id":3,"name":"tr","kind":"transmission","protocol":"torren...<741 bytes>
+-- username empty  PUT {"name":"tr","username":""} -> 200
+   view diff before->after: {"username":["u",""]}
+-- username empty + clear_secret  PUT {"name":"tr","username":"","clear_secret":true} -> 200
+   view diff before->after: {"secret":["\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",""]}
+## transmission after_seeding rejected?
+-- after_seeding on transmission  PUT {"name":"tr","after_seeding":{"remove":true,"ratio":2}} -> 400
+   error: {"error":"a seeding goal works with qBittorrent and rTorrent: a ratio above 0 and up to 1000, or 1 minute to 1 year"}
+-- after_seeding remove only transmission  PUT {"name":"tr","after_seeding":{"remove":true}} -> 200
+   view diff before->after: {"after_seeding.remove":[false,true]}
+## path_map normalisation on create and PUT
+-- path_map trailing slash  PUT {"name":"tr","path_map":[{"ours":"/data/downloads/","theirs":"/dl/"}]} -> 200
+   view diff before->after: {"path_map":[[],"<absent>"],"path_map[0].ours":["<absent>","/data/downloads/"],"path_map[0].theirs":["<absent>","/dl/"]}
+-- path_map spaces  PUT {"name":"tr","path_map":[{"ours":" /data/tv ","theirs":" /tv "}]} -> 200
+   view diff before->after: {"path_map[0].ours":["/data/downloads/"," /data/tv "],"path_map[0].theirs":["/dl/"," /tv "]}
+-- path_map win drive  PUT {"name":"tr","path_map":[{"ours":"/data/tv","theirs":"D:\\tv"}]} -> 200
+   view diff before->after: {"path_map[0].ours":[" /data/tv ","/data/tv"],"path_map[0].theirs":[" /tv ","D:\\tv"]}

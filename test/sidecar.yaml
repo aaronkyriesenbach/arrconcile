@@ -1,0 +1,54 @@
+watch:
+  interval: 30s
+  poll: 1s
+
+pickRules:
+  - name: Mine
+    extends: Standard
+    body:
+      good_enough_at: 1080p_bluray
+      min_points: 5
+
+libraryFolders:
+  - path: /data/movies
+    kind: movie
+    label: Movies
+    default_pick_rules_id: ${ref:pickRules/Mine}
+  - path: /data/tv
+    kind: show
+    label: TV Shows
+    default_pick_rules_id: ${ref:pickRules/Standard}
+
+downloaders:
+  - name: usenet
+    kind: sabnzbd
+    url: http://sab:8080
+    secret: ${env:SAB_API_KEY}
+    allow_local_network: true
+  - name: qbit
+    kind: qbittorrent
+    url: http://qbit:8080
+    username: admin
+    secret: ${file:/run/secrets/qbit_password}
+    allow_local_network: true
+
+sources:
+  - name: tz
+    format: torznab
+    protocol: torrent
+    url: http://fakeindexer:9117/api
+    api_key: ${file:/run/secrets/tz_key}
+    kinds: [movie, tv]
+    priority: 10
+    allow_local_network: true
+  - name: nzb
+    format: newznab
+    protocol: usenet
+    url: http://fakeindexer:9117/api
+    api_key: ${env:NZB_API_KEY}
+    allow_local_network: true
+    state: disabled
+
+naming:
+  episode_pattern: "{title} - S{season}E{episode}"
+  season_folders: true

@@ -1,0 +1,126 @@
+## mdblist-key / trakt-key (password sign-in only)
+[200] GET /settings/mdblist-key => {"key":""}
+[200] PUT /settings/mdblist-key {"key":"abc"} => {"key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"}
+[200] PUT /settings/mdblist-key {"key":""} => {"key":""}
+[400] PUT /settings/mdblist-key {} => {"error":"send {\"key\": \"<MDBList API key>\"}, or {\"key\": \"\"} to remove it"}
+[200] GET /settings/mdblist-key => {"key":""}
+[200] GET /settings/trakt-key => {"key":""}
+[200] PUT /settings/trakt-key {"key":"abc"} => {"key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"}
+[400] PUT /settings/trakt-key {"key":""} => {"error":"send {\"key\": \"<Trakt app client id>\"}"}
+[400] PUT /settings/trakt-key {} => {"error":"send {\"key\": \"<Trakt app client id>\"}"}
+[200] GET /settings/trakt-key => {"key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"}
+## import-folders
+[200] GET /settings/import-folders => {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":[]}
+[200] PUT /settings/import-folders {} => {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":[]}
+[200] PUT /settings/import-folders {"extra_folders":null} => {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":[]}
+[200] PUT /settings/import-folders {"extra_folders":["/data/downloads","/data/downloads/"," /data/tv ","","/data/downloads","/data/nonexistent"]} => {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":["/data/downloads","/data/tv","/data/nonexistent"],"watch_folders":[]}
+view: {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":["/data/downloads","/data/tv","/data/nonexistent"],"watch_folders":[]}
+[400] PUT /settings/import-folders {"extra_folders":["/data/../etc"]} => {"error":"each extra import folder is a full path, such as /data/imports or D:\\Imports (not / or a whole drive, and not inside or around the config folder), with no . or .. parts (32 at most)"}
+[400] PUT /settings/import-folders {"extra_folders":["relative/path"]} => {"error":"each extra import folder is a full path, such as /data/imports or D:\\Imports (not / or a whole drive, and not inside or around the config folder), with no . or .. parts (32 at most)"}
+[400] PUT /settings/import-folders {"extra_folders":["//server/share"]} => {"error":"each extra import folder is a full path, such as /data/imports or D:\\Imports (not / or a whole drive, and not inside or around the config folder), with no . or .. parts (32 at most)"}
+[400] 33 folders => {"error":"each extra import folder is a full path, such as /data/imports or D:\\Imports (not / or a whole drive, and not inside or around the config folder), with no . or .. parts (32 at most)"}
+[200] PUT /settings/import-folders {"extra_folders":["/data/downloads"],"library_folders":["/x"],"watch_folders":["/y"],"downloader_folders":["/z"]} => {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":["/data/downloads"],"watch_folders":["/y"]}
+view (readonly keys changed?): {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":["/data/downloads"],"watch_folders":["/y"]}
+[200] PUT {} after set (kept?) => {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":["/y"]}
+view: {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":["/y"]}
+[200] null after set => {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":["/y"]}
+view: {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":["/y"]}
+[200] PUT /settings/import-folders {"extra_folders":[]} => {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":["/y"]}
+view: {"library_folders":["/data/tv"],"downloader_folders":["/data/tv"],"extra_folders":[],"watch_folders":["/y"]}
+## old-app-api
+[200] GET /settings/old-app-api => {"delete_files":false,"enabled":false,"pushed":{"formats":[],"profiles":[]},"sides":[{"side":"sonarr...<375 bytes>
+[200] PUT /settings/old-app-api {"enabled":true} => {"delete_files":false,"enabled":true,"pushed":{"formats":[],"profiles":[]},"sides":[{"side":"sonarr","path":"/sonarr","url":"http://127.0.0.1:6263/sonarr"},{"side":"radarr","path":"/radarr","url":"htt...<374 bytes>
+after enabled:true: {"enabled":true,"delete_files":false}
+[200] PUT /settings/old-app-api {"delete_files":true} => {"delete_files":true,"enabled":true,"pushed":{"formats":[],"profiles":[]},"sides":[{"side":"sonarr","path":"/sonarr","url":"http://127.0.0.1:6263/sonarr"},{"side":"radarr","path":"/radarr","url":"http...<373 bytes>
+after delete_files:true: {"enabled":true,"delete_files":true}
+[200] PUT /settings/old-app-api {} => {"delete_files":true,"enabled":true,"pushed":{"formats":[],"profiles":[]},"sides":[{"side":"sonarr","path":"/sonarr","url":"http://127.0.0.1:6263/sonarr"},{"side":"radarr","path":"/radarr","url":"http...<373 bytes>
+after {}: {"enabled":true,"delete_files":true}
+[200] PUT /settings/old-app-api {"enabled":false} => {"delete_files":true,"enabled":false,"pushed":{"formats":[],"profiles":[]},"sides":[{"side":"sonarr","path":"/sonarr","url":"http://127.0.0.1:6263/sonarr"},{"side":"radarr","path":"/radarr","url":"htt...<374 bytes>
+after enabled:false (delete_files kept?): {"enabled":false,"delete_files":true}
+[200] PUT /settings/old-app-api {"delete_files":false} => {"delete_files":false,"enabled":false,"pushed":{"formats":[],"profiles":[]},"sides":[{"side":"sonarr","path":"/sonarr","url":"http://127.0.0.1:6263/sonarr"},{"side":"radarr","path":"/radarr","url":"ht...<375 bytes>
+[200] PUT /settings/old-app-api {"enabled":null,"delete_files":null} => {"delete_files":false,"enabled":false,"pushed":{"formats":[],"profiles":[]},"sides":[{"side":"sonarr","path":"/sonarr","url":"http://127.0.0.1:6263/sonarr"},{"side":"radarr","path":"/radarr","url":"ht...<375 bytes>
+[200] PUT /settings/old-app-api {"sides":[],"versions":{},"pushed":{}} => {"delete_files":false,"enabled":false,"pushed":{"formats":[],"profiles":[]},"sides":[{"side":"sonarr","path":"/sonarr","url":"http://127.0.0.1:6263/sonarr"},{"side":"radarr","path":"/radarr","url":"ht...<375 bytes>
+   diff old-app-api readonly keys after PUT: NONE
+[404] GET /settings/old-app-api/keys/sonarr => "404 page not found\n"
+[201] POST /settings/old-app-api/keys/sonarr {} => {"key":"77cf1ab14d54f83abd3e82e15cd25d99","note":"This key is shown only now. Paste it into Seerr or Overseerr as the API key; an older key for this side no longer works.","path":"/sonarr","side":"sonarr"}
+## title-defaults
+[200] identical PUT => {"movie":{"library_folder_id":0,"pick_rules_id":0,"keep_up_to_date":true,"search_on_add":true},"show":{"library_folder_id":0,"pick_rules_id":0,"keep_up_to_date":true,"search_on_add":false}}
+   diff identical: NONE
+[200] PUT {} => {"movie":{"library_folder_id":0,"pick_rules_id":0,"keep_up_to_date":true,"search_on_add":true},"show":{"library_folder_id":0,"pick_rules_id":0,"keep_up_to_date":true,"search_on_add":false}}
+[200] set all non-default => {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}}
+setup: {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}}
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie partial {keep_up_to_date:true} PUT {"movie":{"keep_up_to_date":true}} -> 200
+   diff vs setup: {"movie.keep_up_to_date":[false,true]}
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie {} PUT {"movie":{}} -> 200
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie null PUT {"movie":null} -> 200
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie omitted (show only) PUT {"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} -> 200
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- show omitted (movie only) PUT {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false}} -> 200
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie.library_folder_id 0 PUT {"movie":{"library_folder_id":0}} -> 200
+   diff vs setup: {"movie.library_folder_id":[1,0]}
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie.library_folder_id show folder PUT {"movie":{"library_folder_id":2}} -> 400 {"error":"that Library folder is gone or is not for this kind"}
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie.library_folder_id nonexistent PUT {"movie":{"library_folder_id":999}} -> 400 {"error":"that Library folder is gone or is not for this kind"}
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie.pick_rules_id music rule PUT {"movie":{"pick_rules_id":3}} -> 400 {"error":"these Pick rules are for music; choose Pick rules for movies and shows"}
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie.pick_rules_id nonexistent PUT {"movie":{"pick_rules_id":999}} -> 400 {"error":"no Pick rules with that id"}
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie.pick_rules_id null PUT {"movie":{"pick_rules_id":null}} -> 200
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+-- movie.keep_up_to_date null PUT {"movie":{"keep_up_to_date":null}} -> 200
+   diff vs setup: NONE
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}} => {"movie":{...<191 bytes>
+[409] DELETE pick rule referenced by title-defaults => {"error":"These Pick rules are used by 2 Movies and TV defaults, so they cannot be removed, lose a kind in use, or switch between video and music.","in_use":{"versions":0,"library_folders":0,"outside_lists":0,"wishlist":0,"title_defaults":2}}
+[204] DELETE library folder referenced by title-defaults => null
+title-defaults after deletes: {"movie":{"library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":false},"show":{"library_folder_id":2,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true}}
+[200] PUT /settings/title-defaults {"movie":{"library_folder_id":0,"pick_rules_id":0,"keep_up_to_date":true,"search_on_add":true},"show":{"library_folder_id":0,"pick_rules_id":0,"keep_up_to_date":true,"search_on_add":false}} => {"movie":{...<189 bytes>
+restored: {"movie":{"library_folder_id":0,"pick_rules_id":0,"keep_up_to_date":true,"search_on_add":true},"show":{"library_folder_id":0,"pick_rules_id":0,"keep_up_to_date":true,"search_on_add":false}}
+## proxy
+[200] identical PUT => {"type":"","host":"","port":0,"username":"","password":"","bypass":"","bypass_local":true}
+[200] PUT {} (type required) => {"type":"","host":"","port":0,"username":"","password":"","bypass":"","bypass_local":true}
+[400] PUT /settings/proxy {"type":"ftp"} => {"error":"proxy type must be http, https or socks5"}
+[400] type http without host => {"error":"proxy host must be a name or an address"}
+[200] PUT /settings/proxy {"type":"http","host":"px.example","port":3128,"username":"u","password":"pw","bypass":"*.example.com, 10.0.0.0/8","bypass_local":false} => {"type":"http","host":"px.example","port":3128,"username":"u","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"*.example.com, 10.0.0.0/8","bypass_local":false}
+view: {"type":"http","host":"px.example","port":3128,"username":"u","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"*.example.com, 10.0.0.0/8","bypass_local":false}
+[200] omit username/password/bypass/bypass_local => {"type":"http","host":"px.example","port":3128,"username":"","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"","bypass_local":true}
+view: {"type":"http","host":"px.example","port":3128,"username":"","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"","bypass_local":true}
+[200] PUT /settings/proxy {"type":"http","host":"px.example","port":3128,"username":"u","password":"pw","bypass_local":false} => {"type":"http","host":"px.example","port":3128,"username":"u","password":"\u2022\u2022\u2022\u2022\u...<157 bytes>
+[200] masked password => {"type":"http","host":"px.example","port":3128,"username":"u","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"","bypass_local":false}
+view: {"type":"http","host":"px.example","port":3128,"username":"u","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"","bypass_local":false}
+[200] empty password => {"type":"http","host":"px.example","port":3128,"username":"u","password":"","bypass":"","bypass_local":false}
+view: {"type":"http","host":"px.example","port":3128,"username":"u","password":"","bypass":"","bypass_local":false}
+[200] PUT /settings/proxy {"type":"http","host":"px.example","port":3128,"username":"u","password":"pw","bypass_local":false} => {"type":"http","host":"px.example","port":3128,"username":"u","password":"\u2022\u2022\u2022\u2022\u...<157 bytes>
+[200] null password => {"type":"http","host":"px.example","port":3128,"username":"u","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"","bypass_local":false}
+view: {"type":"http","host":"px.example","port":3128,"username":"u","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"","bypass_local":false}
+[400] port 0 => {"error":"proxy port must be between 1 and 65535"}
+[400] port 70000 => {"error":"proxy port must be between 1 and 65535"}
+[200] normalise host => {"type":"socks5","host":"PX.Example","port":1080,"username":"","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"","bypass_local":true}
+view: {"type":"socks5","host":"PX.Example","port":1080,"username":"","password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","bypass":"","bypass_local":true}
+[200] type empty (clears?) => {"type":"","host":"","port":0,"username":"","password":"","bypass":"","bypass_local":true}
+view after type empty: {"type":"","host":"","port":0,"username":"","password":"","bypass":"","bypass_local":true}
+[200] PUT /settings/proxy {"type":""} => {"type":"","host":"","port":0,"username":"","password":"","bypass":"","bypass_local":true}
+## subtitles/translator
+[200] PUT {} => {"kind":"","url":"","model":"","has_key":false,"built_in_auto":false}
+[400] PUT /settings/subtitles/translator {"kind":"bogus"} => {"error":"kind must be openai, lingarr or empty for off"}
+[200] GET /settings/subtitles => {"language...<401 bytes>
+kinds? error text above
+kind libretranslate -> 400 {"error":"kind must be openai, lingarr or empty for off"}
+kind deepl -> 400 {"error":"kind must be openai, lingarr or empty for off"}
+kind openai -> 200 {"kind":"openai","url":"http://fakeindexer:9117","model":"m","has_key":true,"built_in_auto":false}
+view: {"kind":"openai","url":"http://fakeindexer:9117","model":"m","has_key":true,"built_in_auto":false}

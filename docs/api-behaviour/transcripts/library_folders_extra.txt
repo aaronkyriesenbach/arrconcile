@@ -1,0 +1,61 @@
+## music folder: flat / look_only / copies_expected types
+-- look_only omitted (was true)  PUT {} -> 200
+   view diff before->after: NONE
+-- look_only null  PUT {"look_only":null} -> 200
+   view diff before->after: NONE
+-- look_only = false  PUT {"look_only":false} -> 200
+   view diff before->after: {"look_only":[true,false]}
+-- flat omitted (was true)  PUT {} -> 200
+   view diff before->after: NONE
+-- flat null  PUT {"flat":null} -> 200
+   view diff before->after: NONE
+-- flat = false  PUT {"flat":false} -> 200
+   view diff before->after: NONE
+-- copies_expected omitted (was true)  PUT {} -> 200
+   view diff before->after: NONE
+-- copies_expected null  PUT {"copies_expected":null} -> 200
+   view diff before->after: NONE
+-- copies_expected = false  PUT {"copies_expected":false} -> 200
+   view diff before->after: {"copies_expected":[true,false]}
+-- only_tagged_sources omitted (was true)  PUT {} -> 200
+   view diff before->after: NONE
+-- only_tagged_sources null  PUT {"only_tagged_sources":null} -> 200
+   view diff before->after: NONE
+-- only_tagged_sources = false  PUT {"only_tagged_sources":false} -> 200
+   view diff before->after: NONE
+-- new_title_tags []  PUT {"new_title_tags":[]} -> 200
+   view diff before->after: {"new_title_tags":[["anime","kids"],[]]}
+-- new_title_tags null  PUT {"new_title_tags":null} -> 200
+   view diff before->after: NONE
+-- new_title_tags omitted  PUT {} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"invalid copy choice: choose up to 16 movie or show audio languages"}
+-- new_title_audio []  PUT {"new_title_audio":[]} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"invalid copy choice: choose up to 16 movie or show audio languages"}
+-- new_title_audio null  PUT {"new_title_audio":null} -> 200
+   view diff before->after: NONE
+   SETUP FAILED 400 {"error":"invalid copy choice: choose up to 16 movie or show audio languages"}
+-- new_title_audio omitted  PUT {} -> 200
+   view diff before->after: NONE
+-- new_title_tags normalise  PUT {"new_title_tags":["Zed Y","alpha","ALPHA"," beta "]} -> 200
+   view diff before->after: {"new_title_tags":[[],["alpha","beta","zed-y"]]}
+-- new_title_audio normalise  PUT {"new_title_audio":["FR","en","EN","xx"]} -> 400
+   error: {"error":"invalid copy choice: choose up to 16 movie or show audio languages"}
+-- flat on music with look_only  PUT {"flat":true} -> 200
+   view diff before->after: NONE
+## movie folder: flat / look_only
+-- flat on movie folder  PUT {"flat":true} -> 200
+   view diff before->after: {"flat":[false,true]}
+-- look_only on movie folder  PUT {"look_only":true} -> 200
+   view diff before->after: {"look_only":[false,true]}
+-- reset  PUT {"flat":false,"look_only":false} -> 200
+   view diff before->after: {"flat":[true,false],"look_only":[true,false]}
+## create with new fields
+[400] POST /library-folders {"path":"/data/music","kind":"music","flat":true,"look_only":true,"copies_expected":true,"new_title_tags":["A b"],"new_title_audio":["IT"],"only_tagged_sources":true} => {"error":"invalid copy choice: choose up to 16 movie or show audio languages"}
+## PUT full view back with arrays
+Traceback (most recent call last):
+  File "/home/aaron/repos/holyarrs-declarative/docs/api-behaviour/probe_library_folders_extra.py", line 36, in <module>
+    before = list_getter("/library-folders", "library_folders", o["id"])()
+                                                                ~^^^^^^
+KeyError: 'id'

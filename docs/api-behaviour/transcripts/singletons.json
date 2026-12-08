@@ -1,0 +1,2532 @@
+{
+ "naming": {
+  "name": "naming",
+  "path": "/settings/naming",
+  "view_keys": [
+   "example",
+   "example_episodes",
+   "example_folder",
+   "example_music",
+   "naming",
+   "words"
+  ],
+  "settings_keys": [
+   "file_pattern",
+   "folder_pattern",
+   "colon",
+   "illegal",
+   "rename_on_import",
+   "group_by_genre",
+   "group_by_letter",
+   "show_group_by_letter",
+   "show_rename_on_import",
+   "show_colon",
+   "show_illegal",
+   "music_rename_on_import",
+   "music_colon",
+   "music_illegal",
+   "show_folder_pattern",
+   "season_folders",
+   "season_folder_pattern",
+   "specials_folder",
+   "episode_pattern",
+   "daily_pattern",
+   "anime_pattern",
+   "multi_episode_style",
+   "air_date_style",
+   "absolute_digits",
+   "adopt_scan_limit",
+   "music_adopt_scan_limit",
+   "artist_folder_pattern",
+   "album_folder_pattern",
+   "track_pattern",
+   "multi_disc_track_pattern",
+   "disc_folders",
+   "disc_folder_pattern",
+   "music_read_tags",
+   "title_language"
+  ],
+  "input_props": [
+   "absolute_digits",
+   "adopt_scan_limit",
+   "air_date_style",
+   "album_folder_pattern",
+   "anime_pattern",
+   "artist_folder_pattern",
+   "colon",
+   "daily_pattern",
+   "disc_folder_pattern",
+   "disc_folders",
+   "episode_pattern",
+   "file_pattern",
+   "folder_pattern",
+   "group_by_genre",
+   "group_by_letter",
+   "illegal",
+   "multi_disc_track_pattern",
+   "multi_episode_style",
+   "music_adopt_scan_limit",
+   "music_read_tags",
+   "rename_on_import",
+   "season_folder_pattern",
+   "season_folders",
+   "show_folder_pattern",
+   "show_group_by_letter",
+   "specials_folder",
+   "track_pattern"
+  ],
+  "view_keys_not_in_input": [
+   "music_colon",
+   "music_illegal",
+   "music_rename_on_import",
+   "show_colon",
+   "show_illegal",
+   "show_rename_on_import",
+   "title_language"
+  ],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "file_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{title} ({year}) {quality}a\" stored \"{title} ({year}) {quality}a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "folder_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{title} ({year})a\" stored \"{title} ({year})a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "colon": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"dash\" stored \"dash\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "illegal": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"remove\" stored \"remove\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "rename_on_import": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "group_by_genre": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "group_by_letter": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "show_group_by_letter": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "show_rename_on_import": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "show_colon": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "rejected \"smart x\": {\"error\":\"show_colon must be smart, dash, space_dash, space_dash_space or remove\"}"
+   },
+   "show_illegal": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "rejected \"replace x\": {\"error\":\"show_illegal must be replace or remove\"}"
+   },
+   "music_rename_on_import": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "music_colon": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "rejected \"smart x\": {\"error\":\"music_colon must be smart, dash, space_dash, space_dash_space or remove\"}"
+   },
+   "music_illegal": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "rejected \"replace x\": {\"error\":\"music_illegal must be replace or remove\"}"
+   },
+   "show_folder_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{title} ({year})a\" stored \"{title} ({year})a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "season_folders": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "season_folder_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"Season {season}a\" stored \"Season {season}a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "specials_folder": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"Specialsa\" stored \"Specialsa\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "episode_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{title} - {episode} - {episode_title} {quality}a\" stored \"{title} - {episode} - {episode_title} {quality}a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "daily_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{title} - {air_date} - {episode_title} {quality}a\" stored \"{title} - {air_date} - {episode_title} {quality}a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "anime_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{title} - {episode} - {absolute} - {episode_title} {quality...<63 bytes> stored \"{title} - {episode} - {absolute} - {episode_title} {quality...<63 bytes>",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "multi_episode_style": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"short_range\" stored \"short_range\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "air_date_style": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"dot\" stored \"dot\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "absolute_digits": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 4 stored 4",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "adopt_scan_limit": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 5001 stored 5001",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "music_adopt_scan_limit": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 51 stored 51",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "artist_folder_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{artist}a\" stored \"{artist}a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "album_folder_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{album} ({year})a\" stored \"{album} ({year})a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "track_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{track} - {track_title}a\" stored \"{track} - {track_title}a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "multi_disc_track_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"{disc}-{track} - {track_title}a\" stored \"{disc}-{track} - {track_title}a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "disc_folders": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "disc_folder_pattern": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"Disc {disc}a\" stored \"Disc {disc}a\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "music_read_tags": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "title_language": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "rejected \" x\": {\"error\":\"unknown title language \\\" x\\\"\"}"
+   }
+  }
+ },
+ "search": {
+  "name": "search",
+  "path": "/settings/search",
+  "view_keys": [
+   "feed_check_minutes",
+   "missing_search_count",
+   "missing_search_better",
+   "try_next_downloader",
+   "missing_search_shows",
+   "season_pack_upgrade",
+   "season_pack_prefer",
+   "multi_season_packs",
+   "missing_search_music",
+   "music_discography_packs",
+   "album_track_tolerance",
+   "album_extra_files",
+   "artist_search_cap",
+   "refuse_early_releases",
+   "early_release_grace_hours",
+   "refuse_tiny_releases",
+   "import_min_video_mb",
+   "import_min_track_kb",
+   "import_size_floors",
+   "hold_unknown_releases",
+   "episode_default_minutes"
+  ],
+  "settings_keys": [
+   "feed_check_minutes",
+   "missing_search_count",
+   "missing_search_better",
+   "try_next_downloader",
+   "missing_search_shows",
+   "season_pack_upgrade",
+   "season_pack_prefer",
+   "multi_season_packs",
+   "missing_search_music",
+   "music_discography_packs",
+   "album_track_tolerance",
+   "album_extra_files",
+   "artist_search_cap",
+   "refuse_early_releases",
+   "early_release_grace_hours",
+   "refuse_tiny_releases",
+   "import_min_video_mb",
+   "import_min_track_kb",
+   "import_size_floors",
+   "hold_unknown_releases",
+   "episode_default_minutes"
+  ],
+  "input_props": [
+   "album_extra_files",
+   "album_track_tolerance",
+   "artist_search_cap",
+   "early_release_grace_hours",
+   "episode_default_minutes",
+   "feed_check_minutes",
+   "hold_unknown_releases",
+   "import_min_track_kb",
+   "import_min_video_mb",
+   "import_size_floors",
+   "missing_search_better",
+   "missing_search_count",
+   "missing_search_music",
+   "missing_search_shows",
+   "multi_season_packs",
+   "music_discography_packs",
+   "refuse_early_releases",
+   "refuse_tiny_releases",
+   "season_pack_prefer",
+   "season_pack_upgrade",
+   "try_next_downloader"
+  ],
+  "view_keys_not_in_input": [],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "feed_check_minutes": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 21 stored 21",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "missing_search_count": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 21 stored 21",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "missing_search_better": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "try_next_downloader": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "missing_search_shows": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "season_pack_upgrade": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"any\" stored \"any\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "season_pack_prefer": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"always\" stored \"always\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "multi_season_packs": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "missing_search_music": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "music_discography_packs": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "album_track_tolerance": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 1 stored 1",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "album_extra_files": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 1 stored 1",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "artist_search_cap": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 201 stored 201",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "refuse_early_releases": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "early_release_grace_hours": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 25 stored 25",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "refuse_tiny_releases": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "import_min_video_mb": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 1 stored 1",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "import_min_track_kb": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 1 stored 1",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "import_size_floors": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "hold_unknown_releases": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "episode_default_minutes": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 21 stored 21",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   }
+  }
+ },
+ "shows": {
+  "name": "shows",
+  "path": "/settings/shows",
+  "view_keys": [
+   "season_choice",
+   "new_seasons",
+   "episode_order",
+   "details_source",
+   "keep_specials",
+   "episode_wait_minutes"
+  ],
+  "settings_keys": [
+   "season_choice",
+   "new_seasons",
+   "episode_order",
+   "details_source",
+   "keep_specials",
+   "episode_wait_minutes"
+  ],
+  "input_props": [
+   "details_source",
+   "episode_order",
+   "episode_wait_minutes",
+   "keep_specials",
+   "new_seasons",
+   "season_choice"
+  ],
+  "view_keys_not_in_input": [],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "season_choice": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"future\" stored \"future\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "new_seasons": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"none\" stored \"none\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "episode_order": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"daily\" stored \"daily\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "details_source": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"tvmaze\" stored \"tvmaze\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "keep_specials": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "episode_wait_minutes": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 1 stored 1",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   }
+  }
+ },
+ "music": {
+  "name": "music",
+  "path": "/settings/music",
+  "view_keys": [
+   "album_choice",
+   "new_albums",
+   "album_types",
+   "secondary_types",
+   "release_statuses",
+   "pressing_rule",
+   "musicbrainz_url",
+   "cache_hours",
+   "musicbrainz_allow_local_network"
+  ],
+  "settings_keys": [
+   "album_choice",
+   "new_albums",
+   "album_types",
+   "secondary_types",
+   "release_statuses",
+   "pressing_rule",
+   "musicbrainz_url",
+   "cache_hours",
+   "musicbrainz_allow_local_network"
+  ],
+  "input_props": [
+   "album_choice",
+   "album_types",
+   "cache_hours",
+   "musicbrainz_allow_local_network",
+   "musicbrainz_url",
+   "new_albums",
+   "pressing_rule",
+   "release_statuses",
+   "secondary_types"
+  ],
+  "view_keys_not_in_input": [],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "album_choice": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"future\" stored \"future\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "new_albums": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"new\" stored \"new\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "album_types": {
+    "type": "list",
+    "in_input_schema": true,
+    "orig": [
+     "album",
+     "ep"
+    ],
+    "setup_http": 200,
+    "setup_stored": [
+     "ep",
+     "album"
+    ],
+    "variant []": {
+     "http": 400,
+     "error": "{\"error\":\"album_types must list at least one of album, ep, single, broadcast, other\"}"
+    },
+    "variant partial [first]": {
+     "http": 200,
+     "result": [
+      "album"
+     ],
+     "same_as_setup": false
+    },
+    "variant null": {
+     "http": 400,
+     "error": "{\"error\":\"album_types must list at least one of album, ep, single, broadcast, other\"}"
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   },
+   "secondary_types": {
+    "type": "list",
+    "in_input_schema": true,
+    "orig": [
+     "studio"
+    ],
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": [
+     "studio"
+    ],
+    "variant []": {
+     "http": 400,
+     "error": "{\"error\":\"secondary_types must list at least one of studio, compilation, soundtrack, spokenword, interview, audiobook, audio drama, live, remix, dj-mix, mixtape/street, demo, field recording\"}"
+    },
+    "variant partial [first]": {
+     "http": 200,
+     "result": [
+      "studio"
+     ],
+     "same_as_setup": true
+    },
+    "variant null": {
+     "http": 400,
+     "error": "{\"error\":\"secondary_types must list at least one of studio, compilation, soundtrack, spokenword, interview, audiobook, audio drama, live, remix, dj-mix, mixtape/street, demo, field recording\"}"
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   },
+   "release_statuses": {
+    "type": "list",
+    "in_input_schema": true,
+    "orig": [
+     "official"
+    ],
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": [
+     "official"
+    ],
+    "variant []": {
+     "http": 400,
+     "error": "{\"error\":\"release_statuses must list at least one of official, promotion, bootleg, pseudo-release\"}"
+    },
+    "variant partial [first]": {
+     "http": 200,
+     "result": [
+      "official"
+     ],
+     "same_as_setup": true
+    },
+    "variant null": {
+     "http": 400,
+     "error": "{\"error\":\"release_statuses must list at least one of official, promotion, bootleg, pseudo-release\"}"
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   },
+   "pressing_rule": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"most_tracks\" stored \"most_tracks\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "cache_hours": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 25 stored 25",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "musicbrainz_allow_local_network": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   }
+  }
+ },
+ "release-gate": {
+  "name": "release-gate",
+  "path": "/settings/release-gate",
+  "view_keys": [
+   "release_gate",
+   "gate_delay_days",
+   "bulk_search_respects_gate"
+  ],
+  "settings_keys": [
+   "release_gate",
+   "gate_delay_days",
+   "bulk_search_respects_gate"
+  ],
+  "input_props": [
+   "bulk_search_respects_gate",
+   "gate_delay_days",
+   "release_gate"
+  ],
+  "view_keys_not_in_input": [],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 400,
+  "empty_put": 400,
+  "needs_full_body": true,
+  "fields": {
+   "release_gate": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "rejected \"released x\": {\"error\":\"release_gate must be announced, in_cinemas or released\"}"
+   },
+   "gate_delay_days": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 1 stored 1",
+    "omitted": "reset to default 0 (one start value already equal to it)",
+    "null": "reset to default 0 (one start value already equal to it)",
+    "restore": "ok"
+   },
+   "bulk_search_respects_gate": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "reset to default false (one start value already equal to it)",
+    "null": "reset to default false (one start value already equal to it)",
+    "restore": "ok"
+   }
+  }
+ },
+ "files": {
+  "name": "files",
+  "path": "/settings/files",
+  "view_keys": [
+   "holding_days",
+   "min_free_mb",
+   "skip_free_space_check",
+   "unkeep_deleted_movies",
+   "unkeep_deleted_episodes",
+   "id_files"
+  ],
+  "settings_keys": [
+   "holding_days",
+   "min_free_mb",
+   "skip_free_space_check",
+   "unkeep_deleted_movies",
+   "unkeep_deleted_episodes",
+   "id_files"
+  ],
+  "input_props": [
+   "holding_days",
+   "id_files",
+   "min_free_mb",
+   "skip_free_space_check",
+   "unkeep_deleted_episodes",
+   "unkeep_deleted_movies"
+  ],
+  "view_keys_not_in_input": [],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "holding_days": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 8 stored 8",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "min_free_mb": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 101 stored 101",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "skip_free_space_check": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "unkeep_deleted_movies": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "unkeep_deleted_episodes": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "id_files": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"plex\" stored \"plex\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   }
+  }
+ },
+ "side-files": {
+  "name": "side-files",
+  "path": "/settings/side-files",
+  "view_keys": [
+   "on",
+   "types"
+  ],
+  "settings_keys": [
+   "on",
+   "types"
+  ],
+  "input_props": [
+   "on",
+   "types"
+  ],
+  "view_keys_not_in_input": [],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 400,
+  "empty_put": 400,
+  "needs_full_body": true,
+  "fields": {
+   "on": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted_result": "n/a (single field)",
+    "null_result": "changed to false",
+    "restore": "ok"
+   },
+   "types": {
+    "type": "list",
+    "in_input_schema": true,
+    "orig": [
+     "srt"
+    ],
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": [
+     "srt"
+    ],
+    "variant []": {
+     "http": 400,
+     "error": "{\"error\":\"list 1 to 10 file types, such as srt or ass, each 1 to 8 letters or digits\"}"
+    },
+    "variant partial [first]": {
+     "http": 200,
+     "result": [
+      "srt"
+     ],
+     "same_as_setup": true
+    },
+    "variant null": {
+     "http": 400,
+     "error": "{\"error\":\"list 1 to 10 file types, such as srt or ass, each 1 to 8 letters or digits\"}"
+    },
+    "omitted": {
+     "http": 400,
+     "error": "{\"error\":\"list 1 to 10 file types, such as srt or ass, each 1 to 8 letters or digits\"}"
+    },
+    "restore_equal": true
+   }
+  }
+ },
+ "subtitles": {
+  "name": "subtitles",
+  "path": "/settings/subtitles",
+  "view_keys": [
+   "languages",
+   "pass_mark_movie",
+   "pass_mark_episode",
+   "use_built_in",
+   "ignore_picture_tracks",
+   "hi_suffix",
+   "search_hours",
+   "better",
+   "better_hours",
+   "better_days",
+   "batch",
+   "adaptive",
+   "sync_from_fps",
+   "sync_to_fps",
+   "sync_step_ms",
+   "clean"
+  ],
+  "settings_keys": [
+   "languages",
+   "pass_mark_movie",
+   "pass_mark_episode",
+   "use_built_in",
+   "ignore_picture_tracks",
+   "hi_suffix",
+   "search_hours",
+   "better",
+   "better_hours",
+   "better_days",
+   "batch",
+   "adaptive",
+   "sync_from_fps",
+   "sync_to_fps",
+   "sync_step_ms",
+   "clean"
+  ],
+  "input_props": [
+   "adaptive",
+   "batch",
+   "better",
+   "better_days",
+   "better_hours",
+   "clean",
+   "hi_suffix",
+   "ignore_picture_tracks",
+   "languages",
+   "pass_mark_episode",
+   "pass_mark_movie",
+   "search_hours",
+   "sync_from_fps",
+   "sync_step_ms",
+   "sync_to_fps",
+   "use_built_in"
+  ],
+  "view_keys_not_in_input": [],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "languages": {
+    "type": "list",
+    "in_input_schema": true,
+    "orig": [],
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": [],
+    "variant []": {
+     "http": 200,
+     "result": [],
+     "same_as_setup": true
+    },
+    "variant null": {
+     "http": 200,
+     "result": [],
+     "same_as_setup": true
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   },
+   "pass_mark_movie": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 71 stored 71",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "pass_mark_episode": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 91 stored 91",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "use_built_in": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "ignore_picture_tracks": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "hi_suffix": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"cc\" stored \"cc\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "search_hours": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 7 stored 7",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "better": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "better_hours": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 13 stored 13",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "better_days": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 8 stored 8",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "batch": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 101 stored 101",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "adaptive": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "sync_from_fps": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 26 stored 26",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "sync_to_fps": {
+    "type": "float",
+    "in_input_schema": true,
+    "perturb": "sent 24.976 stored 24.976",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "sync_step_ms": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 501 stored 501",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "clean": {
+    "type": "dict",
+    "in_input_schema": true,
+    "orig": {
+     "*": {
+      "ads": true,
+      "hi": false,
+      "tags": false,
+      "emoji": false,
+      "ocr": false,
+      "caps": false,
+      "spacing": false,
+      "overlap": false
+     }
+    },
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": {
+     "*": {
+      "ads": true,
+      "hi": false,
+      "tags": false,
+      "emoji": false,
+      "ocr": false,
+      "caps": false,
+      "spacing": false,
+      "overlap": false
+     }
+    },
+    "variant partial {*}": {
+     "http": 200,
+     "result": {
+      "*": {
+       "ads": true,
+       "hi": false,
+       "tags": false,
+       "emoji": false,
+       "ocr": false,
+       "caps": false,
+       "spacing": false,
+       "overlap": false
+      }
+     },
+     "same_as_setup": true,
+     "diff_vs_setup": {}
+    },
+    "variant {}": {
+     "http": 200,
+     "result": {},
+     "same_as_setup": false,
+     "diff_vs_setup": {
+      "*.ads": [
+       true,
+       "<absent>"
+      ],
+      "*.caps": [
+       false,
+       "<absent>"
+      ],
+      "*.emoji": [
+       false,
+       "<absent>"
+      ],
+      "*.hi": [
+       false,
+       "<absent>"
+      ],
+      "*.ocr": [
+       false,
+       "<absent>"
+      ],
+      "*.overlap": [
+       false,
+       "<absent>"
+      ],
+      "*.spacing": [
+       false,
+       "<absent>"
+      ],
+      "*.tags": [
+       false,
+       "<absent>"
+      ]
+     }
+    },
+    "variant null": {
+     "http": 200,
+     "result": {
+      "*": {
+       "ads": true,
+       "hi": false,
+       "tags": false,
+       "emoji": false,
+       "ocr": false,
+       "caps": false,
+       "spacing": false,
+       "overlap": false
+      }
+     },
+     "same_as_setup": true,
+     "diff_vs_setup": {}
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   }
+  }
+ },
+ "health": {
+  "name": "health",
+  "path": "/settings/health",
+  "view_keys": [
+   "every_minutes",
+   "flap_guard",
+   "low_space_mb",
+   "update_check_url",
+   "update_check_local",
+   "update_prerelease",
+   "update_check_every_days",
+   "update_check_default"
+  ],
+  "settings_keys": [
+   "every_minutes",
+   "flap_guard",
+   "low_space_mb",
+   "update_check_url",
+   "update_check_local",
+   "update_prerelease",
+   "update_check_every_days",
+   "update_check_default"
+  ],
+  "input_props": [
+   "every_minutes",
+   "flap_guard",
+   "low_space_mb",
+   "update_check_url"
+  ],
+  "view_keys_not_in_input": [
+   "update_check_default",
+   "update_check_every_days",
+   "update_check_local",
+   "update_prerelease"
+  ],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 400,
+  "empty_put": 400,
+  "needs_full_body": true,
+  "fields": {
+   "every_minutes": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 6 stored 6",
+    "omitted": "from 6: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>; from 5: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>",
+    "null": "from 6: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>; from 5: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>",
+    "restore": "ok"
+   },
+   "flap_guard": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 3 stored 3",
+    "omitted": "from 3: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>; from 2: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>",
+    "null": "from 3: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>; from 2: error {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>",
+    "restore": "ok"
+   },
+   "low_space_mb": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 1025 stored 1025",
+    "omitted": "reset to 0",
+    "null": "reset to 0",
+    "restore": "ok"
+   },
+   "update_check_local": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "update_prerelease": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "update_check_every_days": {
+    "type": "int",
+    "in_input_schema": false,
+    "perturb": "rejected 10: {\"error\":\"every_minutes is 1 to 1440, flap_guard 1 to 20, low_space_mb 0 to 16777216, and update_check_url an http or https link without a name, password, query...<254 bytes>"
+   }
+  }
+ },
+ "alerts-settings": {
+  "name": "alerts-settings",
+  "path": "/settings/alerts",
+  "view_keys": [
+   "pack_alerts",
+   "each_limit"
+  ],
+  "settings_keys": [
+   "pack_alerts",
+   "each_limit"
+  ],
+  "input_props": [
+   "each_limit",
+   "pack_alerts"
+  ],
+  "view_keys_not_in_input": [],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "pack_alerts": {
+    "type": "str",
+    "in_input_schema": true,
+    "perturb": "sent \"each\" stored \"each\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "each_limit": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 26 stored 26",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   }
+  }
+ },
+ "downloaders-settings": {
+  "name": "downloaders-settings",
+  "path": "/settings/downloaders",
+  "view_keys": [
+   "stalled_after_hours",
+   "stalled_act_hours",
+   "remove_failed",
+   "fail_dangerous",
+   "replace_vanished",
+   "grab_spacing_seconds",
+   "try_next_downloader",
+   "remove_delete_files",
+   "remove_turn_down",
+   "remove_search_again",
+   "downloads_sync",
+   "downloads_sab_outside",
+   "downloads_auto_add",
+   "dead_metadata_minutes",
+   "crawl_kbps",
+   "crawl_hours"
+  ],
+  "settings_keys": [
+   "stalled_after_hours",
+   "stalled_act_hours",
+   "remove_failed",
+   "fail_dangerous",
+   "replace_vanished",
+   "grab_spacing_seconds",
+   "try_next_downloader",
+   "remove_delete_files",
+   "remove_turn_down",
+   "remove_search_again",
+   "downloads_sync",
+   "downloads_sab_outside",
+   "downloads_auto_add",
+   "dead_metadata_minutes",
+   "crawl_kbps",
+   "crawl_hours"
+  ],
+  "input_props": [
+   "fail_dangerous",
+   "grab_spacing_seconds",
+   "remove_delete_files",
+   "remove_failed",
+   "remove_search_again",
+   "remove_turn_down",
+   "replace_vanished",
+   "stalled_act_hours",
+   "stalled_after_hours",
+   "try_next_downloader"
+  ],
+  "view_keys_not_in_input": [
+   "crawl_hours",
+   "crawl_kbps",
+   "dead_metadata_minutes",
+   "downloads_auto_add",
+   "downloads_sab_outside",
+   "downloads_sync"
+  ],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 400,
+  "empty_put": 400,
+  "needs_full_body": true,
+  "fields": {
+   "stalled_after_hours": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 7 stored 7",
+    "omitted": "from 7: error {\"error\":\"stalled_after_hours is 0.1 to 168\"}; from 6: error {\"error\":\"stalled_after_hours is 0.1 to 168\"}",
+    "null": "from 7: error {\"error\":\"stalled_after_hours is 0.1 to 168\"}; from 6: error {\"error\":\"stalled_after_hours is 0.1 to 168\"}",
+    "restore": "ok"
+   },
+   "stalled_act_hours": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 25 stored 25",
+    "omitted": "from 25: error {\"error\":\"stalled_act_hours is at least stalled_after_hours and at most 720\"}; from 24: error {\"error\":\"stalled_act_hours is at least stalled_after_hours and at most 720\"}",
+    "null": "from 25: error {\"error\":\"stalled_act_hours is at least stalled_after_hours and at most 720\"}; from 24: error {\"error\":\"stalled_act_hours is at least stalled_after_hours and at most 720\"}",
+    "restore": "ok"
+   },
+   "remove_failed": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "reset to default false (one start value already equal to it)",
+    "null": "reset to default false (one start value already equal to it)",
+    "restore": "ok"
+   },
+   "fail_dangerous": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "reset to default false (one start value already equal to it)",
+    "null": "reset to default false (one start value already equal to it)",
+    "restore": "ok"
+   },
+   "replace_vanished": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "reset to default false (one start value already equal to it)",
+    "null": "reset to default false (one start value already equal to it)",
+    "restore": "ok"
+   },
+   "grab_spacing_seconds": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 3 stored 3",
+    "omitted": "reset to 0",
+    "null": "reset to 0",
+    "restore": "ok"
+   },
+   "try_next_downloader": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "reset to default false (one start value already equal to it)",
+    "null": "reset to default false (one start value already equal to it)",
+    "restore": "ok"
+   },
+   "remove_delete_files": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "reset to default false (one start value already equal to it)",
+    "null": "reset to default false (one start value already equal to it)",
+    "restore": "ok"
+   },
+   "remove_turn_down": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "reset to default false (one start value already equal to it)",
+    "null": "reset to default false (one start value already equal to it)",
+    "restore": "ok"
+   },
+   "remove_search_again": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "reset to default false (one start value already equal to it)",
+    "null": "reset to default false (one start value already equal to it)",
+    "restore": "ok"
+   },
+   "downloads_sync": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "accepted but unchanged (\"on x\")"
+   },
+   "downloads_sab_outside": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "downloads_auto_add": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "dead_metadata_minutes": {
+    "type": "int",
+    "in_input_schema": false,
+    "perturb": "sent 10 stored 10",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "crawl_kbps": {
+    "type": "int",
+    "in_input_schema": false,
+    "perturb": "sent 1 stored 1",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "crawl_hours": {
+    "type": "int",
+    "in_input_schema": false,
+    "perturb": "sent 1 stored 1",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   }
+  }
+ },
+ "ui": {
+  "name": "ui",
+  "path": "/settings/ui",
+  "view_keys": [
+   "autoplay_trailers",
+   "signin_library_art",
+   "artwork_cache_gb",
+   "history_routine_days",
+   "history_other_days",
+   "count_install",
+   "log_level"
+  ],
+  "settings_keys": [
+   "autoplay_trailers",
+   "signin_library_art",
+   "artwork_cache_gb",
+   "history_routine_days",
+   "history_other_days",
+   "count_install",
+   "log_level"
+  ],
+  "input_props": [
+   "autoplay_trailers"
+  ],
+  "view_keys_not_in_input": [
+   "artwork_cache_gb",
+   "count_install",
+   "history_other_days",
+   "history_routine_days",
+   "log_level",
+   "signin_library_art"
+  ],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "autoplay_trailers": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "signin_library_art": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "artwork_cache_gb": {
+    "type": "int",
+    "in_input_schema": false,
+    "perturb": "sent 10 stored 10",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "history_routine_days": {
+    "type": "int",
+    "in_input_schema": false,
+    "perturb": "sent 31 stored 31",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "history_other_days": {
+    "type": "int",
+    "in_input_schema": false,
+    "perturb": "sent 1 stored 1",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "count_install": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "log_level": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "rejected \"info x\": {\"error\":\"log_level is error, warn, info or verbose\"}"
+   }
+  }
+ },
+ "default-tracks": {
+  "name": "default-tracks",
+  "path": "/settings/default-tracks",
+  "view_keys": [
+   "enabled",
+   "audio",
+   "subtitles"
+  ],
+  "settings_keys": [
+   "enabled",
+   "audio",
+   "subtitles"
+  ],
+  "input_props": [],
+  "view_keys_not_in_input": [
+   "audio",
+   "enabled",
+   "subtitles"
+  ],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "enabled": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "rejected true: {\"error\":\"pick at least one language\"}"
+   },
+   "audio": {
+    "type": "list",
+    "in_input_schema": false,
+    "orig": [],
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": [],
+    "variant []": {
+     "http": 200,
+     "result": [],
+     "same_as_setup": true
+    },
+    "variant null": {
+     "http": 200,
+     "result": [],
+     "same_as_setup": true
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   },
+   "subtitles": {
+    "type": "list",
+    "in_input_schema": false,
+    "orig": [],
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": [],
+    "variant []": {
+     "http": 200,
+     "result": [],
+     "same_as_setup": true
+    },
+    "variant null": {
+     "http": 200,
+     "result": [],
+     "same_as_setup": true
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   }
+  }
+ },
+ "watch-history": {
+  "name": "watch-history",
+  "path": "/settings/watch-history",
+  "view_keys": [
+   "enabled"
+  ],
+  "settings_keys": [
+   "enabled"
+  ],
+  "input_props": [],
+  "view_keys_not_in_input": [
+   "enabled"
+  ],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 400,
+  "empty_put": 400,
+  "needs_full_body": true,
+  "fields": {
+   "enabled": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted_result": "n/a (single field)",
+    "null_result": "kept",
+    "restore": "ok"
+   }
+  }
+ },
+ "plex-labels": {
+  "name": "plex-labels",
+  "path": "/settings/plex-labels",
+  "view_keys": [
+   "enabled",
+   "label",
+   "askers"
+  ],
+  "settings_keys": [
+   "enabled",
+   "label",
+   "askers"
+  ],
+  "input_props": [],
+  "view_keys_not_in_input": [
+   "askers",
+   "enabled",
+   "label"
+  ],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "enabled": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "label": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "sent \"holyarrsa\" stored \"holyarrsa\"",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "askers": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   }
+  }
+ },
+ "asks": {
+  "name": "asks",
+  "path": "/settings/asks",
+  "view_keys": [
+   "movies_per_week",
+   "shows_per_week",
+   "music_per_week",
+   "library_folder_id",
+   "pick_rules_id",
+   "search_on_approve",
+   "show_library_folder_id",
+   "show_pick_rules_id",
+   "music_library_folder_id",
+   "music_pick_rules_id",
+   "four_k_library_folder_id",
+   "four_k_pick_rules_id",
+   "show_four_k_library_folder_id",
+   "show_four_k_pick_rules_id",
+   "anime_library_folder_id",
+   "show_anime_library_folder_id",
+   "plex_watchlists",
+   "plex_watchlists_everyone",
+   "plex_watchlist_add",
+   "plex_friends",
+   "owner_auto_approve",
+   "qualities",
+   "pick_many",
+   "streaming_region",
+   "streaming_services",
+   "skip_on_services"
+  ],
+  "settings_keys": [
+   "movies_per_week",
+   "shows_per_week",
+   "music_per_week",
+   "library_folder_id",
+   "pick_rules_id",
+   "search_on_approve",
+   "show_library_folder_id",
+   "show_pick_rules_id",
+   "music_library_folder_id",
+   "music_pick_rules_id",
+   "four_k_library_folder_id",
+   "four_k_pick_rules_id",
+   "show_four_k_library_folder_id",
+   "show_four_k_pick_rules_id",
+   "anime_library_folder_id",
+   "show_anime_library_folder_id",
+   "plex_watchlists",
+   "plex_watchlists_everyone",
+   "plex_watchlist_add",
+   "plex_friends",
+   "owner_auto_approve",
+   "qualities",
+   "pick_many",
+   "streaming_region",
+   "streaming_services",
+   "skip_on_services"
+  ],
+  "input_props": [
+   "library_folder_id",
+   "movies_per_week",
+   "music_library_folder_id",
+   "music_per_week",
+   "music_pick_rules_id",
+   "pick_rules_id",
+   "plex_friends",
+   "plex_watchlists",
+   "search_on_approve",
+   "show_library_folder_id",
+   "show_pick_rules_id",
+   "shows_per_week"
+  ],
+  "view_keys_not_in_input": [
+   "anime_library_folder_id",
+   "four_k_library_folder_id",
+   "four_k_pick_rules_id",
+   "owner_auto_approve",
+   "pick_many",
+   "plex_watchlist_add",
+   "plex_watchlists_everyone",
+   "qualities",
+   "show_anime_library_folder_id",
+   "show_four_k_library_folder_id",
+   "show_four_k_pick_rules_id",
+   "skip_on_services",
+   "streaming_region",
+   "streaming_services"
+  ],
+  "input_keys_not_in_view": [],
+  "identical_put": {
+   "status": 200,
+   "diff": {},
+   "response_equals_get": true,
+   "error": null
+  },
+  "unknown_field": 200,
+  "empty_put": 200,
+  "needs_full_body": false,
+  "fields": {
+   "movies_per_week": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 11 stored 11",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "shows_per_week": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 11 stored 11",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "music_per_week": {
+    "type": "int",
+    "in_input_schema": true,
+    "perturb": "sent 11 stored 11",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "search_on_approve": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "plex_watchlists": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "plex_watchlists_everyone": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "plex_watchlist_add": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "plex_friends": {
+    "type": "bool",
+    "in_input_schema": true,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "owner_auto_approve": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent false stored false",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "qualities": {
+    "type": "dict",
+    "in_input_schema": false,
+    "orig": {
+     "movie": [
+      {
+       "id": "standard",
+       "name": "",
+       "label": "",
+       "hidden": false,
+       "pick_rules_id": 0,
+       "library_folder_id": 0,
+       "extra": false,
+       "ready": true,
+       "folder_id": 0,
+       "own_copy": false
+      },
+      {
+       "id": "4k",
+       "name": "",
+       "label": "",
+       "hidden": false,
+       "pick_rules_id": 2,
+       "library_folder_id": 0,
+       "extra": true,
+       "ready": true,
+       "folder_id": 0,
+       "own_copy": false
+      }
+     ],
+     "show": [
+      {
+       "id": "standard",
+       "name": "",
+       "label": "",
+       "hidden": false,
+       "pick_rules_id": 0,
+       "library_folder_id": 0,
+       "extra": false,
+       "ready": true,
+       "folder_id": 0,
+       "own_copy": false
+      },
+      {
+       "id": "4k",
+       "name": "",
+       "label": "",
+       "hidden": false,
+       "pick_rules_id": 2,
+       "library_folder_id": 0,
+       "extra": true,
+       "ready": true,
+       "folder_id": 0,
+       "own_copy": false
+      }
+     ]
+    },
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": {
+     "movie": [
+      {
+       "id": "standard",
+       "name": "",
+       "label": "",
+       "hidden": false,
+       "pick_rules_id": 0,
+       "library_folder_id": 0,
+       "extra": false,
+       "ready": true,
+       "folder_id": 0,
+       "own_copy": false
+      },
+      {
+       "id": "4k",
+       "name": "",
+       "label": "",
+       "hidden": false,
+       "pick_rules_id": 2,
+       "library_folder_id": 0,
+       "extra": true,
+       "ready": true,
+       "folder_id": 0,
+       "own_copy": false
+      }
+     ],
+     "show": [
+      {
+       "id": "standard",
+       "name": "",
+       "label": "",
+       "hidden": false,
+       "pick_rules_id": 0,
+       "library_folder_id": 0,
+       "extra": false,
+       "ready": true,
+       "folder_id": 0,
+       "own_copy": false
+      },
+      {
+       "id": "4k",
+       "name": "",
+       "label": "",
+       "hidden": false,
+       "pick_rules_id": 2,
+       "library_folder_id": 0,
+       "extra": true,
+       "ready": true,
+       "folder_id": 0,
+       "own_copy": false
+      }
+     ]
+    },
+    "variant partial {movie}": {
+     "http": 200,
+     "result": {
+      "movie": [
+       {
+        "id": "standard",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 0,
+        "library_folder_id": 0,
+        "extra": false,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       },
+       {
+        "id": "4k",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 2,
+        "library_folder_id": 0,
+        "extra": true,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       }
+      ],
+      "show": [
+       {
+        "id": "standard",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 0,
+        "library_folder_id": 0,
+        "extra": false,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       },
+       {
+        "id": "4k",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 2,
+        "library_folder_id": 0,
+        "extra": true,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       }
+      ]
+     },
+     "same_as_setup": true,
+     "diff_vs_setup": {}
+    },
+    "variant {}": {
+     "http": 200,
+     "result": {
+      "movie": [
+       {
+        "id": "standard",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 0,
+        "library_folder_id": 0,
+        "extra": false,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       },
+       {
+        "id": "4k",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 2,
+        "library_folder_id": 0,
+        "extra": true,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       }
+      ],
+      "show": [
+       {
+        "id": "standard",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 0,
+        "library_folder_id": 0,
+        "extra": false,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       },
+       {
+        "id": "4k",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 2,
+        "library_folder_id": 0,
+        "extra": true,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       }
+      ]
+     },
+     "same_as_setup": true,
+     "diff_vs_setup": {}
+    },
+    "variant null": {
+     "http": 200,
+     "result": {
+      "movie": [
+       {
+        "id": "standard",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 0,
+        "library_folder_id": 0,
+        "extra": false,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       },
+       {
+        "id": "4k",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 2,
+        "library_folder_id": 0,
+        "extra": true,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       }
+      ],
+      "show": [
+       {
+        "id": "standard",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 0,
+        "library_folder_id": 0,
+        "extra": false,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       },
+       {
+        "id": "4k",
+        "name": "",
+        "label": "",
+        "hidden": false,
+        "pick_rules_id": 2,
+        "library_folder_id": 0,
+        "extra": true,
+        "ready": true,
+        "folder_id": 0,
+        "own_copy": false
+       }
+      ]
+     },
+     "same_as_setup": true,
+     "diff_vs_setup": {}
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   },
+   "pick_many": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   },
+   "streaming_region": {
+    "type": "str",
+    "in_input_schema": false,
+    "perturb": "rejected \" x\": {\"error\":\"pick the country your streaming services are in\"}"
+   },
+   "streaming_services": {
+    "type": "list",
+    "in_input_schema": false,
+    "orig": [],
+    "note": "no perturbable leaf; variants run against the original value",
+    "setup_http": 200,
+    "setup_stored": [],
+    "variant []": {
+     "http": 200,
+     "result": [],
+     "same_as_setup": true
+    },
+    "variant null": {
+     "http": 200,
+     "result": [],
+     "same_as_setup": true
+    },
+    "omitted": {
+     "http": 200,
+     "kept_setup": true
+    },
+    "restore_equal": true
+   },
+   "skip_on_services": {
+    "type": "bool",
+    "in_input_schema": false,
+    "perturb": "sent true stored true",
+    "omitted": "kept",
+    "null": "kept",
+    "restore": "ok"
+   }
+  }
+ }
+}

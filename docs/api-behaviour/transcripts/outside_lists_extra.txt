@@ -1,0 +1,77 @@
+movie folder 1 show folder 2 pick rule 8
+## create with valid release_gate and all fields
+[201] POST /outside-lists {"name":"L3","kind":"trakt_list","ref":"user/slug","enabled":false,"library_folder_id":1,"pick_rules_id":8,"release_gate":"released","search_on_add":true,"keep_up_to_date":false,"sync_every_hours":24} => {"id":1,"name":"L3","kind":"trakt_list","title_kind":"movie","ref":"user/slug","library_folder_id":1,"pick_rules_id":8,"keep_up_to_date":false,"search_on_add":true,"release_gate":"released","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":24,"last_result":"","last_error":""}
+[400] library_folder_id pointing at a show folder => {"error":"that Library folder is not for movies"}
+[201] release_gate announced => {"id":2,"name":"g-announced","kind":"tmdb_list","title_kind":"movie","ref":"77","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"announced","seas...<296 bytes>
+[201] release_gate in_cinemas => {"id":3,"name":"g-in_cinemas","kind":"tmdb_list","title_kind":"movie","ref":"77","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"in_cinemas","se...<298 bytes>
+[201] release_gate released => {"id":4,"name":"g-released","kind":"tmdb_list","title_kind":"movie","ref":"77","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"released","season...<294 bytes>
+[400] release_gate Released => {"error":"release_gate must be announced, in_cinemas or released"}
+[201] sync 6 => {"id":5,"name":"n-6","kind":"tmdb_list","title_kind":"movie","ref":"78","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seas...<278 bytes>
+[201] sync 168 => {"id":6,"name":"n-168","kind":"tmdb_list","title_kind":"movie","ref":"79","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_se...<282 bytes>
+[400] sync 5 => {"error":"sync_every_hours must be between 6 and 168"}
+[201] sync 0 => {"id":7,"name":"n-0","kind":"tmdb_list","title_kind":"movie","ref":"81","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}
+[201] TMDB link as ref => {"id":8,"name":"trim","kind":"tmdb_list","title_kind":"movie","ref":"8133","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}
+## every field omitted after being non-default
+-- PUT base only after FULL  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug"} -> 200
+   view diff before->after: {"enabled":[false,true],"keep_up_to_date":[false,true],"pick_rules_id":[8,null],"release_gate":["released",""],"search_on_add":[true,false],"sync_every_hours":[24,12]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+after: {"id":1,"name":"L3","kind":"trakt_list","title_kind":"movie","ref":"user/slug","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":true,"sync_every_hours":12,"last_result":"","last_error":""}
+-- enabled omitted  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","library_folder_id":1,"pick_rules_id":8,"release_gate":"released","search_on_add":true,"keep_up_to_date":false,"sync_every_hours":24} -> 200
+   view diff before->after: {"enabled":[false,true]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+-- enabled null  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","enabled":null} -> 200
+   view diff before->after: {"enabled":[false,true]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+-- library_folder_id omitted  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","enabled":false,"pick_rules_id":8,"release_gate":"released","search_on_add":true,"keep_up_to_date":false,"sync_every_hours":24} -> 200
+   view diff before->after: NONE
+-- library_folder_id null  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","library_folder_id":null} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[130,"<absent>"]}
+-- pick_rules_id omitted  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","enabled":false,"library_folder_id":1,"release_gate":"released","search_on_add":true,"keep_up_to_date":false,"sync_every_hours":24} -> 200
+   view diff before->after: {"pick_rules_id":[8,null]}
+-- pick_rules_id null  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","pick_rules_id":null} -> 200
+   view diff before->after: {"pick_rules_id":[8,null]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+-- release_gate omitted  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","enabled":false,"library_folder_id":1,"pick_rules_id":8,"search_on_add":true,"keep_up_to_date":false,"sync_every_hours":24} -> 200
+   view diff before->after: {"release_gate":["released",""]}
+-- release_gate null  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","release_gate":null} -> 200
+   view diff before->after: {"release_gate":["released",""]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+-- search_on_add omitted  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","enabled":false,"library_folder_id":1,"pick_rules_id":8,"release_gate":"released","keep_up_to_date":false,"sync_every_hours":24} -> 200
+   view diff before->after: {"search_on_add":[true,false]}
+-- search_on_add null  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","search_on_add":null} -> 200
+   view diff before->after: {"search_on_add":[true,false]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+-- keep_up_to_date omitted  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","enabled":false,"library_folder_id":1,"pick_rules_id":8,"release_gate":"released","search_on_add":true,"sync_every_hours":24} -> 200
+   view diff before->after: {"keep_up_to_date":[false,true]}
+-- keep_up_to_date null  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","keep_up_to_date":null} -> 200
+   view diff before->after: {"keep_up_to_date":[false,true]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+-- sync_every_hours omitted  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","enabled":false,"library_folder_id":1,"pick_rules_id":8,"release_gate":"released","search_on_add":true,"keep_up_to_date":false} -> 200
+   view diff before->after: {"sync_every_hours":[24,12]}
+-- sync_every_hours null  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","sync_every_hours":null} -> 200
+   view diff before->after: {"sync_every_hours":[24,12]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+## library_folder_id behaviour
+-- library_folder_id = show folder  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","library_folder_id":2} -> 400
+   error: {"error":"that Library folder is not for movies"}
+-- library_folder_id = music folder  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","library_folder_id":3} -> 400
+   error: {"error":"that Library folder is not for movies"}
+-- library_folder_id omitted  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[130,"<absent>"]}
+-- library_folder_id 0  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","library_folder_id":0} -> 200
+   view diff before->after: NONE
+   response!=GET: {"job_id":[130,"<absent>"]}
+view: {"id":1,"name":"L3","kind":"trakt_list","title_kind":"movie","ref":"user/slug","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":true,"sync_every_hours":12,"last_result":"","last_error":""}
+## delete targets while referenced
+-- reference pick rule  PUT {"name":"L3","kind":"trakt_list","ref":"user/slug","pick_rules_id":8,"library_folder_id":1} -> 200
+   view diff before->after: {"pick_rules_id":[null,8]}
+   response!=GET: {"job_id":[130,"<absent>"]}
+[409] DELETE /pick-rules/8 => {"error":"These Pick rules are used by 1 Outside list, so they cannot be removed, lose a kind in use, or switch between video and music.","in_use":{"versions":0,"library_folders":0,"outside_lists":1,"wishlist":0,"title_defaults":0}}
+[409] DELETE /library-folders/1 => {"error":"an outside list adds to this Library folder; point it at another folder first"}
+## PUT enabled true triggers a sync job
+[200] PUT enabled true => {"id":1,"name":"L3","kind":"trakt_list","title_kind":"movie","ref":"user/slug","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":true,"sync_every_hours":12,"last_result":"","last_error":"","job_id":130}
+[200] PUT identical enabled true again => {"id":1,"name":"L3","kind":"trakt_list","title_kind":"movie","ref":"user/slug","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":true,"sync_every_hours":12,"last_result":"","last_error":"","job_id":130}
+[200] PUT enabled false => {"id":1,"name":"L3","kind":"trakt_list","title_kind":"movie","ref":"user/slug","library_folder_id":1,"pick_rules_id":null,"keep_up_to_date":true,"search_on_add":false,"release_gate":"","seasons":"","new_seasons":"","enabled":false,"sync_every_hours":12,"last_result":"","last_error":""}
+jobs: {"jobs":[{"ID":130,"CreatedAt":"2026-12-08T01:12:27.782822714Z","CreatedBy":{"kind":"user","id":1},"UpdatedAt":"2026-12-08T01:12:27.782822714Z","UpdatedBy":{"kind":"user","id":1},"Kind":"sync_outside_lists","Subject":null,"Params":{"list_id":1},"Priority":"normal","State":"queued","Progress":0,"ProgressNote":null,"Attempt":0,"MaxAttempts":5,"RunAfter":"2026-12-08T01:12:27.782788264Z","StartedAt":n...<32133 bytes>

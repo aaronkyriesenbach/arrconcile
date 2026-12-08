@@ -1,0 +1,228 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: media
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: holyarrs-secrets
+  namespace: media
+type: Opaque
+stringData:
+  owner_password: change-me-owner-password
+  api_key: hak_REPLACE_WITH_hak_AND_43_RANDOM_BASE64URL_CHARACTERS
+  usenet_provider_api_key: REPLACE
+  qbittorrent_password: REPLACE
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: holyarrs-declarative
+  namespace: media
+data:
+  config.yaml: |
+    watch:
+      interval: 5m
+
+    libraryFolders:
+      - path: /data/media/movies
+        kind: movie
+        label: Movies
+        default_pick_rules_id: ${ref:pickRules/Standard}
+      - path: /data/media/tv
+        kind: show
+        label: TV Shows
+        default_pick_rules_id: ${ref:pickRules/Standard}
+
+    downloaders:
+      - name: usenet
+        kind: sabnzbd
+        url: http://sabnzbd.media.svc:8080
+        secret: ${file:/run/secrets/holyarrs/usenet_provider_api_key}
+        allow_local_network: true
+      - name: qbittorrent
+        kind: qbittorrent
+        url: http://qbittorrent.media.svc:8080
+        username: admin
+        secret: ${file:/run/secrets/holyarrs/qbittorrent_password}
+        allow_local_network: true
+
+    sources:
+      - name: nzb-provider
+        format: newznab
+        protocol: usenet
+        url: https://indexer.example.com/api
+        api_key: ${env:INDEXER_API_KEY}
+
+    naming:
+      episode_pattern: "{title} - S{season}E{episode} - {episode_title}"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: holyarrs-config
+  namespace: media
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: media
+  namespace: media
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 500Gi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: holyarrs
+  namespace: media
+spec:
+  serviceName: holyarrs
+  replicas: 1
+  selector:
+    matchLabels:
+      app: holyarrs
+  template:
+    metadata:
+      labels:
+        app: holyarrs
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: make-library-folders
+          image: busybox:1.37
+          command: [sh, -c, "mkdir -p /data/media/movies /data/media/tv"]
+          volumeMounts:
+            - name: media
+              mountPath: /data
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      containers:
+        - name: holyarrs
+          image: holyarrs/holyarrs:1.3.28
+          ports:
+            - name: http
+              containerPort: 6262
+          env:
+            - name: TZ
+              value: Etc/UTC
+            - name: HOLYARRS_OWNER_NAME
+              value: admin
+            - name: HOLYARRS_OWNER_PASSWORD_FILE
+              value: /run/secrets/holyarrs/owner_password
+            - name: HOLYARRS_API_KEY_FILE
+              value: /run/secrets/holyarrs/api_key
+            - name: HOLYARRS_API_KEY_SCOPES
+              value: all
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: media
+              mountPath: /data
+            - name: secrets
+              mountPath: /run/secrets/holyarrs
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+        - name: declarative
+          image: ghcr.io/OWNER/holyarrs-declarative:latest
+          args: [watch]
+          env:
+            - name: HOLYARRS_URL
+              value: http://127.0.0.1:6262
+            - name: HOLYARRS_API_KEY_FILE
+              value: /run/secrets/holyarrs/api_key
+            - name: HOLYARRS_DECLARATIVE_CONFIG
+              value: /etc/holyarrs-declarative/config.yaml
+            - name: INDEXER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: usenet_provider_api_key
+            - name: GOMEMLIMIT
+              value: 48MiB
+          volumeMounts:
+            - name: declarative-config
+              mountPath: /etc/holyarrs-declarative
+              readOnly: true
+            - name: secrets
+              mountPath: /run/secrets/holyarrs
+              readOnly: true
+          livenessProbe:
+            exec:
+              command:
+                - /holyarrs-declarative
+                - healthcheck
+                - -addr
+                - 127.0.0.1:8080
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: holyarrs-config
+        - name: media
+          persistentVolumeClaim:
+            claimName: media
+        - name: declarative-config
+          configMap:
+            name: holyarrs-declarative
+        - name: secrets
+          secret:
+            secretName: holyarrs-secrets
+            defaultMode: 0440
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: holyarrs
+  namespace: media
+spec:
+  selector:
+    app: holyarrs
+  ports:
+    - name: http
+      port: 6262
+      targetPort: http

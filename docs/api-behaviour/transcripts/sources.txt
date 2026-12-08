@@ -1,0 +1,264 @@
+## create minimal
+[201] POST /sources {"name":"min","format":"torznab","url":"http://fakeindexer:9117/api"} => {"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+## create with nested partials: use_for {feed:false}, limits {gap_ms:5}, categories {movie:[2010]}
+[201] POST /sources {"name":"partial","format":"torznab","url":"http://fakeindexer:9117/api","use_for":{"feed":false},"limits":{"gap_ms":5},"categories":{"movie":[2010]},"kinds":["tv"]} => {"id":2,"name":"partial","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":false,"auto_search":false,"hand_search":false},"kinds":["tv"],"categories":{"movie":[2010]},"min_seeders":1,"limits":{"gap_ms":5},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+## create with use_for {} limits {} categories {} kinds [] tags []
+[201] POST /sources {"name":"empties","format":"torznab","url":"http://fakeindexer:9117/api","use_for":{},"limits":{},"categories":{},"kinds":[],"tags":[]} => {"id":3,"name":"empties","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":false,"auto_search":false,"hand_search":false},"kinds":[],"categories":{},"min_seeders":1,"limits":{},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+## create with nulls
+[201] POST /sources {"name":"nulls","format":"torznab","url":"http://fakeindexer:9117/api","use_for":null,"limits":null,"categories":null,"kinds":null,"tags":null,"min_seeders":null} => {"id":4,"name":"nulls","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+## create site yts without site
+[400] POST /sources {"name":"sy","format":"site"} => {"error":"site must be one of the built-in sites: knaben, torrentscsv, subsplease, yts or iptorrents"}
+## create site yts
+[201] POST /sources {"name":"sy","format":"site","site":"yts"} => {"id":5,"name":"sy","protocol":"torrent","format":"site","site":"yts","url":"https://movies-api.accel.li","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{"searches_per_window":100,"window_seconds":3600,"gap_ms":2500,"timeout_ms":20000},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+## create site iptorrents, url ignored?
+[201] POST /sources {"name":"ipt","format":"site","site":"iptorrents","url":"http://x.example/"} => {"id":6,"name":"ipt","protocol":"torrent","format":"site","site":"iptorrents","url":"http://x.example/","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{"searches_per_window":60,"window_seconds":3600,"gap_ms":3000,"timeout_ms":30000},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+## create bad values
+[400] POST /sources {"name":"bad","format":"torznab","url":"http://fakeindexer:9117/api","protocol":"ftp"} => {"error":"protocol must be torrent, usenet or a download type the Source's plugin brings"}
+[400] POST /sources {"name":"bad","format":"torznab","url":"http://fakeindexer:9117/api","kinds":["book"]} => {"error":"kinds may be movie, tv and music"}
+[400] POST /sources {"name":"bad","format":"torznab","url":"http://fakeindexer:9117/api","priority":-5} => {"error":"priority must be 1 to 50 (1 is asked first)"}
+[400] POST /sources {"name":"bad","format":"torznab","url":"http://fakeindexer:9117/api","priority":"x"} => {"error":"send name, format (torznab, newznab, rss or site; a site Source also sends site: knaben, torrentscsv, subsplease, yts or iptorrents), url, and if needed api_key (for iptorrents the passkey, with site_user: your user id there; or site_login: cookie with the browser cookie as api_key and an optional site_agent), protocol, use_for {feed, auto_search, hand_search}, kinds, categories, min_seeders, limits, priority (1 to 50), allow_local_network, proxy, proxy_password, proxy_allow_local_network, multi_languages (language codes a MULTi release carries here), no_language_languages (language codes a release here carries when its name shows none)"}
+[400] POST /sources {"name":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","format":"torznab","url":"http://fakeindexer:9117/api"} => {"error":"give the Source a name of 1 to 80 characters"}
+[400] POST /sources {"name":"bad","format":"torznab","url":"ftp://x"} => {"error":"the address must start with http:// or https:// and name a host"}
+[400] POST /sources {"name":"bad","format":"torznab","url":"http://fakeindexer:9117/api","proxy":"ftp://x:1"} => {"error":"the proxy must look like http://host:port, https://host:port or socks5://host:port"}
+[201] POST /sources {"name":"bad","format":"torznab","url":"http://fakeindexer:9117/api","unknown_field":1} => {"id":7,"name":"bad","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+## normalisation on create
+[201] POST /sources {"name":"  Norm Case  ","format":"torznab","url":"  HTTP://FakeIndexer:9117/api/  ","tags":["Foo Bar","foo bar","  Baz  ","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"multi_languages":["EN","fr"],"no_language_languages":["EN"]} => {"id":8,"name":"Norm Case","protocol":"torrent","format":"torznab","url":"HTTP://FakeIndexer:9117/api/","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":["baz","foo-bar","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"multi_languages":["en","fr"],"no_language_languages":["en"],"downloader_id":0}
+## dup name differing in case
+[409] POST /sources {"name":"MIN","format":"torznab","url":"http://fakeindexer:9117/api"} => {"error":"another Source has that name"}
+## dup name with whitespace
+[409] POST /sources {"name":" min ","format":"torznab","url":"http://fakeindexer:9117/api"} => {"error":"another Source has that name"}
+## identical PUT no-op check
+[200] PUT full view back (including read-only fields) => {"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+   diff GET before/after identical PUT: NONE
+## PUT {} on item
+[400] PUT /sources/1 {} => {"error":"give the Source a name of 1 to 80 characters"}
+## PUT unknown id
+[404] PUT /sources/9999 {"name":"zz"} => {"error":"no such Source"}
+## PUT name change/rename
+-- rename  PUT {"name":"min-renamed"} -> 200
+   view diff before->after: {"name":["min","min-renamed"]}
+-- rename back  PUT {"name":"min"} -> 200
+   view diff before->after: {"name":["min-renamed","min"]}
+## rename to dup
+[409] PUT /sources/1 {"name":"partial"} => {"error":"another Source has that name"}
+## rename to dup different case
+[409] PUT /sources/1 {"name":"PARTIAL"} => {"error":"another Source has that name"}
+## immutables: format, protocol, site, id
+-- format  PUT {"name":"min","format":"newznab"} -> 200
+   view diff before->after: {"format":["torznab","newznab"]}
+-- protocol  PUT {"name":"min","protocol":"usenet"} -> 200
+   view diff before->after: {"protocol":["torrent","usenet"]}
+-- site  PUT {"name":"min","site":"yts"} -> 200
+   view diff before->after: NONE
+-- id  PUT {"name":"min","id":99} -> 200
+   view diff before->after: NONE
+-- format back  PUT {"name":"min","format":"torznab","protocol":"torrent"} -> 200
+   view diff before->after: {"format":["newznab","torznab"],"protocol":["usenet","torrent"]}
+## top-level omitted: set non-defaults then PUT {name} only
+-- PUT only name after nondefault  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- PUT with only {url}  PUT {"name":"min","url":"http://fakeindexer:9117/api"} -> 200
+   view diff before->after: NONE
+## setup state after nd
+{"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","use_for":{"feed":false,"auto_search":true,"hand_search":false},"kinds":["tv"],"categories":{"tv":[5030]},"min_seeders":3,"limits":{"searches_per_window":6,"grabs_per_window":5,"window_seconds":60,"gap_ms":100,"timeout_ms":7000,"seed_goal":{"ratio":1.5,"minutes":10,"pack_minutes":20}},"priority":7,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":true,"proxy":"http://px.example:8080","proxy_password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":["a"],"multi_languages":["en"],"no_language_languages":["fr"],"downloader_id":0}
+## NESTED use_for
+-- use_for partial {feed:true}  PUT {"name":"min","use_for":{"feed":true}} -> 200
+   view diff before->after: {"use_for.feed":[false,true],"use_for.hand_search":[true,false]}
+-- use_for {}  PUT {"name":"min","use_for":{}} -> 200
+   view diff before->after: {"use_for.hand_search":[true,false]}
+-- use_for null  PUT {"name":"min","use_for":null} -> 200
+   view diff before->after: NONE
+-- use_for omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- use_for all false  PUT {"name":"min","use_for":{"feed":false,"auto_search":false,"hand_search":false}} -> 200
+   view diff before->after: {"use_for.hand_search":[true,false]}
+-- use_for restore  PUT {"name":"min","use_for":{"feed":true,"auto_search":true,"hand_search":true}} -> 200
+   view diff before->after: {"use_for.auto_search":[false,true],"use_for.feed":[false,true],"use_for.hand_search":[false,true]}
+## NESTED limits
+-- limits partial {gap_ms:200}  PUT {"name":"min","limits":{"gap_ms":200}} -> 200
+   view diff before->after: {"limits.gap_ms":[100,200],"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+-- limits {}  PUT {"name":"min","limits":{}} -> 200
+   view diff before->after: {"limits.gap_ms":[100,"<absent>"],"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+-- limits null  PUT {"name":"min","limits":null} -> 200
+   view diff before->after: NONE
+-- limits omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- limits all-zero numbers  PUT {"name":"min","limits":{"gap_ms":0,"grabs_per_window":0,"searches_per_window":0,"timeout_ms":0,"window_seconds":0}} -> 200
+   view diff before->after: {"limits.gap_ms":[100,"<absent>"],"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+## NESTED limits.seed_goal (limits sent with other keys)
+-- seed_goal partial {ratio:2}  PUT {"name":"min","limits":{"gap_ms":100,"seed_goal":{"ratio":2}}} -> 200
+   view diff before->after: {"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.seed_goal.minutes":[10,"<absent>"],"limits.seed_goal.pack_minutes":[20,"<absent>"],"limits.seed_goal.ratio":[1.5,2],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+-- seed_goal {}  PUT {"name":"min","limits":{"gap_ms":100,"seed_goal":{}}} -> 200
+   view diff before->after: {"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.seed_goal.minutes":[10,"<absent>"],"limits.seed_goal.pack_minutes":[20,"<absent>"],"limits.seed_goal.ratio":[1.5,"<absent>"],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+-- seed_goal null  PUT {"name":"min","limits":{"gap_ms":100,"seed_goal":null}} -> 200
+   view diff before->after: {"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+-- seed_goal omitted in limits  PUT {"name":"min","limits":{"gap_ms":100}} -> 200
+   view diff before->after: {"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+-- seed_goal {minutes:10} only  PUT {"name":"min","limits":{"gap_ms":100,"seed_goal":{"minutes":10}}} -> 200
+   view diff before->after: {"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.seed_goal.pack_minutes":[20,"<absent>"],"limits.seed_goal.ratio":[1.5,"<absent>"],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+-- seed_goal zero  PUT {"name":"min","limits":{"gap_ms":100,"seed_goal":{"minutes":0,"ratio":0,"pack_minutes":0}}} -> 200
+   view diff before->after: {"limits.grabs_per_window":[5,"<absent>"],"limits.searches_per_window":[6,"<absent>"],"limits.seed_goal.minutes":[10,"<absent>"],"limits.seed_goal.pack_minutes":[20,"<absent>"],"limits.seed_goal.ratio":[1.5,"<absent>"],"limits.timeout_ms":[7000,"<absent>"],"limits.window_seconds":[60,"<absent>"]}
+## NESTED categories
+-- categories partial {movie:[2000]}  PUT {"name":"min","categories":{"movie":[2000]}} -> 200
+   view diff before->after: {"categories.movie":[[2010,2000],[2000]],"categories.music":[[3010],"<absent>"],"categories.tv":[[5040,5030],"<absent>"]}
+-- categories {}  PUT {"name":"min","categories":{}} -> 200
+   view diff before->after: {"categories":["<absent>",{}],"categories.movie":[[2010,2000],"<absent>"],"categories.music":[[3010],"<absent>"],"categories.tv":[[5040,5030],"<absent>"]}
+-- categories null  PUT {"name":"min","categories":null} -> 200
+   view diff before->after: NONE
+-- categories omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- categories {tv:[]}  PUT {"name":"min","categories":{"tv":[]}} -> 200
+   view diff before->after: {"categories.movie":[[2010,2000],"<absent>"],"categories.music":[[3010],"<absent>"],"categories.tv":[[5040,5030],[]]}
+-- categories unknown key  PUT {"name":"min","categories":{"book":[7000]}} -> 200
+   view diff before->after: {"categories.book":["<absent>",[7000]],"categories.movie":[[2010,2000],"<absent>"],"categories.music":[[3010],"<absent>"],"categories.tv":[[5040,5030],"<absent>"]}
+-- categories order retained?  PUT {"name":"min","categories":{"tv":[5040,5030,5040]}} -> 200
+   view diff before->after: NONE
+## ARRAYS kinds / tags / languages
+-- kinds []  PUT {"name":"min","kinds":[]} -> 200
+   view diff before->after: {"kinds":[["movie","tv"],[]]}
+-- kinds null  PUT {"name":"min","kinds":null} -> 200
+   view diff before->after: NONE
+-- kinds omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- tags []  PUT {"name":"min","tags":[]} -> 200
+   view diff before->after: {"tags":[["a","b"],[]]}
+-- tags null  PUT {"name":"min","tags":null} -> 200
+   view diff before->after: NONE
+-- tags omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- multi_languages []  PUT {"name":"min","multi_languages":[]} -> 200
+   view diff before->after: {"multi_languages":[["en","fr"],[]]}
+-- multi_languages null  PUT {"name":"min","multi_languages":null} -> 200
+   view diff before->after: NONE
+-- multi_languages omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- no_language_languages []  PUT {"name":"min","no_language_languages":[]} -> 200
+   view diff before->after: {"no_language_languages":[["en","fr"],[]]}
+-- no_language_languages null  PUT {"name":"min","no_language_languages":null} -> 200
+   view diff before->after: NONE
+-- no_language_languages omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- kinds reorder  PUT {"name":"min","kinds":["music","movie"]} -> 200
+   view diff before->after: {"kinds":[["movie","tv","music"],["music","movie"]]}
+-- kinds dup  PUT {"name":"min","kinds":["tv","tv"]} -> 200
+   view diff before->after: {"kinds":[["movie"],["tv","tv"]]}
+-- tags normalise  PUT {"name":"min","tags":["Zed Y","alpha","ALPHA"," beta "]} -> 200
+   view diff before->after: {"tags":[[],["alpha","beta","zed-y"]]}
+-- tags >20  PUT {"name":"min","tags":["t00","t01","t02","t03","t04","t05","t06","t07","t08","t09","t10","t11","t12","t13","t14","t15","t16","t17","t18","t19","t20","t21","t22","t23","t24"]} -> 200
+   view diff before->after: {"tags":[[],["t00","t01","t02","t03","t04","t05","t06","t07","t08","t09","t10","t11","t12","t13","t14","t15","t16","t17","t18","t19"]]}
+-- languages normalise  PUT {"name":"min","multi_languages":["FR","en","EN","xx"]} -> 200
+   view diff before->after: {"multi_languages":[[],["fr","en"]]}
+-- kinds restore  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+## min_seeders
+-- min_seeders null  PUT {"name":"min","min_seeders":null} -> 200
+   view diff before->after: NONE
+-- min_seeders 0  PUT {"name":"min","min_seeders":0} -> 200
+   view diff before->after: {"min_seeders":[3,0]}
+-- min_seeders omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- min_seeders -1  PUT {"name":"min","min_seeders":-1} -> 400
+   error: {"error":"min_seeders must be 0 or more"}
+## priority, scalar omitted vs zero
+-- priority 0  PUT {"name":"min","priority":0} -> 400
+   error: {"error":"priority must be 1 to 50 (1 is asked first)"}
+-- priority 10000  PUT {"name":"min","priority":10000} -> 400
+   error: {"error":"priority must be 1 to 50 (1 is asked first)"}
+-- priority null  PUT {"name":"min","priority":null} -> 200
+   view diff before->after: NONE
+-- allow_local_network omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+-- allow_local_network null  PUT {"name":"min","allow_local_network":null} -> 200
+   view diff before->after: NONE
+-- allow_local_network false  PUT {"name":"min","allow_local_network":false} -> 200
+   view diff before->after: {"allow_local_network":[true,false]}
+## SECRETS api_key
+-- enable local network and drop proxy  PUT {"name":"min","allow_local_network":true,"proxy":"","api_key":"k0"} -> 200
+   view diff before->after: {"allow_local_network":[false,true],"proxy":["http://px.example:8080",""],"proxy_password":["\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",""]}
+-- api_key set k1 PUT {"api_key":"k1"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k1&t=caps"]
+-- api_key omitted PUT {} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k1&t=caps"]
+-- api_key masked PUT {"api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k1&t=caps"]
+-- api_key empty PUT {"api_key":""} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k1&t=caps"]
+-- api_key null PUT {"api_key":null} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k1&t=caps"]
+-- api_key set k2 PUT {"api_key":"k2"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k2&t=caps"]
+-- clear_key true PUT {"clear_key":true} -> 200 | view api_key="" | test ok=True | indexer saw ["REQ /api?t=caps"]
+-- api_key k3 + clear_key false PUT {"api_key":"k3","clear_key":false} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k3&t=caps"]
+-- api_key k4 + clear_key true PUT {"api_key":"k4","clear_key":true} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k4&t=caps"]
+-- api_key k5 PUT {"api_key":"k5"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k5&t=caps"]
+## host change without key
+-- url path change /other (same host) PUT {"url":"http://fakeindexer:9117/other"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /other?apikey=k5&t=caps"]
+-- url host change :9118 no key PUT {"url":"http://fakeindexer:9118/api"} -> 409 {"error":"the address changed to another host; type the key again so it is never sent to a new host by itself"} | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /other?apikey=k5&t=caps"]
+-- url host change :9118 masked key PUT {"url":"http://fakeindexer:9118/api","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 409 {"error":"the address changed to another host; type the key again so it is never sent to a new host by itself"} | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /other?apikey=k5&t=caps"]
+-- url host change :9118 new key k6 PUT {"url":"http://fakeindexer:9118/api","api_key":"k6"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=False | indexer saw []
+-- url back :9117 with no key PUT {"url":"http://fakeindexer:9117/api"} -> 409 {"error":"the address changed to another host; type the key again so it is never sent to a new host by itself"} | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=False | indexer saw []
+-- url back :9117 with key k7 PUT {"url":"http://fakeindexer:9117/api","api_key":"k7"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k7&t=caps"]
+-- url host change with clear_key PUT {"url":"http://fakeindexer:9118/api","clear_key":true} -> 200 | view api_key="" | test ok=False | indexer saw []
+-- url back :9117 PUT {"url":"http://fakeindexer:9117/api"} -> 200 | view api_key="" | test ok=True | indexer saw ["REQ /api?t=caps"]
+-- api_key k8 PUT {"api_key":"k8"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k8&t=caps"]
+-- url scheme change to https PUT {"url":"https://fakeindexer:9117/api"} -> 409 {"error":"the address changed to another host; type the key again so it is never sent to a new host by itself"} | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k8&t=caps"]
+-- url scheme back http PUT {"url":"http://fakeindexer:9117/api"} -> 200 | view api_key="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" | test ok=True | indexer saw ["REQ /api?apikey=k8&t=caps"]
+## api_key on the response of create / GET shape
+[["min","\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",""],["Norm Case","",""],["bad","",""],["empties","",""],["ipt","",""],["nulls","",""],["partial","",""],["sy","",""]]
+## proxy_password
+-- proxy set  PUT {"name":"min","proxy":"http://px.example:8080","proxy_password":"pp","api_key":"k9"} -> 200
+   view diff before->after: {"proxy":["","http://px.example:8080"],"proxy_password":["","\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"]}
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+-- proxy_password omitted  PUT {"name":"min"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+-- proxy_password masked  PUT {"name":"min","proxy_password":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+-- proxy_password empty  PUT {"name":"min","proxy_password":""} -> 200
+   view diff before->after: NONE
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+-- proxy_password re-set then proxy empty  PUT {"name":"min","proxy":""} -> 200
+   view diff before->after: {"proxy":["http://px.example:8080",""],"proxy_password":["\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",""]}
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+-- proxy normalise (also show after)  PUT {"name":"min","proxy":"SOCKS5://User@Px.Example:1080/","api_key":"k9"} -> 200
+   view diff before->after: {"proxy":["","socks5://User@Px.Example:1080"]}
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+-- proxy empty  PUT {"name":"min","proxy":""} -> 200
+   view diff before->after: {"proxy":["socks5://User@Px.Example:1080",""]}
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+## state / pause / resume
+-- PUT state paused  PUT {"name":"min","state":"paused"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+[200] POST /sources/1/pause => {"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"tv":[5040,5030,5040]},"min_seeders":3,"limits":{"gap_ms":100},"priority":7,"state":"disabled","health":{"state":"disabled","text":"Paused by you. HolyArrs does not use it until you resume it."},"allow_local_network":true,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+"disabled" {"state":"disabled","text":"Paused by you. HolyArrs does not use it until you resume it."}
+[200] pause again => {"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"tv":[5040,5030,5040]},"min_seeders":3,"limits":{"gap_ms":100},"priority":7,"state":"disabled","health":{"state":"disabled","text":"Paused by you. HolyArrs does not use it until you resume it."},"allow_local_network":true,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+[200] POST /sources/1/resume => {"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"tv":[5040,5030,5040]},"min_seeders":3,"limits":{"gap_ms":100},"priority":7,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":true,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+"enabled" {"state":"working","text":"Working."}
+[200] resume again => {"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"tv":[5040,5030,5040]},"min_seeders":3,"limits":{"gap_ms":100},"priority":7,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":true,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+-- PUT state disabled  PUT {"name":"min","state":"disabled"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+-- PUT state enabled  PUT {"name":"min","state":"enabled"} -> 200
+   view diff before->after: NONE
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+## PUT while paused keeps paused?
+[200] POST /sources/1/pause => {"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"tv":[5040,5030,5040]},"min_seeders":3,"limits":{"gap_ms":100},"priority":7,"state":"disabled","health":{"state":"disabled","text":"Paused by you. HolyArrs does not use it until you resume it."},"allow_local_network":true,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+-- PUT name while paused  PUT {"name":"min","priority":9} -> 200
+   view diff before->after: {"priority":[7,9]}
+   response!=GET: {"summary.calls_24h":[0,21],"summary.failures_24h":[0,3],"summary.last_failure":[null,"2026-12-08T00:56:52.515808646Z"],"summary.last_success":[null,"2026-12-08T00:56:52.600632653Z"]}
+[200] POST /sources/1/resume => {"id":1,"name":"min","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie","tv","music"],"categories":{"tv":[5040,5030,5040]},"min_seeders":3,"limits":{"gap_ms":100},"priority":9,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":true,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+## list order by priority; ids; delete; id reuse
+[200] PUT /sources/2 {"name":"partial","priority":1} => {"id":2,"name":"partial","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117/api","api_key":"","use_for":{"feed":false,"auto_search":false,"hand_search":false},"kinds":["tv"],"categories":{"movie":[2010]},"min_seeders":1,"limits":{"gap_ms":5},"priority":1,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
+[[2,"partial",1],[1,"min",9],[8,"Norm Case",25],[7,"bad",25],[3,"empties",25],[6,"ipt",25],[4,"nulls",25],[5,"sy",25]]
+[204] DELETE => null
+[404] DELETE again => {"error":"no such Source"}
+[201] POST /sources {"name":"after-delete","format":"torznab","url":"http://fakeindexer:9117/api"} => {"id":9,"name":"after-delete","protocol":"torrent","format":"torznab","url":"http://fakeindexer:9117...<693 bytes>
+new id after delete: 9
+[[1,"min",9],[8,"Norm Case",25],[9,"after-delete",25],[7,"bad",25],[3,"empties",25],[6,"ipt",25],[4,"nulls",25],[5,"sy",25]]
+## id reuse: delete highest id then create
+[201] POST /sources {"name":"reuse","format":"torznab","url":"http://fakeindexer:9117/api"} => {"id":9,"name":"reuse","protocol":"torrent","format":"torzna...<686 bytes>
+deleted id 9 new id 9
+## rss format with query in url
+[201] POST /sources {"name":"rss1","format":"rss","url":"http://fakeindexer:9117/feed?passkey=abc&x=1"} => {"id":10,"name":"rss1","protocol":"torrent","format":"rss","url":"http://fakeindexer:9117/feed","api_key":"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022","use_for":{"feed":true,"auto_search":false,"hand_search":false},"kinds":["movie","tv","music"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_2...<733 bytes>
+indexer saw []
+## site-format source: PUT with other site / format
+[200] PUT /sources/5 {"name":"sy","site":"knaben"} => {"id":5,"name":"sy","protocol":"torrent","format":"site","site":"knaben","url":"https://movies-api.accel.li","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{"searches_per_w...<763 bytes>
+[200] PUT /sources/5 {"name":"sy","format":"torznab"} => {"id":5,"name":"sy","protocol":"torrent","format":"torznab","site":"knaben","url":"https://movies-api.accel.li","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{"searches_pe...<766 bytes>
+[200] PUT /sources/5 {"name":"sy","url":"http://other.example/"} => {"id":5,"name":"sy","protocol":"torrent","format":"torznab","site":"knaben","url":"http://other.example/","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{"searches_per_wind...<760 bytes>
+[200] PUT /sources/5 {"name":"sy","format":"site","site":"yts","limits":{}} => {"id":5,"name":"sy","protocol":"torrent","format":"site","site":"yts","url":"http://other.example/","api_key":"","use_for":{"feed":true,"auto_search":true,"hand_search":true},"kinds":["movie"],"categories":{"movie":[2000],"music":[3000],"tv":[5000]},"min_seeders":1,"limits":{},"priority":25,"state":"enabled","health":{"state":"working","text":"Working."},"allow_local_network":false,"proxy":"","proxy_password":"","proxy_allow_local_network":false,"summary":{"last_success":null,"last_failure":null,"calls_24h":0,"failures_24h":0,"avg_ms_24h":0,"last_result":null,"last_grab":null,"grabs_30d":0},"tags":[],"multi_languages":[],"no_language_languages":[],"downloader_id":0}
