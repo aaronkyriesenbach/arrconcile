@@ -11,7 +11,7 @@ import (
 	"strings"
 	"sync"
 
-	"holyarrs-declarative/internal/jsonx"
+	"arrconcile/internal/jsonx"
 )
 
 const redacted = "[hidden]"

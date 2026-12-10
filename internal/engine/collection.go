@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"holyarrs-declarative/internal/jsonx"
-	"holyarrs-declarative/internal/manifest"
+	"arrconcile/internal/jsonx"
+	"arrconcile/internal/manifest"
 )
 
 func (e *Engine) listKey(r *manifest.Resource, root jsonx.Object) (string, error) {

@@ -18,7 +18,7 @@ stringData:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: holyarrs-declarative
+  name: arrconcile
   namespace: media
 data:
   config.yaml: |
@@ -150,16 +150,16 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: [ALL]
-        - name: declarative
-          image: ghcr.io/OWNER/holyarrs-declarative:latest
+        - name: arrconcile
+          image: ghcr.io/OWNER/arrconcile:latest
           args: [watch]
           env:
             - name: HOLYARRS_URL
               value: http://127.0.0.1:6262
             - name: HOLYARRS_API_KEY_FILE
               value: /run/secrets/holyarrs/api_key
-            - name: HOLYARRS_DECLARATIVE_CONFIG
-              value: /etc/holyarrs-declarative/config.yaml
+            - name: ARRCONCILE_CONFIG
+              value: /etc/arrconcile/config.yaml
             - name: INDEXER_API_KEY
               valueFrom:
                 secretKeyRef:
@@ -168,8 +168,8 @@ spec:
             - name: GOMEMLIMIT
               value: 48MiB
           volumeMounts:
-            - name: declarative-config
-              mountPath: /etc/holyarrs-declarative
+            - name: arrconcile-config
+              mountPath: /etc/arrconcile
               readOnly: true
             - name: secrets
               mountPath: /run/secrets/holyarrs
@@ -177,7 +177,7 @@ spec:
           livenessProbe:
             exec:
               command:
-                - /holyarrs-declarative
+                - /arrconcile
                 - healthcheck
                 - -addr
                 - 127.0.0.1:8080
@@ -206,9 +206,9 @@ spec:
         - name: media
           persistentVolumeClaim:
             claimName: media
-        - name: declarative-config
+        - name: arrconcile-config
           configMap:
-            name: holyarrs-declarative
+            name: arrconcile
         - name: secrets
           secret:
             secretName: holyarrs-secrets

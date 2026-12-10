@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"holyarrs-declarative/internal/jsonx"
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/secrets"
-	"holyarrs-declarative/internal/yamlconv"
+	"arrconcile/internal/jsonx"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/secrets"
+	"arrconcile/internal/yamlconv"
 )
 
 const (
@@ -193,7 +193,7 @@ func (c *Config) parseWatch(top jsonx.Object, env func(string) string) error {
 		return err
 	}
 	if _, explicit := o["healthAddr"]; !explicit {
-		w.HealthAddr = env("HOLYARRS_DECLARATIVE_HEALTH_ADDR")
+		w.HealthAddr = env("ARRCONCILE_HEALTH_ADDR")
 	}
 	c.Watch = w
 	return nil

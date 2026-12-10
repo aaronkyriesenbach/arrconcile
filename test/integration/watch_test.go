@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"holyarrs-declarative/internal/jsonx"
+	"arrconcile/internal/jsonx"
 )
 
 type watcher struct {

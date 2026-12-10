@@ -1,4 +1,4 @@
-# holyarrs-declarative: design
+# arrconcile: design
 
 A sidecar that makes a running HolyArrs match a YAML file by calling HolyArrs' own HTTP API. Built and tested against HolyArrs 1.3.28 (API description 5.15). What was measured about the API is in [docs/api-behaviour](docs/api-behaviour/README.md); how to use the tool is in the [README](README.md).
 

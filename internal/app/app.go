@@ -9,12 +9,12 @@ import (
 	"strings"
 	"time"
 
-	"holyarrs-declarative/internal/api"
-	"holyarrs-declarative/internal/config"
-	"holyarrs-declarative/internal/engine"
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/secrets"
-	"holyarrs-declarative/internal/spec"
+	"arrconcile/internal/api"
+	"arrconcile/internal/config"
+	"arrconcile/internal/engine"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/secrets"
+	"arrconcile/internal/spec"
 )
 
 type App struct {
@@ -71,7 +71,7 @@ func (a *App) Client(cfg *config.Config) (*api.Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	return api.New(api.Options{BaseURL: cfg.Connection.URL, Key: kf, UserAgent: "holyarrs-declarative/" + a.Version})
+	return api.New(api.Options{BaseURL: cfg.Connection.URL, Key: kf, UserAgent: "arrconcile/" + a.Version})
 }
 
 type Session struct {

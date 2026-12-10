@@ -24,8 +24,8 @@ services:
       - BIND_ADDR=0.0.0.0
     volumes:
       - ./fakeindexer.py:/app/fakeindexer.py:ro
-  declarative:
-    image: ${DECLARATIVE_IMAGE:-holyarrs-declarative:dev}
+  arrconcile:
+    image: ${ARRCONCILE_IMAGE:-arrconcile:dev}
     profiles: [sidecar]
     user: "1000:1000"
     read_only: true
@@ -35,11 +35,11 @@ services:
     environment:
       - HOLYARRS_URL=http://holyarrs:6262
       - HOLYARRS_API_KEY_FILE=/run/secrets/holyarrs_api_key
-      - HOLYARRS_DECLARATIVE_CONFIG=/etc/holyarrs-declarative/config.yaml
+      - ARRCONCILE_CONFIG=/etc/arrconcile/config.yaml
       - SAB_API_KEY=${SAB_API_KEY:-sabkey1234567890}
       - NZB_API_KEY=${NZB_API_KEY:-nzbkey0987654321}
     volumes:
-      - ./sidecar.yaml:/etc/holyarrs-declarative/config.yaml:ro
+      - ./sidecar.yaml:/etc/arrconcile/config.yaml:ro
       - ./secrets/holyarrs_api_key:/run/secrets/holyarrs_api_key:ro
       - ./secrets/tz_key:/run/secrets/tz_key:ro
       - ./secrets/qbit_password:/run/secrets/qbit_password:ro

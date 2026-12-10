@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"holyarrs-declarative/internal/jsonx"
+	"arrconcile/internal/jsonx"
 )
 
 func TestNamesMatchIgnoringCaseAndSpaces(t *testing.T) {

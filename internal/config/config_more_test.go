@@ -3,14 +3,14 @@ package config
 import "testing"
 
 func TestExplicitEmptyHealthAddrTurnsTheEndpointsOff(t *testing.T) {
-	cfg, err := parse(t, "watch:\n  healthAddr: \"\"\n", map[string]string{"HOLYARRS_DECLARATIVE_HEALTH_ADDR": "127.0.0.1:8080"})
+	cfg, err := parse(t, "watch:\n  healthAddr: \"\"\n", map[string]string{"ARRCONCILE_HEALTH_ADDR": "127.0.0.1:8080"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if cfg.Watch.HealthAddr != "" {
 		t.Fatalf("an explicit empty value must win over the environment, got %q", cfg.Watch.HealthAddr)
 	}
-	fallback, err := parse(t, "watch:\n  interval: 1m\n", map[string]string{"HOLYARRS_DECLARATIVE_HEALTH_ADDR": "127.0.0.1:8080"})
+	fallback, err := parse(t, "watch:\n  interval: 1m\n", map[string]string{"ARRCONCILE_HEALTH_ADDR": "127.0.0.1:8080"})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/secrets"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/secrets"
 )
 
 func parse(t *testing.T, text string, env map[string]string) (*Config, error) {
@@ -22,7 +22,7 @@ func TestDefaultsAndEnvFallbacks(t *testing.T) {
 	cfg, err := parse(t, "{}", map[string]string{
 		"HOLYARRS_URL":                     "http://holyarrs:6262",
 		"HOLYARRS_API_KEY_FILE":            "/run/secrets/k",
-		"HOLYARRS_DECLARATIVE_HEALTH_ADDR": ":8080",
+		"ARRCONCILE_HEALTH_ADDR": ":8080",
 	})
 	if err != nil {
 		t.Fatal(err)

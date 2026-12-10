@@ -3,7 +3,7 @@ package integration
 import (
 	"testing"
 
-	"holyarrs-declarative/internal/jsonx"
+	"arrconcile/internal/jsonx"
 )
 
 type collectionCase struct {

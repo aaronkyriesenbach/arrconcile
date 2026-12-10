@@ -8,16 +8,16 @@ COPY internal ./internal
 ARG VERSION=dev
 ARG TARGETOS
 ARG TARGETARCH
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /out/holyarrs-declarative ./cmd/holyarrs-declarative
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /out/arrconcile ./cmd/arrconcile
 
 FROM scratch
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
-COPY --from=build /out/holyarrs-declarative /holyarrs-declarative
+COPY --from=build /out/arrconcile /arrconcile
 USER 1000:1000
-ENV HOLYARRS_DECLARATIVE_HEALTH_ADDR=127.0.0.1:8080
+ENV ARRCONCILE_HEALTH_ADDR=127.0.0.1:8080
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD ["/holyarrs-declarative", "healthcheck", "-addr", "127.0.0.1:8080"]
-ENTRYPOINT ["/holyarrs-declarative"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD ["/arrconcile", "healthcheck", "-addr", "127.0.0.1:8080"]
+ENTRYPOINT ["/arrconcile"]
 CMD ["watch"]
-LABEL org.opencontainers.image.title="holyarrs-declarative" \
+LABEL org.opencontainers.image.title="arrconcile" \
       org.opencontainers.image.description="Declarative configuration reconciler for HolyArrs"

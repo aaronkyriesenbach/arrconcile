@@ -8,8 +8,8 @@ import (
 	"syscall"
 	"time"
 
-	"holyarrs-declarative/internal/config"
-	"holyarrs-declarative/internal/engine"
+	"arrconcile/internal/config"
+	"arrconcile/internal/engine"
 )
 
 type watcher struct {

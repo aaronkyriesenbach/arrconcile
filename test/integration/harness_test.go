@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"holyarrs-declarative/internal/jsonx"
+	"arrconcile/internal/jsonx"
 )
 
 var (
@@ -49,8 +49,8 @@ func TestMain(m *testing.M) {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	binary = filepath.Join(dir, "holyarrs-declarative")
-	build := exec.Command("go", "build", "-o", binary, "./cmd/holyarrs-declarative")
+	binary = filepath.Join(dir, "arrconcile")
+	build := exec.Command("go", "build", "-o", binary, "./cmd/arrconcile")
 	build.Dir = repoRoot
 	build.Env = append(os.Environ(), "CGO_ENABLED=0")
 	if out, err := build.CombinedOutput(); err != nil {

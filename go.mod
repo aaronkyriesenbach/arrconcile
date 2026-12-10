@@ -1,4 +1,4 @@
-module holyarrs-declarative
+module arrconcile
 
 go 1.25
 

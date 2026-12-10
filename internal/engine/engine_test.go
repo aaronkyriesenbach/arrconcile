@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"holyarrs-declarative/internal/config"
-	"holyarrs-declarative/internal/jsonx"
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/secrets"
+	"arrconcile/internal/config"
+	"arrconcile/internal/jsonx"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/secrets"
 )
 
 func testRegistry(t *testing.T) *manifest.Registry {

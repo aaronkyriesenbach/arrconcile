@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"holyarrs-declarative/internal/manifest"
+	"arrconcile/internal/manifest"
 )
 
 func TestGenerateWithoutSpecStillDescribesEveryResource(t *testing.T) {

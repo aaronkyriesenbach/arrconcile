@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"holyarrs-declarative/internal/config"
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/secrets"
+	"arrconcile/internal/config"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/secrets"
 )
 
 func check(t *testing.T, text string, env map[string]string) *Result {

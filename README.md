@@ -1,6 +1,6 @@
-# holyarrs-declarative
+# arrconcile
 
-Declarative configuration for [HolyArrs](https://holyarrs.com). Describe your sources, downloaders, library folders, pick rules, naming and the rest in one YAML file. `holyarrs-declarative` reads that file and makes a running HolyArrs match it through HolyArrs' own HTTP API.
+Declarative configuration for [HolyArrs](https://holyarrs.com). Describe your sources, downloaders, library folders, pick rules, naming and the rest in one YAML file. `arrconcile` reads that file and makes a running HolyArrs match it through HolyArrs' own HTTP API.
 
 - One static Go binary, no dependencies. The container image is `FROM scratch`, about 11 MB, and runs as `1000:1000`.
 - Built to run as a sidecar next to HolyArrs (Kubernetes pod or compose), or as a one-shot job.
@@ -32,8 +32,8 @@ Tested against HolyArrs 1.3.28.
 2. Run the sidecar with the same key file and your config:
 
    ```yaml
-     declarative:
-       image: ghcr.io/OWNER/holyarrs-declarative:latest
+     arrconcile:
+       image: ghcr.io/OWNER/arrconcile:latest
        user: "1000:1000"
        read_only: true
        cap_drop: [ALL]
@@ -42,7 +42,7 @@ Tested against HolyArrs 1.3.28.
          - HOLYARRS_API_KEY_FILE=/run/secrets/holyarrs_api_key
          - SAB_API_KEY            # passed through from your shell or .env
        volumes:
-         - ./config.yaml:/etc/holyarrs-declarative/config.yaml:ro
+         - ./config.yaml:/etc/arrconcile/config.yaml:ro
          - ./holyarrs_api_key:/run/secrets/holyarrs_api_key:ro
    ```
 
@@ -72,7 +72,7 @@ Tested against HolyArrs 1.3.28.
      episode_pattern: "{title} - S{season}E{episode} - {episode_title}"
    ```
 
-Kubernetes: see [deploy/kubernetes/holyarrs-with-declarative.yaml](deploy/kubernetes/holyarrs-with-declarative.yaml). Two things in it matter: `enableServiceLinks: false`, because a Service named `holyarrs` makes Kubernetes inject a `HOLYARRS_PORT` variable that HolyArrs refuses to start with, and an init container that creates the library folders, because HolyArrs only accepts folders that already exist.
+Kubernetes: see [deploy/kubernetes/holyarrs-with-arrconcile.yaml](deploy/kubernetes/holyarrs-with-arrconcile.yaml). Two things in it matter: `enableServiceLinks: false`, because a Service named `holyarrs` makes Kubernetes inject a `HOLYARRS_PORT` variable that HolyArrs refuses to start with, and an init container that creates the library folders, because HolyArrs only accepts folders that already exist.
 
 ## Commands
 
@@ -85,11 +85,11 @@ Kubernetes: see [deploy/kubernetes/holyarrs-with-declarative.yaml](deploy/kubern
 | `schema` | Print a JSON Schema for the config file (`-live` or `-spec`) for editor completion. |
 | `healthcheck` | Query a running `watch` (`-addr`, `-ready`). For container health checks. |
 
-Flags: `-config PATH` (default `$HOLYARRS_DECLARATIVE_CONFIG`, else `/etc/holyarrs-declarative/config.yaml`), `-json` for machine-readable `plan` and `apply` output.
+Flags: `-config PATH` (default `$ARRCONCILE_CONFIG`, else `/etc/arrconcile/config.yaml`), `-json` for machine-readable `plan` and `apply` output.
 
 `watch` reconciles at start, whenever the config file or any secret it reads changes, on `SIGHUP`, and every `watch.interval` (default 5 minutes) to correct drift. It polls files rather than using inotify, so Kubernetes ConfigMap and Secret updates are picked up.
 
-Environment: `HOLYARRS_URL`, `HOLYARRS_API_KEY_FILE` (preferred) or `HOLYARRS_API_KEY`, `HOLYARRS_DECLARATIVE_CONFIG`, `HOLYARRS_DECLARATIVE_HEALTH_ADDR`, `HOLYARRS_DECLARATIVE_LOG` (`debug`, `info`, `warn`, `error`), `HOLYARRS_DECLARATIVE_LOG_FORMAT=json`.
+Environment: `HOLYARRS_URL`, `HOLYARRS_API_KEY_FILE` (preferred) or `HOLYARRS_API_KEY`, `ARRCONCILE_CONFIG`, `ARRCONCILE_HEALTH_ADDR`, `ARRCONCILE_LOG` (`debug`, `info`, `warn`, `error`), `ARRCONCILE_LOG_FORMAT=json`.
 
 A rotated API key file is picked up on the next request, so a HolyArrs restart with a new key needs no restart of the sidecar. A key given as `apiKey` or `HOLYARRS_API_KEY` is fixed for the life of the process.
 
@@ -203,7 +203,7 @@ With pruning on, items HolyArrs has that your list does not are deleted. A resou
 
 ## Health and status
 
-With `watch.healthAddr` set, the process serves three endpoints. The container image defaults it to `127.0.0.1:8080`, so they are reachable only inside the pod; set `HOLYARRS_DECLARATIVE_HEALTH_ADDR=:8080` if you want kubelet `httpGet` probes or other pods to reach them, and put `healthAddr: ""` in the file to turn them off.
+With `watch.healthAddr` set, the process serves three endpoints. The container image defaults it to `127.0.0.1:8080`, so they are reachable only inside the pod; set `ARRCONCILE_HEALTH_ADDR=:8080` if you want kubelet `httpGet` probes or other pods to reach them, and put `healthAddr: ""` in the file to turn them off.
 
 - `/healthz`: the process is alive.
 - `/readyz`: `200` once the last reconcile finished without errors, `503` otherwise, with a JSON status.

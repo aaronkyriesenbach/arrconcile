@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"holyarrs-declarative/internal/jsonx"
+	"arrconcile/internal/jsonx"
 )
 
 func testResolver(env map[string]string, files map[string]string) *Resolver {

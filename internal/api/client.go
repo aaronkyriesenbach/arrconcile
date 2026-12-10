@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"holyarrs-declarative/internal/jsonx"
+	"arrconcile/internal/jsonx"
 )
 
 type KeyFunc func() (string, error)
@@ -85,7 +85,7 @@ func New(o Options) (*Client, error) {
 	}
 	ua := o.UserAgent
 	if ua == "" {
-		ua = "holyarrs-declarative"
+		ua = "arrconcile"
 	}
 	return &Client{root: root, base: root + "/api/v1", key: o.Key, hc: hc, ua: ua, sleep: sleep}, nil
 }

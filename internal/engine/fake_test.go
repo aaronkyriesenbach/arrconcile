@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"holyarrs-declarative/internal/api"
-	"holyarrs-declarative/internal/jsonx"
+	"arrconcile/internal/api"
+	"arrconcile/internal/jsonx"
 )
 
 type fakeCollection struct {

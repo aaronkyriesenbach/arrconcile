@@ -11,17 +11,17 @@ import (
 	"strings"
 	"time"
 
-	"holyarrs-declarative/internal/app"
-	"holyarrs-declarative/internal/schema"
-	"holyarrs-declarative/internal/spec"
-	"holyarrs-declarative/internal/validate"
+	"arrconcile/internal/app"
+	"arrconcile/internal/schema"
+	"arrconcile/internal/spec"
+	"arrconcile/internal/validate"
 )
 
 var version = "dev"
 
-const usage = `holyarrs-declarative reconciles a HolyArrs instance with a YAML file.
+const usage = `arrconcile reconciles a HolyArrs instance with a YAML file.
 
-Usage: holyarrs-declarative <command> [flags]
+Usage: arrconcile <command> [flags]
 
 Commands:
   plan         show what would change (exit 2 when the instance has drifted)
@@ -33,20 +33,20 @@ Commands:
   version      print the version
 
 Common flags:
-  -config PATH   config file (default $HOLYARRS_DECLARATIVE_CONFIG or /etc/holyarrs-declarative/config.yaml)
+  -config PATH   config file (default $ARRCONCILE_CONFIG or /etc/arrconcile/config.yaml)
   -json          machine-readable output (plan, apply)
 `
 
 func defaultConfig() string {
-	if v := os.Getenv("HOLYARRS_DECLARATIVE_CONFIG"); v != "" {
+	if v := os.Getenv("ARRCONCILE_CONFIG"); v != "" {
 		return v
 	}
-	return "/etc/holyarrs-declarative/config.yaml"
+	return "/etc/arrconcile/config.yaml"
 }
 
 func newLogger() *slog.Logger {
 	level := slog.LevelInfo
-	switch strings.ToLower(os.Getenv("HOLYARRS_DECLARATIVE_LOG")) {
+	switch strings.ToLower(os.Getenv("ARRCONCILE_LOG")) {
 	case "debug":
 		level = slog.LevelDebug
 	case "warn":
@@ -55,7 +55,7 @@ func newLogger() *slog.Logger {
 		level = slog.LevelError
 	}
 	opts := &slog.HandlerOptions{Level: level}
-	if strings.ToLower(os.Getenv("HOLYARRS_DECLARATIVE_LOG_FORMAT")) == "json" {
+	if strings.ToLower(os.Getenv("ARRCONCILE_LOG_FORMAT")) == "json" {
 		return slog.New(slog.NewJSONHandler(os.Stderr, opts))
 	}
 	return slog.New(slog.NewTextHandler(os.Stderr, opts))

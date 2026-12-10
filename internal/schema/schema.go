@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"sort"
 
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/spec"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/spec"
 )
 
 type Node struct {
@@ -115,7 +115,7 @@ func itemNode(doc *spec.Doc, r *manifest.Resource) *Node {
 func Generate(reg *manifest.Registry, doc *spec.Doc) ([]byte, error) {
 	root := &Node{
 		Schema: "https://json-schema.org/draft/2020-12/schema",
-		Title:  "holyarrs-declarative configuration",
+		Title:  "arrconcile configuration",
 		Type:   typeNode("object"),
 		Properties: map[string]*Node{
 			"holyarrs": {Type: typeNode("object"), Properties: map[string]*Node{

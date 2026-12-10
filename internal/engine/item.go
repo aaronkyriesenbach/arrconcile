@@ -8,9 +8,9 @@ import (
 	"regexp"
 	"strings"
 
-	"holyarrs-declarative/internal/jsonx"
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/secrets"
+	"arrconcile/internal/jsonx"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/secrets"
 )
 
 var refPattern = regexp.MustCompile(`^\$\{ref:([A-Za-z0-9_]+)/(.+)\}$`)

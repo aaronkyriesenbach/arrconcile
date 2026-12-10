@@ -5,11 +5,11 @@ import (
 	"regexp"
 	"strings"
 
-	"holyarrs-declarative/internal/config"
-	"holyarrs-declarative/internal/jsonx"
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/secrets"
-	"holyarrs-declarative/internal/spec"
+	"arrconcile/internal/config"
+	"arrconcile/internal/jsonx"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/secrets"
+	"arrconcile/internal/spec"
 )
 
 var refPattern = regexp.MustCompile(`^\$\{ref:([A-Za-z0-9_]+)/(.+)\}$`)

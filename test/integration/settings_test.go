@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"holyarrs-declarative/internal/jsonx"
-	"holyarrs-declarative/internal/manifest"
+	"arrconcile/internal/jsonx"
+	"arrconcile/internal/manifest"
 )
 
 func settingsResource(t *testing.T, name string) *manifest.Resource {

@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"strings"
 
-	"holyarrs-declarative/internal/api"
-	"holyarrs-declarative/internal/config"
-	"holyarrs-declarative/internal/jsonx"
-	"holyarrs-declarative/internal/manifest"
-	"holyarrs-declarative/internal/secrets"
-	"holyarrs-declarative/internal/spec"
+	"arrconcile/internal/api"
+	"arrconcile/internal/config"
+	"arrconcile/internal/jsonx"
+	"arrconcile/internal/manifest"
+	"arrconcile/internal/secrets"
+	"arrconcile/internal/spec"
 )
 
 const maskValue = "••••••••"
